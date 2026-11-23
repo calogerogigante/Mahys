@@ -7,10 +7,10 @@ namespace Mahys.FakeSlave
     /// </summary>
     public sealed class SparseSlaveDataStore : ISlaveDataStore
     {
-        public SparsePointSource<bool> Coils { get; } = new SparsePointSource<bool>();
-        public SparsePointSource<bool> DiscreteInputs { get; } = new SparsePointSource<bool>();
-        public SparsePointSource<ushort> HoldingRegisters { get; } = new SparsePointSource<ushort>();
-        public SparsePointSource<ushort> InputRegisters { get; } = new SparsePointSource<ushort>();
+        public SparsePointSource<bool> Coils { get; } = new SparsePointSource<bool>("FC01");
+        public SparsePointSource<bool> DiscreteInputs { get; } = new SparsePointSource<bool>("FC02");
+        public SparsePointSource<ushort> HoldingRegisters { get; } = new SparsePointSource<ushort>("FC03");
+        public SparsePointSource<ushort> InputRegisters { get; } = new SparsePointSource<ushort>("FC04");
 
         // NModbus appelle ses zones d'une façon un peu différente :
         // on fait la correspondance ici.

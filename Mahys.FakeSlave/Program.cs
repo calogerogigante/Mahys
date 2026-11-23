@@ -4,6 +4,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using NModbus;
 using NModbus.Serial;
+using System.Collections.Generic;
 
 namespace Mahys.FakeSlave
 {
@@ -20,6 +21,13 @@ namespace Mahys.FakeSlave
             Console.Write("Vitesse en bauds (Entrée = 38400) : ");
             int baud = LireEntier(Console.ReadLine(), 38400);
 
+            Console.Write("Mode (Entrée = esclave, 2 = espion qui affiche les octets reçus) : ");
+            if ((Console.ReadLine() ?? "").Trim() == "2")
+            {
+                Espionner(portName, baud);
+                return;
+            }
+
             Console.Write("Numéro d'esclave (Entrée = 1) : ");
             byte slaveId = (byte)LireEntier(Console.ReadLine(), 1);
 
@@ -33,8 +41,14 @@ namespace Mahys.FakeSlave
                     port.Open();
                     Console.WriteLine("Port " + portName + " ouvert.");
 
-                    ModbusFactory factory = new ModbusFactory();
-                    IModbusSlaveNetwork network = factory.CreateRtuSlaveNetwork(new SerialPortAdapter(port));
+                    //ModbusFactory factory = new ModbusFactory();
+                    ModbusFactory factory = new ModbusFactory(logger: new ConsoleModbusLogger());
+
+                    //IModbusSlaveNetwork network = factory.CreateRtuSlaveNetwork(new SerialPortAdapter(port));
+                    SerialPortAdapter adapter = new SerialPortAdapter(port);
+                    adapter.ReadTimeout = 1000;   // test : lecture limitée à 1 seconde (au lieu d'infinie)
+                    IModbusSlaveNetwork network = factory.CreateRtuSlaveNetwork(adapter);
+
                     network.AddSlave(factory.CreateSlave(slaveId, store));
 
                     // L'écoute bloque son thread : on la lance sur un thread à part,
@@ -62,6 +76,67 @@ namespace Mahys.FakeSlave
                 Console.WriteLine("Appuie sur Entrée pour quitter.");
                 Console.ReadLine();
             }
+        }
+
+        /// <summary>
+        /// Mode espion : n'répond à rien, affiche les octets bruts reçus
+        /// (une ligne par trame, séparées par un silence de 50 ms).
+        /// </summary>
+        private static void Espionner(string portName, int baud)
+        {
+            try
+            {
+                using (SerialPort port = new SerialPort(portName, baud, Parity.None, 8, StopBits.One))
+                {
+                    port.Open();
+
+                    Console.WriteLine();
+                    Console.WriteLine("Mode espion sur " + portName + " : une ligne par trame reçue.");
+                    Console.WriteLine("Lance maintenant le test dans l'autre console.");
+                    Console.WriteLine("Appuie sur une touche ici pour arrêter.");
+                    Console.WriteLine();
+
+                    List<byte> trame = new List<byte>();
+                    byte[] tampon = new byte[256];
+                    DateTime dernierOctet = DateTime.Now;
+
+                    while (!Console.KeyAvailable)
+                    {
+                        int disponibles = port.BytesToRead;
+
+                        if (disponibles > 0)
+                        {
+                            int lus = port.Read(tampon, 0, Math.Min(disponibles, tampon.Length));
+                            for (int i = 0; i < lus; i++)
+                            {
+                                trame.Add(tampon[i]);
+                            }
+                            dernierOctet = DateTime.Now;
+                        }
+                        else
+                        {
+                            if (trame.Count > 0 && (DateTime.Now - dernierOctet).TotalMilliseconds > 50)
+                            {
+                                AfficherTrame(trame);
+                                trame.Clear();
+                            }
+                            Thread.Sleep(1);
+                        }
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Erreur : " + ex.Message);
+                Console.WriteLine("Appuie sur Entrée pour quitter.");
+                Console.ReadLine();
+            }
+        }
+
+        private static void AfficherTrame(List<byte> trame)
+        {
+            Console.WriteLine(DateTime.Now.ToString("HH:mm:ss.fff") + "  " + trame.Count
+                              + " octets : " + BitConverter.ToString(trame.ToArray()));
         }
 
         private static int LireEntier(string texte, int valeurParDefaut)

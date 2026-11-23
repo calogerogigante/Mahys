@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using NModbus;
 
 namespace Mahys.FakeSlave
@@ -7,10 +8,17 @@ namespace Mahys.FakeSlave
     /// Une zone mémoire Modbus "à trous" : seules les adresses explicitement
     /// définies existent. Les autres répondent par l'exception Modbus 02
     /// (Illegal Data Address), comme un vrai appareil.
+    /// Chaque lecture reçue est affichée dans la console.
     /// </summary>
     public sealed class SparsePointSource<T> : IPointSource<T>
     {
+        private readonly string _nom;
         private readonly Dictionary<int, T> _points = new Dictionary<int, T>();
+
+        public SparsePointSource(string nom)
+        {
+            _nom = nom;
+        }
 
         /// <summary>Définit (ou modifie) la valeur d'une adresse.</summary>
         public void Set(ushort address, T value)
@@ -29,14 +37,14 @@ namespace Mahys.FakeSlave
                 T value;
                 if (!_points.TryGetValue(address, out value))
                 {
-                    // Une seule adresse inexistante dans la plage demandée
-                    // suffit à refuser toute la lecture.
+                    Journal("lecture @" + startAddress + " x" + numberOfPoints + " -> exception 02");
                     throw new InvalidModbusRequestException(SlaveExceptionCodes.IllegalDataAddress);
                 }
 
                 result[i] = value;
             }
 
+            Journal("lecture @" + startAddress + " x" + numberOfPoints + " -> ok");
             return result;
         }
 
@@ -46,6 +54,11 @@ namespace Mahys.FakeSlave
             {
                 _points[startAddress + i] = points[i];
             }
+        }
+
+        private void Journal(string message)
+        {
+            Console.WriteLine(DateTime.Now.ToString("HH:mm:ss.fff") + "  [" + _nom + "] " + message);
         }
     }
 }
