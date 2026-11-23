@@ -1,11 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
-VisualStudioVersion = 17.14.37203.1 d17.14
+VisualStudioVersion = 17.14.37203.1
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mahys.Core", "Mahys.Core\Mahys.Core.csproj", "{755E0570-C15B-469A-8049-D41B9B9572AA}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mahys.Cli", "Mahys.Cli\Mahys.Cli.csproj", "{1C53BFCE-39EC-4CF9-95D6-A48F895329FE}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mahys.FakeSlave", "Mahys.FakeSlave\Mahys.FakeSlave.csproj", "{210EC744-C64F-4CF3-91E4-9CC0E4548B22}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +23,10 @@ Global
 		{1C53BFCE-39EC-4CF9-95D6-A48F895329FE}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{1C53BFCE-39EC-4CF9-95D6-A48F895329FE}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{1C53BFCE-39EC-4CF9-95D6-A48F895329FE}.Release|Any CPU.Build.0 = Release|Any CPU
+		{210EC744-C64F-4CF3-91E4-9CC0E4548B22}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{210EC744-C64F-4CF3-91E4-9CC0E4548B22}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{210EC744-C64F-4CF3-91E4-9CC0E4548B22}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{210EC744-C64F-4CF3-91E4-9CC0E4548B22}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
