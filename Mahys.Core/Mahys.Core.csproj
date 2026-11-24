@@ -53,6 +53,7 @@
     <Compile Include="ProbeOutcome.cs" />
     <Compile Include="ProbeResult.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="ReadForm.cs" />
     <Compile Include="ScanProgress.cs" />
     <Compile Include="ScanRange.cs" />
     <Compile Include="ScanReport.cs" />

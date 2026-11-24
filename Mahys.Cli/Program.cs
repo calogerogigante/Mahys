@@ -15,6 +15,7 @@ namespace Mahys.Cli
         private static void Main()
         {
             VerifierScanRange();
+            VerifierReadForm();
             VerifierSondeContreFauxEsclave();
 
             Console.WriteLine();
@@ -57,6 +58,28 @@ namespace Mahys.Cli
 
             var complete = new ScanRange(0, 65535);
             Verifier("0..65535 : Count = 65536", complete.Count == 65536);
+        }
+
+        // ------------------------------------------------------------------
+        //  ReadForm
+        // ------------------------------------------------------------------
+        private static void VerifierReadForm()
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== ReadForm ===");
+
+            ReadForm a = new ReadForm(ModbusFunction.ReadHoldingRegisters, 2);
+            ReadForm b = new ReadForm(ModbusFunction.ReadHoldingRegisters, 2);
+            ReadForm c = new ReadForm(ModbusFunction.ReadHoldingRegisters, 4);
+
+            Verifier("deux formes identiques sont égales", a.Equals(b));
+            Verifier("FC03 x2 et FC03 x4 sont différentes", !a.Equals(c));
+            Verifier("affichage : " + a + "  (attendu : FC03 x2)", a.ToString() == "FC03 x2");
+
+            Dictionary<ReadForm, string> dico = new Dictionary<ReadForm, string>();
+            dico[a] = "deux";
+            Verifier("utilisable comme clé de dictionnaire (retrouvée avec une forme égale)",
+                     dico.ContainsKey(b) && !dico.ContainsKey(c));
         }
 
         // ------------------------------------------------------------------
