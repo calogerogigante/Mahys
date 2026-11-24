@@ -116,6 +116,7 @@ namespace Mahys.Cli
                     VerifierOk(sonde, ModbusFunction.ReadDiscreteInputs, 6, 1);
                     VerifierInexistante(sonde, ModbusFunction.ReadDiscreteInputs, 7);
 
+                    VerifierLecturesMultiples(sonde);
                     VerifierScanner(sonde);
                     VerifierRapport(sonde);
 
@@ -155,6 +156,45 @@ namespace Mahys.Cli
             Verifier(r.ToString() + "  (attendu : exception 02)",
                      r.Outcome == ProbeOutcome.IllegalAddress);
         }
+
+        // ------------------------------------------------------------------
+        //  Lecture de plusieurs points à la fois, contre Mahys.FakeSlave
+        // ------------------------------------------------------------------
+        private static void VerifierLecturesMultiples(ModbusProbe sonde)
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== Lectures de plusieurs points ===");
+
+            ProbeResult trois = sonde.Probe(ModbusFunction.ReadHoldingRegisters, 100, 3);
+            Verifier(trois.ToString() + "  (attendu : 1000 1001 1002)",
+                     trois.Exists && trois.Count == 3
+                     && string.Join(" ", trois.Values) == "1000 1001 1002");
+
+            // 108, 109 existent mais pas 110 : l'appareil refuse toute la demande.
+            ProbeResult troue = sonde.Probe(ModbusFunction.ReadHoldingRegisters, 108, 3);
+            Verifier(troue.ToString() + "  (attendu : exception 02 pour tout le bloc)",
+                     troue.Outcome == ProbeOutcome.IllegalAddress && troue.Count == 3);
+
+            // Le float 123.456 lu d'un seul coup sur 2 registres.
+            ProbeResult paire = sonde.Probe(ModbusFunction.ReadHoldingRegisters, 200, 2);
+            float valeur = 0;
+            if (paire.Exists && paire.Values.Count == 2)
+            {
+                uint bits = ((uint)paire.Values[0] << 16) | paire.Values[1];
+                valeur = BitConverter.ToSingle(BitConverter.GetBytes(bits), 0);
+            }
+            Verifier("200 x2 forment le float " + valeur + "  (attendu : 123.456)",
+                     paire.Exists && Math.Abs(valeur - 123.456f) < 0.001f);
+
+            ProbeResult bobines = sonde.Probe(ModbusFunction.ReadCoils, 10, 2);
+            Verifier(bobines.ToString() + "  (attendu : 1 0)",
+                     bobines.Exists && string.Join(" ", bobines.Values) == "1 0");
+
+            ProbeResult entrees = sonde.Probe(ModbusFunction.ReadInputRegisters, 304, 2);
+            Verifier(entrees.ToString() + "  (attendu : 504 505)",
+                     entrees.Exists && string.Join(" ", entrees.Values) == "504 505");
+        }
+
         // ------------------------------------------------------------------
         //  Le scanner, contre Mahys.FakeSlave
         // ------------------------------------------------------------------
