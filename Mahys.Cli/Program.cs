@@ -117,6 +117,7 @@ namespace Mahys.Cli
                     VerifierInexistante(sonde, ModbusFunction.ReadDiscreteInputs, 7);
 
                     VerifierScanner(sonde);
+                    VerifierRapport(sonde);
 
                     // Silence : on interroge l'esclave n°2, qui n'existe pas.
                     // Attendu : pas de réponse, après UN SEUL délai de 500 ms
@@ -208,6 +209,95 @@ namespace Mahys.Cli
                 Verifier("résultats partiels conservés : " + partiel.Count + " adresses  (attendu : 10, soit 100..109)",
                          string.Join(",", partiel.Select(r => r.Address)) == Suite(100, 109));
             }
+        }
+
+        // ------------------------------------------------------------------
+        //  Le rapport (plusieurs fonctions), contre Mahys.FakeSlave
+        // ------------------------------------------------------------------
+        private static void VerifierRapport(ModbusProbe sonde)
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== Rapport (4 fonctions, plage 0..310) ===");
+
+            ModbusScanner scanner = new ModbusScanner(sonde);
+
+            ModbusFunction[] fonctions =
+            {
+                ModbusFunction.ReadCoils,
+                ModbusFunction.ReadDiscreteInputs,
+                ModbusFunction.ReadHoldingRegisters,
+                ModbusFunction.ReadInputRegisters
+            };
+
+            ScanReport rapport = scanner.ScanFunctions(fonctions, new ScanRange(0, 310),
+                                                       null, CancellationToken.None);
+
+            string scannees = NomsDesFonctions(rapport);
+            Verifier("fonctions scannées : " + scannees + "  (attendu : FC01,FC02,FC03,FC04)",
+                     scannees == "FC01,FC02,FC03,FC04");
+
+            VerifierFonctionDuRapport(rapport, ModbusFunction.ReadCoils, "10,11,20");
+            VerifierFonctionDuRapport(rapport, ModbusFunction.ReadDiscreteInputs, "5,6");
+            VerifierFonctionDuRapport(rapport, ModbusFunction.ReadHoldingRegisters,
+                                      Suite(100, 109) + ",200,201");
+            VerifierFonctionDuRapport(rapport, ModbusFunction.ReadInputRegisters, Suite(300, 305));
+
+            Verifier("total trouvé : " + rapport.TotalFound + "  (attendu : 23)",
+                     rapport.TotalFound == 23);
+
+            bool aucuneAnomalie = fonctions.All(f => rapport.GetAnomalies(f).Count == 0);
+            Verifier("aucune anomalie dans le rapport  (attendu : aucune)", aucuneAnomalie);
+
+            // Arrêt demandé pendant la 2e fonction (FC02), dès que 100 adresses sont faites.
+            using (CancellationTokenSource cts = new CancellationTokenSource())
+            {
+                ProgressionSynchrone suivi = new ProgressionSynchrone();
+                suivi.SurRapport = annonce =>
+                {
+                    if (annonce.Function == ModbusFunction.ReadDiscreteInputs && annonce.Done >= 100)
+                    {
+                        cts.Cancel();
+                    }
+                };
+
+                ScanReport partiel = scanner.ScanFunctions(fonctions, new ScanRange(0, 310),
+                                                           suivi, cts.Token);
+
+                string noms = NomsDesFonctions(partiel);
+                Verifier("arrêt pendant FC02 : fonctions dans le rapport : " + noms + "  (attendu : FC01,FC02)",
+                         noms == "FC01,FC02");
+                Verifier("FC01 est complète : " + Adresses(partiel.GetFound(ModbusFunction.ReadCoils))
+                         + "  (attendu : 10,11,20)",
+                         Adresses(partiel.GetFound(ModbusFunction.ReadCoils)) == "10,11,20");
+                Verifier("FC02 partielle conservée : " + Adresses(partiel.GetFound(ModbusFunction.ReadDiscreteInputs))
+                         + "  (attendu : 5,6)",
+                         Adresses(partiel.GetFound(ModbusFunction.ReadDiscreteInputs)) == "5,6");
+            }
+        }
+
+        private static void VerifierFonctionDuRapport(ScanReport rapport, ModbusFunction fonction,
+                                                      string attendu)
+        {
+            IReadOnlyList<ProbeResult> trouvees = rapport.GetFound(fonction);
+            string adresses = Adresses(trouvees);
+            Verifier("FC" + ((int)fonction).ToString("D2") + " : " + trouvees.Count
+                     + " adresse(s) trouvée(s)", adresses == attendu);
+
+            if (adresses != attendu)
+            {
+                Console.WriteLine("     trouvé  : " + adresses);
+                Console.WriteLine("     attendu : " + attendu);
+            }
+        }
+
+        private static string NomsDesFonctions(ScanReport rapport)
+        {
+            return string.Join(",", rapport.Functions.Select(f => "FC" + ((int)f).ToString("D2")));
+        }
+
+        private static string Adresses(IEnumerable<ProbeResult> resultats)
+        {
+            return string.Join(",", resultats.Select(r => r.Address));
         }
 
         private static void VerifierPlage(ModbusScanner scanner, ModbusFunction fonction,

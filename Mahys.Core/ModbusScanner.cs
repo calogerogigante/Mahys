@@ -66,5 +66,31 @@ namespace Mahys.Core
 
             return results;
         }
+        /// <summary>
+        /// Scanne la même plage avec plusieurs fonctions, l'une après l'autre,
+        /// et rassemble les résultats dans un rapport.
+        /// Si l'arrêt est demandé, on s'arrête là : le rapport contient les fonctions
+        /// déjà terminées, plus ce qui avait été trouvé dans celle qui était en cours.
+        /// </summary>
+        public ScanReport ScanFunctions(IEnumerable<ModbusFunction> functions,
+                                        ScanRange range,
+                                        IProgress<ScanProgress> progress,
+                                        CancellationToken cancellationToken)
+        {
+            ScanReport report = new ScanReport();
+
+            foreach (ModbusFunction function in functions)
+            {
+                if (cancellationToken.IsCancellationRequested)
+                {
+                    break;
+                }
+
+                List<ProbeResult> results = Scan(function, range, progress, cancellationToken);
+                report.Add(function, results);
+            }
+
+            return report;
+        }
     }
 }
