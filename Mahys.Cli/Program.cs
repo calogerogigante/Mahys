@@ -1,7 +1,9 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO.Ports;
 using System.Linq;
+using System.Threading;
 using Mahys.Core;
 
 namespace Mahys.Cli
@@ -114,6 +116,8 @@ namespace Mahys.Cli
                     VerifierOk(sonde, ModbusFunction.ReadDiscreteInputs, 6, 1);
                     VerifierInexistante(sonde, ModbusFunction.ReadDiscreteInputs, 7);
 
+                    VerifierScanner(sonde);
+
                     // Silence : on interroge l'esclave n°2, qui n'existe pas.
                     // Attendu : pas de réponse, après UN SEUL délai de 500 ms
                     // (pas de réessais, sinon ce serait bien plus long).
@@ -149,6 +153,102 @@ namespace Mahys.Cli
             ProbeResult r = sonde.Probe(fonction, adresse);
             Verifier(r.ToString() + "  (attendu : exception 02)",
                      r.Outcome == ProbeOutcome.IllegalAddress);
+        }
+        // ------------------------------------------------------------------
+        //  Le scanner, contre Mahys.FakeSlave
+        // ------------------------------------------------------------------
+        private static void VerifierScanner(ModbusProbe sonde)
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== Scanner ===");
+
+            ModbusScanner scanner = new ModbusScanner(sonde);
+
+            // Plages dont on connaît le contenu exact (voir la carte du faux esclave).
+            VerifierPlage(scanner, ModbusFunction.ReadHoldingRegisters, 20085, 20105, Suite(20090, 20100));
+            VerifierPlage(scanner, ModbusFunction.ReadInputRegisters, 295, 310, Suite(300, 305));
+            VerifierPlage(scanner, ModbusFunction.ReadCoils, 0, 25, "10,11,20");
+            VerifierPlage(scanner, ModbusFunction.ReadDiscreteInputs, 0, 10, "5,6");
+
+            // Scan complet 0..300 en FC03, avec suivi de la progression.
+            ProgressionSynchrone progression = new ProgressionSynchrone();
+            List<ProbeResult> resultats = scanner.Scan(ModbusFunction.ReadHoldingRegisters,
+                                                       new ScanRange(0, 300), progression,
+                                                       CancellationToken.None);
+
+            Verifier("FC03 0..300 : " + resultats.Count + " adresses trouvées  (attendu : 12)",
+                     string.Join(",", resultats.Select(r => r.Address)) == Suite(100, 109) + ",200,201");
+
+            ScanProgress derniere = progression.Rapports.Last();
+            Verifier("progression : " + progression.Rapports.Count + " annonces  (attendu : 7)",
+                     progression.Rapports.Count == 7);
+            Verifier("dernière annonce : " + derniere.Done + "/" + derniere.Total + ", "
+                     + derniere.Found + " trouvées, " + derniere.Percent + " %  (attendu : 301/301, 12, 100 %)",
+                     derniere.Done == 301 && derniere.Total == 301
+                     && derniere.Found == 12 && derniere.Percent == 100);
+
+            // Arrêt demandé en cours de route : on coupe dès que 150 adresses sont faites.
+            using (CancellationTokenSource cts = new CancellationTokenSource())
+            {
+                ProgressionSynchrone p = new ProgressionSynchrone();
+                p.SurRapport = rapport =>
+                {
+                    if (rapport.Done >= 150)
+                    {
+                        cts.Cancel();
+                    }
+                };
+
+                List<ProbeResult> partiel = scanner.Scan(ModbusFunction.ReadHoldingRegisters,
+                                                         new ScanRange(0, 300), p, cts.Token);
+
+                Verifier("arrêt demandé : le scan s'est arrêté à " + p.Rapports.Last().Done
+                         + "/301  (attendu : 150/301)",
+                         p.Rapports.Last().Done == 150);
+                Verifier("résultats partiels conservés : " + partiel.Count + " adresses  (attendu : 10, soit 100..109)",
+                         string.Join(",", partiel.Select(r => r.Address)) == Suite(100, 109));
+            }
+        }
+
+        private static void VerifierPlage(ModbusScanner scanner, ModbusFunction fonction,
+                                          ushort de, ushort a, string attendu)
+        {
+            List<ProbeResult> resultats = scanner.Scan(fonction, new ScanRange(de, a),
+                                                       null, CancellationToken.None);
+            string trouve = string.Join(",", resultats.Select(r => r.Address));
+            bool juste = resultats.All(r => r.Exists) && trouve == attendu;
+
+            Verifier("FC" + ((int)fonction).ToString("D2") + " plage " + de + ".." + a
+                     + " : " + resultats.Count + " adresse(s) trouvée(s)", juste);
+
+            if (!juste)
+            {
+                Console.WriteLine("     trouvé  : " + trouve);
+                Console.WriteLine("     attendu : " + attendu);
+            }
+        }
+
+        private static string Suite(int de, int a)
+        {
+            return string.Join(",", Enumerable.Range(de, a - de + 1));
+        }
+
+        // Console : on veut recevoir les annonces TOUT DE SUITE et dans l'ordre.
+        // (La classe Progress<T> de .NET les posterait sur un autre thread,
+        //  ce qui rendrait la vérification incertaine.)
+        private sealed class ProgressionSynchrone : IProgress<ScanProgress>
+        {
+            public readonly List<ScanProgress> Rapports = new List<ScanProgress>();
+            public Action<ScanProgress> SurRapport;
+
+            public void Report(ScanProgress value)
+            {
+                Rapports.Add(value);
+                if (SurRapport != null)
+                {
+                    SurRapport(value);
+                }
+            }
         }
     }
 }
