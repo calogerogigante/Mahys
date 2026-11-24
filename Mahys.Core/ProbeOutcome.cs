@@ -15,6 +15,9 @@
         OtherException,
 
         /// <summary>Aucune réponse dans le délai imparti.</summary>
-        NoResponse
+        NoResponse,
+
+        /// <summary>Réponse qui arrive mais qui est abîmée (mauvais CRC).</summary>
+        BadResponse
     }
 }

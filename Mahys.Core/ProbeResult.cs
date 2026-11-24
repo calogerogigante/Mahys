@@ -51,7 +51,10 @@ namespace Mahys.Core
         {
             return new ProbeResult(function, address, ProbeOutcome.NoResponse, 0, 0);
         }
-
+        public static ProbeResult FromBadResponse(ModbusFunction function, ushort address)
+        {
+            return new ProbeResult(function, address, ProbeOutcome.BadResponse, 0, 0);
+        }
         public override string ToString()
         {
             string prefix = $"FC{(int)Function:D2} @{Address}";
@@ -61,6 +64,7 @@ namespace Mahys.Core
                 case ProbeOutcome.Ok: return $"{prefix} = {Value}";
                 case ProbeOutcome.IllegalAddress: return $"{prefix} : adresse inexistante (exception 02)";
                 case ProbeOutcome.OtherException: return $"{prefix} : exception {ExceptionCode:D2}";
+                case ProbeOutcome.BadResponse: return $"{prefix} : réponse corrompue";
                 default: return $"{prefix} : pas de réponse";
             }
         }

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.IO;
 using NModbus;
 
 namespace Mahys.Core
@@ -61,6 +62,11 @@ namespace Mahys.Core
             {
                 // L'appareil n'a rien répondu dans le délai.
                 return ProbeResult.FromNoResponse(function, address);
+            }
+            catch (IOException)
+            {
+                // Une réponse est arrivée, mais elle est abîmée (mauvais CRC, trame tronquée).
+                return ProbeResult.FromBadResponse(function, address);
             }
         }
     }
