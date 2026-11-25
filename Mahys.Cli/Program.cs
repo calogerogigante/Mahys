@@ -141,12 +141,74 @@ namespace Mahys.Cli
             XElement racineFichier = XDocument.Parse(texteFichier).Root;
             bool memeContenu = racineFichier.ToString() == racine.ToString();
             bool enteteUtf8 = texteFichier.Contains("encoding=\"utf-8\"");
+            ScanProfile profil = ProfileXmlReader.Load(chemin);
             File.Delete(chemin);
 
             Verifier("fichier relu : contenu identique à la version en mémoire = " + memeContenu
                      + "  (attendu : True)", memeContenu);
             Verifier("le fichier déclare l'encodage utf-8 = " + enteteUtf8 + "  (attendu : True)",
                      enteteUtf8);
+
+
+            // --- Relecture du fichier avec ProfileXmlReader ---
+            string texteAppareil = profil.Device.Brand + "/" + profil.Device.Model
+                                   + ", esclave " + profil.Device.SlaveId
+                                   + ", " + profil.Device.BaudRate + " " + profil.Device.Parity
+                                   + " " + profil.Device.DataBits + " " + profil.Device.StopBits;
+            Verifier("profil relu, appareil : " + texteAppareil
+                     + "  (attendu : Acme/PM-100, esclave 3, 19200 Even 8 One)",
+                     texteAppareil == "Acme/PM-100, esclave 3, 19200 Even 8 One");
+
+            string texteScanRelu = profil.Range.Start + ".." + profil.Range.End + " le " + profil.ScanDate.ToString("s");
+            Verifier("profil relu, scan : " + texteScanRelu + "  (attendu : 0..310 le 2026-11-25T18:30:00)",
+                     texteScanRelu == "0..310 le 2026-11-25T18:30:00");
+
+            string formesRelues = string.Join(",", profil.Reads.Select(l => l.Form.ToString()));
+            Verifier("profil relu, formes : " + formesRelues + "  (attendu : FC01 x1,FC03 x1,FC03 x2)",
+                     formesRelues == "FC01 x1,FC03 x1,FC03 x2");
+
+            ProfileRead lectureRelue3x1 = profil.Reads.First(l => l.Form.Equals(new ReadForm(fc03)));
+            string adressesRelues = string.Join(",", lectureRelue3x1.Points.Select(p => p.Address.ToString()));
+            Verifier("profil relu, FC03 x1 : points " + adressesRelues + "  (attendu : 100,101)",
+                     adressesRelues == "100,101");
+
+            ProfilePoint pointRelu = profil.Reads.First(l => l.Form.Equals(new ReadForm(fc03, 2))).Points[0];
+            string textePointRelu = pointRelu.Address + " = " + string.Join(" ", pointRelu.Values)
+                                    + ", accès " + pointRelu.Access;
+            Verifier("profil relu, FC03 x2 : " + textePointRelu + "  (attendu : 400 = 4000 4001, accès r)",
+                     textePointRelu == "400 = 4000 4001, accès r");
+
+            string anomaliesRelues = string.Join(",", profil.Anomalies.Select(a =>
+                a.Outcome + "@" + a.Address + (a.Outcome == ProbeOutcome.OtherException ? "/" + a.ExceptionCode : "")));
+            Verifier("profil relu, anomalies : " + anomaliesRelues
+                     + "  (attendu : NoResponse@102,OtherException@103/4,NoResponse@300)",
+                     anomaliesRelues == "NoResponse@102,OtherException@103/4,NoResponse@300");
+
+            // Un fichier qui n'est pas un profil Mahys doit être refusé, avec une exception claire.
+            bool refuseAutre = false;
+            try
+            {
+                ProfileXmlReader.Parse(XDocument.Parse("<Autre />"));
+            }
+            catch (InvalidDataException)
+            {
+                refuseAutre = true;
+            }
+            Verifier("un XML qui n'est pas un profil est refusé = " + refuseAutre + "  (attendu : True)",
+                     refuseAutre);
+
+            // Idem pour une version de format que Mahys ne connaît pas.
+            bool refuseVersion = false;
+            try
+            {
+                ProfileXmlReader.Parse(XDocument.Parse("<MahysProfile formatVersion=\"99\" />"));
+            }
+            catch (InvalidDataException)
+            {
+                refuseVersion = true;
+            }
+            Verifier("une version de format inconnue est refusée = " + refuseVersion + "  (attendu : True)",
+                     refuseVersion);
         }
 
         // ------------------------------------------------------------------
