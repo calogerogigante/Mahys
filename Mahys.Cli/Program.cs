@@ -323,6 +323,7 @@ namespace Mahys.Cli
                     VerifierRapport(sonde);
                     VerifierRapportFormes(sonde);
                     VerifierZonesParBlocs(sonde);
+                    VerifierProfilDeScan(sonde);
 
                     // Silence : on interroge l'esclave n°2, qui n'existe pas.
                     // Attendu : pas de réponse, après UN SEUL délai de 500 ms
@@ -674,6 +675,62 @@ namespace Mahys.Cli
 
             Verifier("total trouvé : " + rapport.TotalFound + "  (attendu : 2)",
                      rapport.TotalFound == 2);
+        }
+
+        // ------------------------------------------------------------------
+        //  Le circuit complet : scan réel -> fichier XML -> relecture
+        // ------------------------------------------------------------------
+        private static void VerifierProfilDeScan(ModbusProbe sonde)
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== Profil d'un vrai scan (FC03 x1, x2, x4 sur 90..520) ===");
+            Console.WriteLine("(Une bonne minute possible : environ 1300 lectures.)");
+
+            ModbusFunction fc03 = ModbusFunction.ReadHoldingRegisters;
+            ScanRange plage = new ScanRange(90, 520);
+
+            ModbusScanner scanner = new ModbusScanner(sonde);
+            ScanReport rapport = scanner.ScanForms(
+                new[] { new ReadForm(fc03, 1), new ReadForm(fc03, 2), new ReadForm(fc03, 4) },
+                plage, null, CancellationToken.None);
+
+            DeviceInfo appareil = new DeviceInfo();
+            appareil.Brand = "Mahys";
+            appareil.Model = "FakeSlave";
+
+            string chemin = Path.Combine(Path.GetTempPath(), "mahys_test_scan.xml");
+            ProfileXmlWriter.Save(chemin, appareil, plage, rapport, DateTime.Now);
+            ScanProfile profil = ProfileXmlReader.Load(chemin);
+            File.Delete(chemin);
+
+            string formes = string.Join(",", profil.Reads.Select(l => l.Form.ToString()));
+            Verifier("formes du profil : " + formes + "  (attendu : FC03 x1,FC03 x2,FC03 x4)",
+                     formes == "FC03 x1,FC03 x2,FC03 x4");
+
+            // x1 : 100..109 et 200,201 = 12. x2 : départs 100..108, 200 et 400 = 11.
+            // x4 : départs 100..106 et 500 = 8 (le float 200-201 n'a que 2 registres).
+            string nombres = string.Join(",", profil.Reads.Select(l => l.Points.Count));
+            Verifier("nombre de points par forme : " + nombres + "  (attendu : 12,11,8)",
+                     nombres == "12,11,8");
+
+            ProfilePoint bloc4 = profil.Reads.First(l => l.Form.Count == 4).Points.Last();
+            string texteBloc4 = bloc4.Address + " = " + string.Join(" ", bloc4.Values);
+            Verifier("dernier point x4 : " + texteBloc4 + "  (attendu : 500 = 5000 5001 5002 5003)",
+                     texteBloc4 == "500 = 5000 5001 5002 5003");
+
+            ProfilePoint paire = profil.Reads.First(l => l.Form.Count == 2).Points.First(p => p.Address == 200);
+            uint bits = ((uint)paire.Values[0] << 16) | paire.Values[1];
+            float valeur = BitConverter.ToSingle(BitConverter.GetBytes(bits), 0);
+            Verifier("point x2 en 200 : float " + valeur + "  (attendu : 123.456)",
+                     Math.Abs(valeur - 123.456f) < 0.001f);
+
+            Verifier("anomalies dans le profil : " + profil.Anomalies.Count + "  (attendu : 0)",
+                     profil.Anomalies.Count == 0);
+
+            string texteProfil = profil.Device.Brand + "/" + profil.Device.Model + ", plage "
+                                 + profil.Range.Start + ".." + profil.Range.End;
+            Verifier("en-tête : " + texteProfil + "  (attendu : Mahys/FakeSlave, plage 90..520)",
+                     texteProfil == "Mahys/FakeSlave, plage 90..520");
         }
 
         private static void VerifierFonctionDuRapport(ScanReport rapport, ModbusFunction fonction,
