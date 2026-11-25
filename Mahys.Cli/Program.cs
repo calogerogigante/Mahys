@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.IO;
 using System.IO.Ports;
 using System.Linq;
 using System.Threading;
@@ -130,6 +131,22 @@ namespace Mahys.Cli
             Verifier("anomalies : " + anomalies
                      + "  (attendu : NoResponse@102,OtherException@103/4,NoResponse@300)",
                      anomalies == "NoResponse@102,OtherException@103/4,NoResponse@300");
+
+            // Écriture réelle dans un fichier temporaire, puis relecture du fichier.
+            string chemin = Path.Combine(Path.GetTempPath(), "mahys_test_profil.xml");
+            ProfileXmlWriter.Save(chemin, appareil, new ScanRange(0, 310), rapport,
+                                  new DateTime(2026, 11, 25, 18, 30, 0));
+
+            string texteFichier = File.ReadAllText(chemin);
+            XElement racineFichier = XDocument.Parse(texteFichier).Root;
+            bool memeContenu = racineFichier.ToString() == racine.ToString();
+            bool enteteUtf8 = texteFichier.Contains("encoding=\"utf-8\"");
+            File.Delete(chemin);
+
+            Verifier("fichier relu : contenu identique à la version en mémoire = " + memeContenu
+                     + "  (attendu : True)", memeContenu);
+            Verifier("le fichier déclare l'encodage utf-8 = " + enteteUtf8 + "  (attendu : True)",
+                     enteteUtf8);
         }
 
         // ------------------------------------------------------------------

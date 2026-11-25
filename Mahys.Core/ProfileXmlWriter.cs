@@ -78,5 +78,15 @@ namespace Mahys.Core
 
             return new XDocument(new XDeclaration("1.0", "utf-8", null), root);
         }
+
+        /// <summary>
+        /// Construit le profil et l'enregistre dans un fichier XML (UTF-8).
+        /// </summary>
+        public static void Save(string filePath, DeviceInfo device, ScanRange range,
+                                ScanReport report, DateTime scanDate)
+        {
+            XDocument document = Build(device, range, report, scanDate);
+            document.Save(filePath);
+        }
     }
 }
