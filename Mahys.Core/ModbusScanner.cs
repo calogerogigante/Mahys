@@ -5,8 +5,8 @@ using System.Threading;
 namespace Mahys.Core
 {
     /// <summary>
-    /// Parcourt une plage d'adresses avec UNE fonction Modbus, en sondant
-    /// chaque adresse l'une après l'autre.
+    /// Parcourt une plage d'adresses avec une forme de lecture, en sondant
+    /// chaque adresse de départ l'une après l'autre.
     /// </summary>
     public sealed class ModbusScanner
     {
@@ -22,30 +22,46 @@ namespace Mahys.Core
         }
 
         /// <summary>
-        /// Scanne la plage. Retourne tout ce qui est intéressant : les adresses
-        /// qui répondent, et les anomalies (silence, trame corrompue, autre exception).
-        /// Les adresses simplement inexistantes (exception 02) ne sont pas gardées.
-        /// Si l'arrêt est demandé, retourne ce qui a été trouvé jusque-là.
+        /// Scanne la plage avec une fonction, en lisant un point à la fois.
         /// </summary>
         public List<ProbeResult> Scan(ModbusFunction function,
                                       ScanRange range,
                                       IProgress<ScanProgress> progress,
                                       CancellationToken cancellationToken)
         {
+            return Scan(new ReadForm(function), range, progress, cancellationToken);
+        }
+
+        /// <summary>
+        /// Scanne la plage avec une forme de lecture (fonction + nombre de points
+        /// lus à chaque demande). Chaque adresse de la plage sert de départ à une lecture.
+        /// Retourne tout ce qui est intéressant : les lectures qui répondent, et les
+        /// anomalies (silence, trame corrompue, autre exception). Les adresses
+        /// simplement inexistantes (exception 02) ne sont pas gardées.
+        /// Si l'arrêt est demandé, retourne ce qui a été trouvé jusque-là.
+        /// </summary>
+        public List<ProbeResult> Scan(ReadForm form,
+                                      ScanRange range,
+                                      IProgress<ScanProgress> progress,
+                                      CancellationToken cancellationToken)
+        {
             List<ProbeResult> results = new List<ProbeResult>();
 
-            int total = range.Count;
+            // Une lecture de N points ne doit pas dépasser l'adresse 65535 :
+            // le dernier départ possible est donc 65536 - N.
+            int lastStart = Math.Min(range.End, 65536 - form.Count);
+            int total = Math.Max(0, lastStart - range.Start + 1);
             int done = 0;
             int found = 0;
 
-            foreach (ushort address in range.Addresses())
+            for (int address = range.Start; address <= lastStart; address++)
             {
                 if (cancellationToken.IsCancellationRequested)
                 {
                     break;
                 }
 
-                ProbeResult result = _probe.Probe(function, address);
+                ProbeResult result = _probe.Probe(form.Function, (ushort)address, form.Count);
                 done++;
 
                 if (result.Exists)
@@ -60,12 +76,13 @@ namespace Mahys.Core
 
                 if (progress != null && (done % ProgressEvery == 0 || done == total))
                 {
-                    progress.Report(new ScanProgress(function, address, done, total, found));
+                    progress.Report(new ScanProgress(form, address, done, total, found));
                 }
             }
 
             return results;
         }
+
         /// <summary>
         /// Scanne la même plage avec plusieurs fonctions, l'une après l'autre,
         /// et rassemble les résultats dans un rapport.

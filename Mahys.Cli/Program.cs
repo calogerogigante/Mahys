@@ -141,6 +141,7 @@ namespace Mahys.Cli
 
                     VerifierLecturesMultiples(sonde);
                     VerifierScanner(sonde);
+                    VerifierScannerFormes(sonde);
                     VerifierRapport(sonde);
 
                     // Silence : on interroge l'esclave n°2, qui n'existe pas.
@@ -272,6 +273,70 @@ namespace Mahys.Cli
                 Verifier("résultats partiels conservés : " + partiel.Count + " adresses  (attendu : 10, soit 100..109)",
                          string.Join(",", partiel.Select(r => r.Address)) == Suite(100, 109));
             }
+        }
+
+        // ------------------------------------------------------------------
+        //  Le scanner avec une forme de lecture (plusieurs points à la fois)
+        // ------------------------------------------------------------------
+        private static void VerifierScannerFormes(ModbusProbe sonde)
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== Scanner : formes de lecture ===");
+
+            ModbusScanner scanner = new ModbusScanner(sonde);
+            ReadForm paires = new ReadForm(ModbusFunction.ReadHoldingRegisters, 2);
+
+            // 100..110 en paires : les départs 100 à 108 réussissent (108 lit 108+109).
+            // Le départ 109 lit 109+110 et 110 n'existe pas : refus du bloc, non gardé.
+            ProgressionSynchrone suivi = new ProgressionSynchrone();
+            List<ProbeResult> trouves = scanner.Scan(paires, new ScanRange(100, 110),
+                                                     suivi, CancellationToken.None);
+
+            Verifier("FC03 x2 sur 100..110 : départs trouvés " + Adresses(trouves)
+                     + "  (attendu : " + Suite(100, 108) + ")",
+                     trouves.All(r => r.Exists) && Adresses(trouves) == Suite(100, 108));
+
+            Verifier("première lecture : " + (trouves.Count > 0 ? trouves[0].ToString() : "(aucune)")
+                     + "  (attendu : 1000 1001)",
+                     trouves.Count > 0 && string.Join(" ", trouves[0].Values) == "1000 1001");
+
+            ScanProgress derniere = suivi.Rapports.Count > 0 ? suivi.Rapports.Last() : null;
+            Verifier("progression : "
+                     + (derniere == null ? "(aucune)" : derniere.Form + " " + derniere.Done + "/" + derniere.Total)
+                     + "  (attendu : FC03 x2 11/11)",
+                     derniere != null && derniere.Form.Equals(paires)
+                     && derniere.Done == 11 && derniere.Total == 11);
+
+            // 199..202 en paires : seul 200 réussit (200+201). Le float 123.456 revient d'un coup.
+            List<ProbeResult> flottant = scanner.Scan(paires, new ScanRange(199, 202),
+                                                      null, CancellationToken.None);
+            Verifier("FC03 x2 sur 199..202 : départs trouvés " + Adresses(flottant) + "  (attendu : 200)",
+                     Adresses(flottant) == "200");
+
+            float valeur = 0;
+            if (flottant.Count == 1 && flottant[0].Values.Count == 2)
+            {
+                uint bits = ((uint)flottant[0].Values[0] << 16) | flottant[0].Values[1];
+                valeur = BitConverter.ToSingle(BitConverter.GetBytes(bits), 0);
+            }
+            Verifier("la paire en 200 forme le float " + valeur + "  (attendu : 123.456)",
+                     Math.Abs(valeur - 123.456f) < 0.001f);
+
+            // Fin de plage : le dernier départ possible pour 2 points est 65534.
+            ProgressionSynchrone suiviFin = new ProgressionSynchrone();
+            List<ProbeResult> fin = scanner.Scan(paires, new ScanRange(65534, 65535),
+                                                 suiviFin, CancellationToken.None);
+            Verifier("65534..65535 en paires : " + suiviFin.Rapports.LastOrDefault()?.Total
+                     + " lecture(s), " + fin.Count + " trouvée(s)  (attendu : 1 lecture, 0 trouvée)",
+                     suiviFin.Rapports.Count == 1 && suiviFin.Rapports.Last().Total == 1 && fin.Count == 0);
+
+            // Départ au-delà du dernier possible : rien à scanner.
+            ProgressionSynchrone suiviVide = new ProgressionSynchrone();
+            List<ProbeResult> vide = scanner.Scan(paires, new ScanRange(65535, 65535),
+                                                  suiviVide, CancellationToken.None);
+            Verifier("65535..65535 en paires : " + vide.Count + " résultat(s), "
+                     + suiviVide.Rapports.Count + " annonce(s)  (attendu : rien du tout)",
+                     vide.Count == 0 && suiviVide.Rapports.Count == 0);
         }
 
         // ------------------------------------------------------------------

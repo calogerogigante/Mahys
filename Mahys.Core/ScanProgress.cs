@@ -6,24 +6,30 @@
     /// </summary>
     public sealed class ScanProgress
     {
-        /// <summary>La fonction Modbus en cours de scan.</summary>
-        public ModbusFunction Function { get; }
+        /// <summary>La forme de lecture en cours de scan (fonction + nombre de points).</summary>
+        public ReadForm Form { get; }
 
-        /// <summary>La dernière adresse sondée.</summary>
+        /// <summary>La fonction Modbus en cours de scan.</summary>
+        public ModbusFunction Function
+        {
+            get { return Form.Function; }
+        }
+
+        /// <summary>La dernière adresse de départ sondée.</summary>
         public int Address { get; }
 
-        /// <summary>Combien d'adresses ont déjà été sondées.</summary>
+        /// <summary>Combien d'adresses de départ ont déjà été sondées.</summary>
         public int Done { get; }
 
-        /// <summary>Combien d'adresses il y a au total dans la plage.</summary>
+        /// <summary>Combien d'adresses de départ il y a au total pour cette forme.</summary>
         public int Total { get; }
 
-        /// <summary>Combien d'adresses ont répondu avec une valeur jusqu'ici.</summary>
+        /// <summary>Combien de lectures ont répondu avec des valeurs jusqu'ici.</summary>
         public int Found { get; }
 
-        public ScanProgress(ModbusFunction function, int address, int done, int total, int found)
+        public ScanProgress(ReadForm form, int address, int done, int total, int found)
         {
-            Function = function;
+            Form = form;
             Address = address;
             Done = done;
             Total = total;
