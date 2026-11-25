@@ -143,6 +143,7 @@ namespace Mahys.Cli
                     VerifierScanner(sonde);
                     VerifierScannerFormes(sonde);
                     VerifierRapport(sonde);
+                    VerifierRapportFormes(sonde);
 
                     // Silence : on interroge l'esclave n°2, qui n'existe pas.
                     // Attendu : pas de réponse, après UN SEUL délai de 500 ms
@@ -401,6 +402,43 @@ namespace Mahys.Cli
                          + "  (attendu : 5,6)",
                          Adresses(partiel.GetFound(ModbusFunction.ReadDiscreteInputs)) == "5,6");
             }
+        }
+
+        // ------------------------------------------------------------------
+        //  Le rapport rangé par forme de lecture
+        // ------------------------------------------------------------------
+        private static void VerifierRapportFormes(ModbusProbe sonde)
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== Rapport par forme de lecture (FC03 x1 et FC03 x2, plage 100..110) ===");
+
+            ModbusScanner scanner = new ModbusScanner(sonde);
+            ReadForm seul = new ReadForm(ModbusFunction.ReadHoldingRegisters, 1);
+            ReadForm paires = new ReadForm(ModbusFunction.ReadHoldingRegisters, 2);
+
+            ScanReport rapport = scanner.ScanForms(new[] { paires, seul },
+                                                   new ScanRange(100, 110),
+                                                   null, CancellationToken.None);
+
+            string formes = string.Join(",", rapport.Forms.Select(f => f.ToString()));
+            Verifier("formes du rapport : " + formes + "  (attendu : FC03 x1,FC03 x2, triées)",
+                     formes == "FC03 x1,FC03 x2");
+
+            int nbSeul = rapport.GetFound(seul).Count;
+            Verifier("FC03 x1 : " + nbSeul + " lecture(s) réussie(s)  (attendu : 10, soit 100..109)",
+                     nbSeul == 10);
+
+            int nbPaires = rapport.GetFound(paires).Count;
+            Verifier("FC03 x2 : " + nbPaires + " lecture(s) réussie(s)  (attendu : 9, soit 100..108)",
+                     nbPaires == 9);
+
+            Verifier("total trouvé : " + rapport.TotalFound + "  (attendu : 19)",
+                     rapport.TotalFound == 19);
+
+            //string fonctions = NomsDesFonctions(rapport.Functions);
+            string fonctions = NomsDesFonctions(rapport);
+            Verifier("fonctions du rapport : " + fonctions + "  (attendu : FC03, une seule fois)",
+                     fonctions == "FC03");
         }
 
         private static void VerifierFonctionDuRapport(ScanReport rapport, ModbusFunction fonction,

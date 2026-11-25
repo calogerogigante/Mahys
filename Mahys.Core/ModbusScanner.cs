@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading;
 
 namespace Mahys.Core
@@ -84,30 +85,42 @@ namespace Mahys.Core
         }
 
         /// <summary>
-        /// Scanne la même plage avec plusieurs fonctions, l'une après l'autre,
+        /// Scanne la même plage avec plusieurs formes de lecture, l'une après l'autre,
         /// et rassemble les résultats dans un rapport.
-        /// Si l'arrêt est demandé, on s'arrête là : le rapport contient les fonctions
+        /// Si l'arrêt est demandé, on s'arrête là : le rapport contient les formes
         /// déjà terminées, plus ce qui avait été trouvé dans celle qui était en cours.
         /// </summary>
-        public ScanReport ScanFunctions(IEnumerable<ModbusFunction> functions,
-                                        ScanRange range,
-                                        IProgress<ScanProgress> progress,
-                                        CancellationToken cancellationToken)
+        public ScanReport ScanForms(IEnumerable<ReadForm> forms,
+                                    ScanRange range,
+                                    IProgress<ScanProgress> progress,
+                                    CancellationToken cancellationToken)
         {
             ScanReport report = new ScanReport();
 
-            foreach (ModbusFunction function in functions)
+            foreach (ReadForm form in forms)
             {
                 if (cancellationToken.IsCancellationRequested)
                 {
                     break;
                 }
 
-                List<ProbeResult> results = Scan(function, range, progress, cancellationToken);
-                report.Add(function, results);
+                List<ProbeResult> results = Scan(form, range, progress, cancellationToken);
+                report.Add(form, results);
             }
 
             return report;
+        }
+
+        /// <summary>
+        /// Scanne la même plage avec plusieurs fonctions, un point par lecture.
+        /// </summary>
+        public ScanReport ScanFunctions(IEnumerable<ModbusFunction> functions,
+                                        ScanRange range,
+                                        IProgress<ScanProgress> progress,
+                                        CancellationToken cancellationToken)
+        {
+            return ScanForms(functions.Select(f => new ReadForm(f)),
+                             range, progress, cancellationToken);
         }
     }
 }
