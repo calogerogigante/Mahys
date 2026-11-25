@@ -4,6 +4,7 @@ using System.Diagnostics;
 using System.IO.Ports;
 using System.Linq;
 using System.Threading;
+using System.Xml.Linq;
 using Mahys.Core;
 
 namespace Mahys.Cli
@@ -16,6 +17,7 @@ namespace Mahys.Cli
         {
             VerifierScanRange();
             VerifierReadForm();
+            VerifierProfilXml();
             VerifierSondeContreFauxEsclave();
 
             Console.WriteLine();
@@ -31,6 +33,103 @@ namespace Mahys.Cli
             {
                 _ko++;
             }
+        }
+
+        // ------------------------------------------------------------------
+        //  Le profil XML (construit à la main, sans appareil)
+        // ------------------------------------------------------------------
+        private static void VerifierProfilXml()
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== Profil XML ===");
+
+            DeviceInfo appareil = new DeviceInfo();
+            appareil.Brand = "Acme";
+            appareil.Model = "PM-100";
+            appareil.SlaveId = 3;
+            appareil.BaudRate = 19200;
+            appareil.Parity = "Even";
+
+            ModbusFunction fc01 = ModbusFunction.ReadCoils;
+            ModbusFunction fc03 = ModbusFunction.ReadHoldingRegisters;
+            ModbusFunction fc04 = ModbusFunction.ReadInputRegisters;
+
+            ScanReport rapport = new ScanReport();
+            rapport.Add(new ReadForm(fc01), new[]
+            {
+                ProbeResult.FromValue(fc01, 10, 1)
+            });
+            rapport.Add(new ReadForm(fc03), new[]
+            {
+                ProbeResult.FromValue(fc03, 100, 1000),
+                ProbeResult.FromValue(fc03, 101, 1001),
+                ProbeResult.FromNoResponse(fc03, 102),
+                ProbeResult.FromException(fc03, 103, 4)
+            });
+            rapport.Add(new ReadForm(fc03, 2), new[]
+            {
+                ProbeResult.FromValues(fc03, 400, new ushort[] { 4000, 4001 })
+            });
+            rapport.Add(new ReadForm(fc04), new[]
+            {
+                ProbeResult.FromNoResponse(fc04, 300)
+            });
+
+            XDocument brut = ProfileXmlWriter.Build(appareil, new ScanRange(0, 310), rapport,
+                                                    new DateTime(2026, 11, 25, 18, 30, 0));
+
+            // On relit le texte produit, comme le ferait un autre programme.
+            XElement racine = XDocument.Parse(brut.ToString()).Root;
+
+            Verifier("racine : " + racine.Name + " version " + (string)racine.Attribute("formatVersion")
+                     + "  (attendu : MahysProfile version 1)",
+                     racine.Name == "MahysProfile" && (string)racine.Attribute("formatVersion") == "1");
+
+            XElement dev = racine.Element("Device");
+            string texteDev = (string)dev.Attribute("brand") + " / " + (string)dev.Attribute("model");
+            Verifier("appareil : " + texteDev + "  (attendu : Acme / PM-100)",
+                     texteDev == "Acme / PM-100");
+
+            XElement con = racine.Element("Connection");
+            string texteCon = (string)con.Attribute("slaveId") + "," + (string)con.Attribute("baudRate") + ","
+                              + (string)con.Attribute("parity") + "," + (string)con.Attribute("dataBits") + ","
+                              + (string)con.Attribute("stopBits");
+            Verifier("connexion : " + texteCon + "  (attendu : 3,19200,Even,8,One)",
+                     texteCon == "3,19200,Even,8,One");
+
+            XElement scan = racine.Element("Scan");
+            string texteScan = (string)scan.Attribute("rangeStart") + ".." + (string)scan.Attribute("rangeEnd")
+                               + " le " + (string)scan.Attribute("date");
+            Verifier("scan : " + texteScan + "  (attendu : 0..310 le 2026-11-25T18:30:00)",
+                     texteScan == "0..310 le 2026-11-25T18:30:00");
+
+            // Un <Read> par forme qui a trouvé quelque chose : FC04 (silence seulement) n'en a pas.
+            IEnumerable<XElement> lectures = racine.Element("Reads").Elements("Read");
+            string formes = string.Join(",", lectures.Select(e =>
+                (string)e.Attribute("functionCode") + "/" + (string)e.Attribute("registerCount")));
+            Verifier("lectures (fonction/nombre) : " + formes + "  (attendu : 1/1,3/1,3/2)",
+                     formes == "1/1,3/1,3/2");
+
+            XElement lecture3x1 = lectures.First(e => (string)e.Attribute("functionCode") == "3"
+                                                    && (string)e.Attribute("registerCount") == "1");
+            string adresses = string.Join(",", lecture3x1.Elements("Point").Select(p => (string)p.Attribute("address")));
+            Verifier("FC03 x1 : points " + adresses + "  (attendu : 100,101, sans les anomalies)",
+                     adresses == "100,101");
+
+            XElement point = lectures.First(e => (string)e.Attribute("registerCount") == "2")
+                                     .Element("Point");
+            string textePoint = (string)point.Attribute("address") + " = " + (string)point.Attribute("values")
+                                + ", accès " + (string)point.Attribute("access")
+                                + ", description \"" + (string)point.Attribute("description") + "\"";
+            Verifier("FC03 x2 : " + textePoint + "  (attendu : 400 = 4000 4001, accès r, description vide)",
+                     textePoint == "400 = 4000 4001, accès r, description \"\"");
+
+            string anomalies = string.Join(",", racine.Element("Anomalies").Elements("Anomaly").Select(a =>
+                (string)a.Attribute("kind") + "@" + (string)a.Attribute("address")
+                + (a.Attribute("exceptionCode") != null ? "/" + (string)a.Attribute("exceptionCode") : "")));
+            Verifier("anomalies : " + anomalies
+                     + "  (attendu : NoResponse@102,OtherException@103/4,NoResponse@300)",
+                     anomalies == "NoResponse@102,OtherException@103/4,NoResponse@300");
         }
 
         // ------------------------------------------------------------------
