@@ -8,12 +8,22 @@ namespace Mahys.FakeSlave
     /// Une zone mémoire Modbus "à trous" : seules les adresses explicitement
     /// définies existent. Les autres répondent par l'exception Modbus 02
     /// (Illegal Data Address), comme un vrai appareil.
+    /// Certaines adresses peuvent former un "groupe" : elles ne répondent alors
+    /// que si la lecture reçue correspond exactement au groupe (même départ,
+    /// même nombre de points), comme certains vrais appareils.
     /// Chaque lecture reçue est affichée dans la console.
     /// </summary>
     public sealed class SparsePointSource<T> : IPointSource<T>
     {
+        private sealed class Groupe
+        {
+            public int Debut;
+            public int Longueur;
+        }
+
         private readonly string _nom;
         private readonly Dictionary<int, T> _points = new Dictionary<int, T>();
+        private readonly Dictionary<int, Groupe> _groupes = new Dictionary<int, Groupe>();
 
         public SparsePointSource(string nom)
         {
@@ -24,6 +34,24 @@ namespace Mahys.FakeSlave
         public void Set(ushort address, T value)
         {
             _points[address] = value;
+        }
+
+        /// <summary>
+        /// Définit un groupe d'adresses consécutives, lisible seulement d'un seul bloc :
+        /// une lecture qui touche une adresse du groupe doit commencer au début du groupe
+        /// et porter exactement sur toute sa longueur.
+        /// </summary>
+        public void SetGroup(ushort start, T[] values)
+        {
+            Groupe groupe = new Groupe();
+            groupe.Debut = start;
+            groupe.Longueur = values.Length;
+
+            for (int i = 0; i < values.Length; i++)
+            {
+                _points[start + i] = values[i];
+                _groupes[start + i] = groupe;
+            }
         }
 
         public T[] ReadPoints(ushort startAddress, ushort numberOfPoints)
@@ -38,6 +66,15 @@ namespace Mahys.FakeSlave
                 if (!_points.TryGetValue(address, out value))
                 {
                     Journal("lecture @" + startAddress + " x" + numberOfPoints + " -> exception 02");
+                    throw new InvalidModbusRequestException(SlaveExceptionCodes.IllegalDataAddress);
+                }
+
+                Groupe groupe;
+                if (_groupes.TryGetValue(address, out groupe)
+                    && (startAddress != groupe.Debut || numberOfPoints != groupe.Longueur))
+                {
+                    Journal("lecture @" + startAddress + " x" + numberOfPoints
+                            + " -> exception 02 (groupe @" + groupe.Debut + " x" + groupe.Longueur + " lisible d'un bloc seulement)");
                     throw new InvalidModbusRequestException(SlaveExceptionCodes.IllegalDataAddress);
                 }
 

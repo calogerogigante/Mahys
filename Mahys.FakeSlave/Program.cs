@@ -181,6 +181,12 @@ namespace Mahys.FakeSlave
                 store.HoldingRegisters.Set((ushort)(20090 + i), (ushort)(7000 + i));
             }
 
+            // FC03 : deux zones lisibles d'un bloc seulement (comme certains vrais appareils)
+            //   400-401 : uniquement par une lecture de 2 registres commençant en 400
+            //   500-503 : uniquement par une lecture de 4 registres commençant en 500
+            store.HoldingRegisters.SetGroup(400, new ushort[] { 4000, 4001 });
+            store.HoldingRegisters.SetGroup(500, new ushort[] { 5000, 5001, 5002, 5003 });
+
             // FC04 : registres d'entrée 300 à 305 (valeurs 500 à 505)
             for (int i = 0; i < 6; i++)
             {
@@ -195,6 +201,8 @@ namespace Mahys.FakeSlave
             Console.WriteLine("  FC01 bobines          : 10, 11, 20");
             Console.WriteLine("  FC02 entrées          : 5, 6");
             Console.WriteLine("  FC03 registres maint. : 100-109, 200-201 (float 123.456), 20090-20100");
+            Console.WriteLine("                          400-401 (lisibles par bloc de 2 seulement)");
+            Console.WriteLine("                          500-503 (lisibles par bloc de 4 seulement)");
             Console.WriteLine("  FC04 registres entrée : 300-305");
             Console.WriteLine();
         }

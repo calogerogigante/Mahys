@@ -144,6 +144,7 @@ namespace Mahys.Cli
                     VerifierScannerFormes(sonde);
                     VerifierRapport(sonde);
                     VerifierRapportFormes(sonde);
+                    VerifierZonesParBlocs(sonde);
 
                     // Silence : on interroge l'esclave n°2, qui n'existe pas.
                     // Attendu : pas de réponse, après UN SEUL délai de 500 ms
@@ -439,6 +440,62 @@ namespace Mahys.Cli
             string fonctions = NomsDesFonctions(rapport);
             Verifier("fonctions du rapport : " + fonctions + "  (attendu : FC03, une seule fois)",
                      fonctions == "FC03");
+        }
+
+        // ------------------------------------------------------------------
+        //  Les zones lisibles d'un bloc seulement
+        // ------------------------------------------------------------------
+        private static void VerifierZonesParBlocs(ModbusProbe sonde)
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== Zones lisibles d'un bloc seulement (FC03 400-401 et 500-503) ===");
+
+            ModbusScanner scanner = new ModbusScanner(sonde);
+            ReadForm seul = new ReadForm(ModbusFunction.ReadHoldingRegisters, 1);
+            ReadForm paires = new ReadForm(ModbusFunction.ReadHoldingRegisters, 2);
+            ReadForm quadruples = new ReadForm(ModbusFunction.ReadHoldingRegisters, 4);
+
+            ProbeResult r = sonde.Probe(ModbusFunction.ReadHoldingRegisters, 400, 1);
+            Verifier("FC03 @400 seul : " + r + "  (attendu : refusé, exception 02)",
+                     r.Outcome == ProbeOutcome.IllegalAddress);
+
+            r = sonde.Probe(ModbusFunction.ReadHoldingRegisters, 401, 1);
+            Verifier("FC03 @401 seul : " + r + "  (attendu : refusé, exception 02)",
+                     r.Outcome == ProbeOutcome.IllegalAddress);
+
+            r = sonde.Probe(ModbusFunction.ReadHoldingRegisters, 400, 2);
+            Verifier("FC03 @400 x2 : " + r + "  (attendu : 4000 4001)",
+                     r.Exists && string.Join(" ", r.Values) == "4000 4001");
+
+            r = sonde.Probe(ModbusFunction.ReadHoldingRegisters, 500, 2);
+            Verifier("FC03 @500 x2 : " + r + "  (attendu : refusé, il faut 4 registres)",
+                     r.Outcome == ProbeOutcome.IllegalAddress);
+
+            r = sonde.Probe(ModbusFunction.ReadHoldingRegisters, 500, 4);
+            Verifier("FC03 @500 x4 : " + r + "  (attendu : 5000 5001 5002 5003)",
+                     r.Exists && string.Join(" ", r.Values) == "5000 5001 5002 5003");
+
+            List<ProbeResult> parUn = scanner.Scan(seul, new ScanRange(395, 505), null, CancellationToken.None);
+            Verifier("scan x1 sur 395..505 : " + parUn.Count + " trouvée(s)  (attendu : 0)",
+                     parUn.Count == 0);
+
+            List<ProbeResult> parDeux = scanner.Scan(paires, new ScanRange(395, 505), null, CancellationToken.None);
+            Verifier("scan x2 sur 395..505 : départs trouvés " + Adresses(parDeux) + "  (attendu : 400)",
+                     Adresses(parDeux) == "400");
+
+            List<ProbeResult> parQuatre = scanner.Scan(quadruples, new ScanRange(395, 505), null, CancellationToken.None);
+            Verifier("scan x4 sur 395..505 : départs trouvés " + Adresses(parQuatre) + "  (attendu : 500)",
+                     Adresses(parQuatre) == "500");
+
+            ScanReport rapport = scanner.ScanForms(new[] { seul, paires, quadruples },
+                                                   new ScanRange(395, 505),
+                                                   null, CancellationToken.None);
+            string formes = string.Join(",", rapport.Forms.Select(f => f.ToString()));
+            Verifier("formes du rapport : " + formes + "  (attendu : FC03 x1,FC03 x2,FC03 x4)",
+                     formes == "FC03 x1,FC03 x2,FC03 x4");
+
+            Verifier("total trouvé : " + rapport.TotalFound + "  (attendu : 2)",
+                     rapport.TotalFound == 2);
         }
 
         private static void VerifierFonctionDuRapport(ScanReport rapport, ModbusFunction fonction,
