@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mahys.Cli", "Mahys.Cli\Mahy
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mahys.FakeSlave", "Mahys.FakeSlave\Mahys.FakeSlave.csproj", "{210EC744-C64F-4CF3-91E4-9CC0E4548B22}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Mahys.App", "Mahys.App\Mahys.App.csproj", "{773DF86E-1DB1-407B-903D-3F5ACDC717A9}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{210EC744-C64F-4CF3-91E4-9CC0E4548B22}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{210EC744-C64F-4CF3-91E4-9CC0E4548B22}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{210EC744-C64F-4CF3-91E4-9CC0E4548B22}.Release|Any CPU.Build.0 = Release|Any CPU
+		{773DF86E-1DB1-407B-903D-3F5ACDC717A9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{773DF86E-1DB1-407B-903D-3F5ACDC717A9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{773DF86E-1DB1-407B-903D-3F5ACDC717A9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{773DF86E-1DB1-407B-903D-3F5ACDC717A9}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
