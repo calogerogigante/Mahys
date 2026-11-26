@@ -20,6 +20,7 @@ namespace Mahys.Cli
             VerifierReadForm();
             VerifierProfilXml();
             VerifierProfilInvalide();
+            VerifierInterpretation();
             VerifierSondeContreFauxEsclave();
 
             Console.WriteLine();
@@ -270,6 +271,85 @@ namespace Mahys.Cli
                 return false;
             }
             catch (InvalidDataException)
+            {
+                return true;
+            }
+        }
+
+        // ------------------------------------------------------------------
+        //  Lire les registres sous toutes leurs formes (sans matériel)
+        // ------------------------------------------------------------------
+        private static void VerifierInterpretation()
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== Interprétation des valeurs ===");
+
+            string binaire = ValueInterpreter.ToBinary(new ushort[] { 0x0001, 0x8000 });
+            Verifier("binaire de 0x0001 0x8000 : " + binaire + "  (attendu : 0000000000000001 1000000000000000)",
+                     binaire == "0000000000000001 1000000000000000");
+
+            ulong nonSigne = ValueInterpreter.ToUnsigned(new ushort[] { 65535 }, WordOrder.HighWordFirst);
+            long signe = ValueInterpreter.ToSigned(new ushort[] { 65535 }, WordOrder.HighWordFirst);
+            Verifier("un registre à 65535 : non signé " + nonSigne + ", signé " + signe + "  (attendu : 65535 et -1)",
+                     nonSigne == 65535 && signe == -1);
+
+            ulong fortD = ValueInterpreter.ToUnsigned(new ushort[] { 1, 2 }, WordOrder.HighWordFirst);
+            ulong faibleD = ValueInterpreter.ToUnsigned(new ushort[] { 1, 2 }, WordOrder.LowWordFirst);
+            Verifier("registres 1 et 2 : poids fort d'abord " + fortD + ", poids faible d'abord " + faibleD
+                     + "  (attendu : 65538 et 131073)",
+                     fortD == 65538 && faibleD == 131073);
+
+            long deux = ValueInterpreter.ToSigned(new ushort[] { 0xFFFF, 0xFFFE }, WordOrder.HighWordFirst);
+            Verifier("2 registres 0xFFFF 0xFFFE signé : " + deux + "  (attendu : -2)", deux == -2);
+
+            long trois = ValueInterpreter.ToSigned(new ushort[] { 0xFFFF, 0xFFFF, 0xFFFE }, WordOrder.HighWordFirst);
+            Verifier("3 registres 0xFFFF 0xFFFF 0xFFFE signé (48 bits) : " + trois + "  (attendu : -2)", trois == -2);
+
+            long quatre = ValueInterpreter.ToSigned(new ushort[] { 0xFFFF, 0xFFFF, 0xFFFF, 0xFFFF }, WordOrder.HighWordFirst);
+            Verifier("4 registres à 0xFFFF signé : " + quatre + "  (attendu : -1)", quatre == -1);
+
+            ulong quatreNonSigne = ValueInterpreter.ToUnsigned(new ushort[] { 0, 0, 0, 1 }, WordOrder.LowWordFirst);
+            Verifier("4 registres 0 0 0 1, poids faible d'abord : " + quatreNonSigne
+                     + "  (attendu : 281474976710656, soit 1 décalé de 48 bits)",
+                     quatreNonSigne == 281474976710656UL);
+
+            // Le float 123,456, une fois avec le poids fort d'abord, une fois avec le poids faible d'abord.
+            uint bitsFloat = BitConverter.ToUInt32(BitConverter.GetBytes(123.456f), 0);
+            ushort fort = (ushort)(bitsFloat >> 16);
+            ushort faible = (ushort)(bitsFloat & 0xFFFF);
+            float f1 = ValueInterpreter.ToFloat(new ushort[] { fort, faible }, WordOrder.HighWordFirst);
+            float f2 = ValueInterpreter.ToFloat(new ushort[] { faible, fort }, WordOrder.LowWordFirst);
+            Verifier("float 123,456 dans les deux ordres : " + f1 + " et " + f2 + "  (attendu : 123.456 deux fois)",
+                     Math.Abs(f1 - 123.456f) < 0.001f && Math.Abs(f2 - 123.456f) < 0.001f);
+
+            // Le double 1,5 sur 4 registres.
+            ulong bitsDouble = (ulong)BitConverter.DoubleToInt64Bits(1.5);
+            ushort[] motsDouble = new ushort[]
+            {
+                (ushort)((bitsDouble >> 48) & 0xFFFF),
+                (ushort)((bitsDouble >> 32) & 0xFFFF),
+                (ushort)((bitsDouble >> 16) & 0xFFFF),
+                (ushort)(bitsDouble & 0xFFFF)
+            };
+            double d = ValueInterpreter.ToDouble(motsDouble, WordOrder.HighWordFirst);
+            Verifier("double sur 4 registres : " + d + "  (attendu : 1,5)", d == 1.5);
+
+            bool refuse = LeveArgumentException(() => ValueInterpreter.ToFloat(new ushort[] { 1 }, WordOrder.HighWordFirst))
+                          && LeveArgumentException(() => ValueInterpreter.ToUnsigned(new ushort[0], WordOrder.HighWordFirst))
+                          && LeveArgumentException(() => ValueInterpreter.ToUnsigned(new ushort[5], WordOrder.HighWordFirst));
+            Verifier("float sur 1 registre, entier sur 0 ou 5 registres : tous refusés = " + refuse + "  (attendu : True)",
+                     refuse);
+        }
+
+        /// <summary>Dit si l'action lève bien une ArgumentException (ou une de ses sous-classes).</summary>
+        private static bool LeveArgumentException(Action action)
+        {
+            try
+            {
+                action();
+                return false;
+            }
+            catch (ArgumentException)
             {
                 return true;
             }

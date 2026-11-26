@@ -64,6 +64,8 @@
     <Compile Include="ScanRange.cs" />
     <Compile Include="ScanReport.cs" />
     <Compile Include="SerialModbusConnection.cs" />
+    <Compile Include="ValueInterpreter.cs" />
+    <Compile Include="WordOrder.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
