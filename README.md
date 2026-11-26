@@ -45,6 +45,10 @@
 - NuGet packages restore automatically: [NModbus](https://github.com/NModbus/NModbus) 3.0.81 and NModbus.Serial.
 - For the console bench, two USB-RS485 adapters wired A to A and B to B: the fake device runs on one port, the scanner on the other.
 
+### License
+
+[MIT](LICENSE) © Calogero GIGANTE
+
 ## Français
 
 **Mahys** (*Modbus Adresses HYper Scanner*) est un outil Windows qui scanne un esclave Modbus RTU (liaison série) sur une plage d'adresses, avec toutes les formes de lecture, et note les adresses qui répondent.
@@ -79,3 +83,7 @@
 - Visual Studio 2022, .NET Framework 4.8.1.
 - Les paquets NuGet se restaurent automatiquement : [NModbus](https://github.com/NModbus/NModbus) 3.0.81 et NModbus.Serial.
 - Pour le banc en console, deux adaptateurs USB-RS485 câblés A sur A et B sur B : le faux appareil tourne sur un port, le scanner sur l'autre.
+
+### Licence
+
+[MIT](LICENSE) © Calogero GIGANTE
