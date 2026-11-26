@@ -121,4 +121,8 @@
     <value>Mahys - Modbus address scanner</value>
     <comment>Window title</comment>
   </data>
+  <data name="Menu_Language" xml:space="preserve">
+    <value>Language</value>
+    <comment>Language menu</comment>
+  </data>
 </root>

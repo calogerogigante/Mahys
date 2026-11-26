@@ -68,5 +68,14 @@ namespace Mahys.App {
                 return ResourceManager.GetString("MainForm_Title", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Language.
+        /// </summary>
+        internal static string Menu_Language {
+            get {
+                return ResourceManager.GetString("Menu_Language", resourceCulture);
+            }
+        }
     }
 }
