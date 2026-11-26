@@ -21,6 +21,7 @@ namespace Mahys.Cli
             VerifierProfilXml();
             VerifierProfilInvalide();
             VerifierInterpretation();
+            VerifierOuvertureConnexion();
             VerifierSondeContreFauxEsclave();
 
             Console.WriteLine();
@@ -356,6 +357,32 @@ namespace Mahys.Cli
         }
 
         // ------------------------------------------------------------------
+        //  Ouvrir une connexion avec un DeviceInfo : réglages refusés (sans matériel)
+        // ------------------------------------------------------------------
+        private static void VerifierOuvertureConnexion()
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== Ouverture d'une connexion : réglages refusés ===");
+
+            // Le port COM99 n'existe pas : si la vérification passe, c'est que le refus
+            // a lieu avant toute tentative d'ouverture du port.
+            DeviceInfo mauvaiseParite = new DeviceInfo();
+            mauvaiseParite.Parity = "Space";
+            bool refuseParite = LeveArgumentException(() => SerialModbusConnection.Open("COM99", mauvaiseParite, 500));
+            Verifier("parité Space refusée = " + refuseParite + "  (attendu : True)", refuseParite);
+
+            DeviceInfo mauvaisArret = new DeviceInfo();
+            mauvaisArret.StopBits = "OnePointFive";
+            bool refuseArret = LeveArgumentException(() => SerialModbusConnection.Open("COM99", mauvaisArret, 500));
+            Verifier("bits d'arrêt OnePointFive refusés = " + refuseArret + "  (attendu : True)", refuseArret);
+
+            DeviceInfo mauvaisesDonnees = new DeviceInfo();
+            mauvaisesDonnees.DataBits = 9;
+            bool refuseDonnees = LeveArgumentException(() => SerialModbusConnection.Open("COM99", mauvaisesDonnees, 500));
+            Verifier("9 bits de données refusés = " + refuseDonnees + "  (attendu : True)", refuseDonnees);
+        }
+
+        // ------------------------------------------------------------------
         //  ScanRange (inchangé)
         // ------------------------------------------------------------------
         private static void VerifierScanRange()
@@ -424,7 +451,7 @@ namespace Mahys.Cli
             try
             {
                 using (SerialModbusConnection connexion =
-                       new SerialModbusConnection(portName, 38400, Parity.None, 8, StopBits.One, 500))
+                        SerialModbusConnection.Open(portName, new DeviceInfo(), 500))
                 {
                     ModbusProbe sonde = connexion.CreateProbe(1);
 

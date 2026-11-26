@@ -44,6 +44,44 @@ namespace Mahys.Core
             }
         }
 
+        /// <summary>
+        /// Ouvre la connexion avec les réglages d'un DeviceInfo (vitesse, parité, bits de données,
+        /// bits d'arrêt). Seules les valeurs que Mahys accepte sont permises : tout le reste est refusé
+        /// avant d'ouvrir le port.
+        /// </summary>
+        public static SerialModbusConnection Open(string portName, DeviceInfo device, int timeoutMilliseconds)
+        {
+            Parity parity;
+            switch (device.Parity)
+            {
+                case "None": parity = Parity.None; break;
+                case "Even": parity = Parity.Even; break;
+                case "Odd": parity = Parity.Odd; break;
+                default:
+                    throw new System.ArgumentException("Parité non permise : \"" + device.Parity
+                                                       + "\" (attendu : None, Even ou Odd).", "device");
+            }
+
+            StopBits stopBits;
+            switch (device.StopBits)
+            {
+                case "One": stopBits = StopBits.One; break;
+                case "Two": stopBits = StopBits.Two; break;
+                default:
+                    throw new System.ArgumentException("Bits d'arrêt non permis : \"" + device.StopBits
+                                                       + "\" (attendu : One ou Two).", "device");
+            }
+
+            if (device.DataBits < 7 || device.DataBits > 8)
+            {
+                throw new System.ArgumentException("Bits de données non permis : " + device.DataBits
+                                                   + " (attendu : 7 ou 8).", "device");
+            }
+
+            return new SerialModbusConnection(portName, device.BaudRate, parity, device.DataBits,
+                                              stopBits, timeoutMilliseconds);
+        }
+
         /// <summary>Crée une sonde pour interroger l'esclave dont on donne l'adresse.</summary>
         public ModbusProbe CreateProbe(byte slaveId)
         {
