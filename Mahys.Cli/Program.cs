@@ -22,6 +22,7 @@ namespace Mahys.Cli
             VerifierProfilInvalide();
             VerifierInterpretation();
             VerifierOuvertureConnexion();
+            VerifierEnsembleDePlages();
             VerifierSondeContreFauxEsclave();
 
             Console.WriteLine();
@@ -380,6 +381,52 @@ namespace Mahys.Cli
             mauvaisesDonnees.DataBits = 9;
             bool refuseDonnees = LeveArgumentException(() => SerialModbusConnection.Open("COM99", mauvaisesDonnees, 500));
             Verifier("9 bits de données refusés = " + refuseDonnees + "  (attendu : True)", refuseDonnees);
+        }
+
+        // ------------------------------------------------------------------
+        //  Plusieurs plages d'adresses (sans matériel)
+        // ------------------------------------------------------------------
+        private static void VerifierEnsembleDePlages()
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== Ensemble de plages ===");
+
+            ScanRangeSet une = new ScanRangeSet(new[] { new ScanRange(10, 20) });
+            Verifier("une seule plage : " + une + ", " + une.Count + " adresses  (attendu : 10..20, 11 adresses)",
+                     une.ToString() == "10..20" && une.Count == 11);
+
+            ScanRangeSet deux = new ScanRangeSet(new[] { new ScanRange(40000, 40010), new ScanRange(1000, 1005) });
+            Verifier("deux plages séparées, données dans le désordre : " + deux + ", " + deux.Count
+                     + " adresses  (attendu : 1000..1005, 40000..40010, 17 adresses)",
+                     deux.ToString() == "1000..1005, 40000..40010" && deux.Count == 17);
+
+            ScanRangeSet chevauche = new ScanRangeSet(new[] { new ScanRange(10, 20), new ScanRange(15, 30) });
+            Verifier("plages qui se chevauchent : " + chevauche + "  (attendu : 10..30)",
+                     chevauche.ToString() == "10..30");
+
+            ScanRangeSet touche = new ScanRangeSet(new[] { new ScanRange(10, 20), new ScanRange(21, 30) });
+            Verifier("plages qui se touchent : " + touche + "  (attendu : 10..30)",
+                     touche.ToString() == "10..30");
+
+            ScanRangeSet trou = new ScanRangeSet(new[] { new ScanRange(10, 20), new ScanRange(22, 30) });
+            Verifier("plages séparées par une adresse libre : " + trou + "  (attendu : 10..20, 22..30)",
+                     trou.ToString() == "10..20, 22..30");
+
+            ScanRangeSet incluse = new ScanRangeSet(new[] { new ScanRange(10, 100), new ScanRange(20, 30) });
+            Verifier("plage incluse dans une autre : " + incluse + "  (attendu : 10..100)",
+                     incluse.ToString() == "10..100");
+
+            ScanRangeSet quatre = new ScanRangeSet(new[]
+            {
+                new ScanRange(3000, 3010), new ScanRange(1000, 1010),
+                new ScanRange(1005, 1020), new ScanRange(40000, 40000)
+            });
+            Verifier("quatre plages mélangées : " + quatre + ", " + quatre.Count
+                     + " adresses  (attendu : 1000..1020, 3000..3010, 40000..40000, 33 adresses)",
+                     quatre.ToString() == "1000..1020, 3000..3010, 40000..40000" && quatre.Count == 33);
+
+            bool refuseVide = LeveArgumentException(() => new ScanRangeSet(new ScanRange[0]));
+            Verifier("aucune plage : refusé = " + refuseVide + "  (attendu : True)", refuseVide);
         }
 
         // ------------------------------------------------------------------

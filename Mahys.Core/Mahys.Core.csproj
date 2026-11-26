@@ -62,6 +62,7 @@
     <Compile Include="ScanProfile.cs" />
     <Compile Include="ScanProgress.cs" />
     <Compile Include="ScanRange.cs" />
+    <Compile Include="ScanRangeSet.cs" />
     <Compile Include="ScanReport.cs" />
     <Compile Include="SerialModbusConnection.cs" />
     <Compile Include="ValueInterpreter.cs" />
