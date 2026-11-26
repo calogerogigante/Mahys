@@ -15,6 +15,7 @@ namespace Mahys.App
         public MainForm()
         {
             InitializeComponent();
+            Text = Strings.MainForm_Title;
         }
     }
 }
