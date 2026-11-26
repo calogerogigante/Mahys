@@ -19,6 +19,7 @@ namespace Mahys.Cli
             VerifierScanRange();
             VerifierReadForm();
             VerifierProfilXml();
+            VerifierProfilInvalide();
             VerifierSondeContreFauxEsclave();
 
             Console.WriteLine();
@@ -209,6 +210,69 @@ namespace Mahys.Cli
             }
             Verifier("une version de format inconnue est refusée = " + refuseVersion + "  (attendu : True)",
                      refuseVersion);
+        }
+
+        // ------------------------------------------------------------------
+        //  Un profil modifié à la main : les valeurs hors limites sont refusées
+        // ------------------------------------------------------------------
+        private static void VerifierProfilInvalide()
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== Profil : valeurs hors limites ===");
+
+            // Un profil valide dont on remplace quatre valeurs : esclave, parité, nombre de points, adresse.
+            Verifier("profil de base (esclave 1, None, x1, adresse 100) accepté = "
+                     + ProfilEstRefuse("1", "None", "1", "100") + "  (attendu : False, il est valide)",
+                     !ProfilEstRefuse("1", "None", "1", "100"));
+
+            Verifier("esclave 300 refusé = " + ProfilEstRefuse("300", "None", "1", "100") + "  (attendu : True)",
+                     ProfilEstRefuse("300", "None", "1", "100"));
+
+            Verifier("parité Space refusée = " + ProfilEstRefuse("1", "Space", "1", "100") + "  (attendu : True)",
+                     ProfilEstRefuse("1", "Space", "1", "100"));
+
+            Verifier("FC03 en 126 registres refusé = " + ProfilEstRefuse("1", "None", "126", "100") + "  (attendu : True)",
+                     ProfilEstRefuse("1", "None", "126", "100"));
+
+            Verifier("adresse 65535 lue en paire refusée = " + ProfilEstRefuse("1", "None", "2", "65535") + "  (attendu : True)",
+                     ProfilEstRefuse("1", "None", "2", "65535"));
+
+            Verifier("adresse 70000 refusée (et non transformée en 4464) = "
+                     + ProfilEstRefuse("1", "None", "1", "70000") + "  (attendu : True)",
+                     ProfilEstRefuse("1", "None", "1", "70000"));
+
+            Verifier("adresse 65535 lue seule acceptée = " + !ProfilEstRefuse("1", "None", "1", "65535") + "  (attendu : True)",
+                     !ProfilEstRefuse("1", "None", "1", "65535"));
+
+            Verifier("adresse 65534 lue en paire acceptée = " + !ProfilEstRefuse("1", "None", "2", "65534") + "  (attendu : True)",
+                     !ProfilEstRefuse("1", "None", "2", "65534"));
+        }
+
+        /// <summary>
+        /// Construit un petit profil avec les valeurs données et dit si le lecteur le refuse.
+        /// </summary>
+        private static bool ProfilEstRefuse(string esclave, string parite, string nombre, string adresse)
+        {
+            string xml = "<MahysProfile formatVersion=\"1\">"
+                + "<Device brand=\"A\" model=\"B\" />"
+                + "<Connection slaveId=\"" + esclave + "\" baudRate=\"38400\" parity=\"" + parite
+                + "\" dataBits=\"8\" stopBits=\"One\" />"
+                + "<Scan rangeStart=\"0\" rangeEnd=\"100\" date=\"2026-11-25T18:30:00\" />"
+                + "<Reads><Read functionCode=\"3\" registerCount=\"" + nombre + "\">"
+                + "<Point address=\"" + adresse + "\" values=\"\" access=\"r\" description=\"\" />"
+                + "</Read></Reads>"
+                + "<Anomalies />"
+                + "</MahysProfile>";
+
+            try
+            {
+                ProfileXmlReader.Parse(XDocument.Parse(xml));
+                return false;
+            }
+            catch (InvalidDataException)
+            {
+                return true;
+            }
         }
 
         // ------------------------------------------------------------------

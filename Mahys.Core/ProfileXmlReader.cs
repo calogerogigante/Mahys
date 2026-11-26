@@ -1,17 +1,21 @@
 ﻿using System;
 using System.Globalization;
 using System.IO;
-using System.Linq;
 using System.Xml.Linq;
 
 namespace Mahys.Core
 {
     /// <summary>
     /// Relit un fichier de profil XML. Si le fichier n'est pas un profil Mahys valide,
-    /// lève une InvalidDataException avec un message qui dit ce qui ne va pas.
+    /// ou contient une valeur hors limites, lève une InvalidDataException avec un message
+    /// qui dit ce qui ne va pas.
     /// </summary>
     public static class ProfileXmlReader
     {
+        // Limites du protocole Modbus pour une lecture.
+        private const int MaxRegisterCount = 125;
+        private const int MaxBitCount = 2000;
+
         public static ScanProfile Load(string filePath)
         {
             return Parse(XDocument.Load(filePath));
@@ -25,7 +29,7 @@ namespace Mahys.Core
                 throw new InvalidDataException("Ce n'est pas un profil Mahys (élément racine MahysProfile attendu).");
             }
 
-            int version = ReadInt(root, "formatVersion");
+            int version = ReadInt(root, "formatVersion", int.MinValue, int.MaxValue);
             if (version != ProfileXmlWriter.FormatVersion)
             {
                 throw new InvalidDataException("Version de format non gérée : " + version
@@ -39,15 +43,15 @@ namespace Mahys.Core
             profile.Device.Model = ReadText(device, "model");
 
             XElement connection = Required(root, "Connection");
-            profile.Device.SlaveId = (byte)ReadInt(connection, "slaveId");
-            profile.Device.BaudRate = ReadInt(connection, "baudRate");
-            profile.Device.Parity = ReadText(connection, "parity");
-            profile.Device.DataBits = ReadInt(connection, "dataBits");
-            profile.Device.StopBits = ReadText(connection, "stopBits");
+            profile.Device.SlaveId = (byte)ReadInt(connection, "slaveId", 1, 247);
+            profile.Device.BaudRate = ReadInt(connection, "baudRate", 1, int.MaxValue);
+            profile.Device.Parity = ReadChoice(connection, "parity", "None", "Even", "Odd");
+            profile.Device.DataBits = ReadInt(connection, "dataBits", 7, 8);
+            profile.Device.StopBits = ReadChoice(connection, "stopBits", "One", "Two");
 
             XElement scan = Required(root, "Scan");
-            profile.Range = new ScanRange((ushort)ReadInt(scan, "rangeStart"),
-                                          (ushort)ReadInt(scan, "rangeEnd"));
+            profile.Range = new ScanRange((ushort)ReadInt(scan, "rangeStart", 0, 65535),
+                                          (ushort)ReadInt(scan, "rangeEnd", 0, 65535));
 
             DateTime date;
             if (!DateTime.TryParseExact(ReadText(scan, "date"), "yyyy-MM-dd'T'HH:mm:ss",
@@ -59,13 +63,14 @@ namespace Mahys.Core
 
             foreach (XElement readElement in Required(root, "Reads").Elements("Read"))
             {
-                ProfileRead read = new ProfileRead(ReadForm(readElement));
+                ReadForm form = ReadForm(readElement);
+                ProfileRead read = new ProfileRead(form);
 
                 foreach (XElement pointElement in readElement.Elements("Point"))
                 {
                     ProfilePoint point = new ProfilePoint();
-                    point.Address = (ushort)ReadInt(pointElement, "address");
-                    point.Values = ReadValues(pointElement);
+                    point.Address = ReadAddress(pointElement, form);
+                    point.Values = ReadValues(pointElement, form);
                     point.Access = ReadText(pointElement, "access");
                     point.Description = ReadText(pointElement, "description");
                     read.Points.Add(point);
@@ -84,25 +89,38 @@ namespace Mahys.Core
 
         private static ReadForm ReadForm(XElement element)
         {
-            int code = ReadInt(element, "functionCode");
+            int code = ReadInt(element, "functionCode", int.MinValue, int.MaxValue);
             if (!Enum.IsDefined(typeof(ModbusFunction), code))
             {
                 throw new InvalidDataException("Code de fonction inconnu : " + code + ".");
             }
 
-            int count = ReadInt(element, "registerCount");
-            if (count < 1)
-            {
-                throw new InvalidDataException("registerCount doit être au moins 1 (trouvé : " + count + ").");
-            }
+            ModbusFunction function = (ModbusFunction)code;
+            bool readsBits = function == ModbusFunction.ReadCoils
+                             || function == ModbusFunction.ReadDiscreteInputs;
+            int maxCount = readsBits ? MaxBitCount : MaxRegisterCount;
 
-            return new ReadForm((ModbusFunction)code, count);
+            int count = ReadInt(element, "registerCount", 1, maxCount);
+
+            return new ReadForm(function, count);
+        }
+
+        /// <summary>L'adresse de départ, qui doit laisser la place de lire tous les points de la forme.</summary>
+        private static ushort ReadAddress(XElement element, ReadForm form)
+        {
+            int address = ReadInt(element, "address", 0, 65535);
+            if (address + form.Count > 65536)
+            {
+                throw new InvalidDataException("Adresse " + address + " : une lecture de " + form.Count
+                                               + " point(s) dépasse l'adresse 65535.");
+            }
+            return (ushort)address;
         }
 
         private static ProbeResult ReadAnomaly(XElement element)
         {
             ReadForm form = ReadForm(element);
-            ushort address = (ushort)ReadInt(element, "address");
+            ushort address = ReadAddress(element, form);
 
             switch (ReadText(element, "kind"))
             {
@@ -114,17 +132,27 @@ namespace Mahys.Core
 
                 case "OtherException":
                     return ProbeResult.FromException(form.Function, address,
-                                                     (byte)ReadInt(element, "exceptionCode"), form.Count);
+                                                     (byte)ReadInt(element, "exceptionCode", 0, 255), form.Count);
 
                 default:
                     throw new InvalidDataException("Type d'anomalie inconnu : \"" + ReadText(element, "kind") + "\".");
             }
         }
 
-        private static ushort[] ReadValues(XElement element)
+        /// <summary>
+        /// Les valeurs lues. Un profil écrit à la main peut les laisser vides ;
+        /// sinon il en faut exactement une par point de la forme.
+        /// </summary>
+        private static ushort[] ReadValues(XElement element, ReadForm form)
         {
             string[] parts = ReadText(element, "values")
                 .Split(new[] { ' ' }, StringSplitOptions.RemoveEmptyEntries);
+
+            if (parts.Length != 0 && parts.Length != form.Count)
+            {
+                throw new InvalidDataException("Le point en " + ReadText(element, "address") + " a " + parts.Length
+                                               + " valeur(s) alors que la forme en lit " + form.Count + ".");
+            }
 
             ushort[] values = new ushort[parts.Length];
             for (int i = 0; i < parts.Length; i++)
@@ -160,13 +188,31 @@ namespace Mahys.Core
             return attribute.Value;
         }
 
-        private static int ReadInt(XElement element, string attributeName)
+        /// <summary>Un texte qui doit être l'une des valeurs permises (casse comprise).</summary>
+        private static string ReadChoice(XElement element, string attributeName, params string[] allowed)
+        {
+            string text = ReadText(element, attributeName);
+            if (Array.IndexOf(allowed, text) < 0)
+            {
+                throw new InvalidDataException(attributeName + " : \"" + text + "\" n'est pas permis (attendu : "
+                                               + string.Join(", ", allowed) + ").");
+            }
+            return text;
+        }
+
+        /// <summary>Un entier qui doit rester entre min et max (inclus).</summary>
+        private static int ReadInt(XElement element, string attributeName, int min, int max)
         {
             string text = ReadText(element, attributeName);
             int value;
             if (!int.TryParse(text, NumberStyles.Integer, CultureInfo.InvariantCulture, out value))
             {
                 throw new InvalidDataException("Nombre illisible dans " + attributeName + " : \"" + text + "\".");
+            }
+            if (value < min || value > max)
+            {
+                throw new InvalidDataException(attributeName + " : " + value + " est hors limites (de "
+                                               + min + " à " + max + ").");
             }
             return value;
         }
