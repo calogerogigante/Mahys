@@ -324,6 +324,7 @@ namespace Mahys.Cli
                     VerifierRapportFormes(sonde);
                     VerifierZonesParBlocs(sonde);
                     VerifierProfilDeScan(sonde);
+                    VerifierRescan(sonde);
 
                     // Silence : on interroge l'esclave n°2, qui n'existe pas.
                     // Attendu : pas de réponse, après UN SEUL délai de 500 ms
@@ -731,6 +732,78 @@ namespace Mahys.Cli
                                  + profil.Range.Start + ".." + profil.Range.End;
             Verifier("en-tête : " + texteProfil + "  (attendu : Mahys/FakeSlave, plage 90..520)",
                      texteProfil == "Mahys/FakeSlave, plage 90..520");
+        }
+
+        // ------------------------------------------------------------------
+        //  Re-scan à partir d'un profil
+        // ------------------------------------------------------------------
+        private static void VerifierRescan(ModbusProbe sonde)
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== Re-scan à partir d'un profil ===");
+
+            // Un profil fait à la main : 7 points, dont 2 qui n'existent pas sur le faux appareil
+            // (FC03 @110, et FC03 @401 lu en paire : 401 + 402, refusé).
+            ScanProfile profil = new ScanProfile();
+
+            ProfileRead lecture01 = new ProfileRead(new ReadForm(ModbusFunction.ReadCoils));
+            lecture01.Points.Add(new ProfilePoint { Address = 10 });
+            profil.Reads.Add(lecture01);
+
+            ProfileRead lecture03 = new ProfileRead(new ReadForm(ModbusFunction.ReadHoldingRegisters));
+            lecture03.Points.Add(new ProfilePoint { Address = 100 });
+            lecture03.Points.Add(new ProfilePoint { Address = 109 });
+            lecture03.Points.Add(new ProfilePoint { Address = 110 });
+            profil.Reads.Add(lecture03);
+
+            ProfileRead lecturePaires = new ProfileRead(new ReadForm(ModbusFunction.ReadHoldingRegisters, 2));
+            lecturePaires.Points.Add(new ProfilePoint { Address = 400 });
+            lecturePaires.Points.Add(new ProfilePoint { Address = 401 });
+            profil.Reads.Add(lecturePaires);
+
+            ProfileRead lectureQuadruples = new ProfileRead(new ReadForm(ModbusFunction.ReadHoldingRegisters, 4));
+            lectureQuadruples.Points.Add(new ProfilePoint { Address = 500 });
+            profil.Reads.Add(lectureQuadruples);
+
+            ProfileRescanner rescanner = new ProfileRescanner(sonde);
+            ProgressionSynchrone suivi = new ProgressionSynchrone();
+            List<PointCheck> controles = rescanner.Rescan(profil, suivi, CancellationToken.None);
+
+            string statuts = string.Join(",", controles.Select(c => c.Status.ToString()));
+            Verifier("statuts : " + statuts
+                     + "  (attendu : Responds,Responds,Responds,Missing,Responds,Missing,Responds)",
+                     statuts == "Responds,Responds,Responds,Missing,Responds,Missing,Responds");
+
+            int repondent = controles.Count(c => c.Status == PointStatus.Responds);
+            int manquants = controles.Count(c => c.Status == PointStatus.Missing);
+            Verifier("bilan : " + repondent + " répondent, " + manquants + " manquent  (attendu : 5 et 2)",
+                     repondent == 5 && manquants == 2);
+
+            PointCheck dernier = controles.Last();
+            string texteDernier = dernier.Form + " @" + dernier.Expected.Address + " = "
+                                  + string.Join(" ", dernier.Result.Values);
+            Verifier("dernier contrôle : " + texteDernier + "  (attendu : FC03 x4 @500 = 5000 5001 5002 5003)",
+                     texteDernier == "FC03 x4 @500 = 5000 5001 5002 5003");
+
+            ScanProgress derniere = suivi.Rapports.Count > 0 ? suivi.Rapports.Last() : null;
+            Verifier("progression : "
+                     + (derniere == null ? "(aucune)" : derniere.Done + "/" + derniere.Total + ", " + derniere.Found + " trouvés")
+                     + "  (attendu : 7/7, 5 trouvés)",
+                     derniere != null && derniere.Done == 7 && derniere.Total == 7 && derniere.Found == 5);
+
+            // Arrêt déjà demandé : rien n'est sondé.
+            CancellationTokenSource arret = new CancellationTokenSource();
+            arret.Cancel();
+            List<PointCheck> arrete = rescanner.Rescan(profil, null, arret.Token);
+            Verifier("arrêt demandé d'avance : " + arrete.Count + " contrôle(s)  (attendu : 0)",
+                     arrete.Count == 0);
+
+            // Profil sans aucun point : rien à faire, rien à annoncer.
+            ProgressionSynchrone suiviVide = new ProgressionSynchrone();
+            List<PointCheck> vide = rescanner.Rescan(new ScanProfile(), suiviVide, CancellationToken.None);
+            Verifier("profil vide : " + vide.Count + " contrôle(s), " + suiviVide.Rapports.Count
+                     + " annonce(s)  (attendu : rien du tout)",
+                     vide.Count == 0 && suiviVide.Rapports.Count == 0);
         }
 
         private static void VerifierFonctionDuRapport(ScanReport rapport, ModbusFunction fonction,

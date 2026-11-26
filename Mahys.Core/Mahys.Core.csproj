@@ -51,8 +51,10 @@
     <Compile Include="ModbusFunction.cs" />
     <Compile Include="ModbusProbe.cs" />
     <Compile Include="ModbusScanner.cs" />
+    <Compile Include="PointCheck.cs" />
     <Compile Include="ProbeOutcome.cs" />
     <Compile Include="ProbeResult.cs" />
+    <Compile Include="ProfileRescanner.cs" />
     <Compile Include="ProfileXmlReader.cs" />
     <Compile Include="ProfileXmlWriter.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
