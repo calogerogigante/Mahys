@@ -538,6 +538,7 @@ namespace Mahys.Cli
                     VerifierLecturesMultiples(sonde);
                     VerifierScanner(sonde);
                     VerifierScannerFormes(sonde);
+                    VerifierScannerPlusieursPlages(sonde);
                     VerifierRapport(sonde);
                     VerifierRapportFormes(sonde);
                     VerifierZonesParBlocs(sonde);
@@ -737,6 +738,125 @@ namespace Mahys.Cli
             Verifier("65535..65535 en paires : " + vide.Count + " résultat(s), "
                      + suiviVide.Rapports.Count + " annonce(s)  (attendu : rien du tout)",
                      vide.Count == 0 && suiviVide.Rapports.Count == 0);
+        }
+
+        private static void VerifierScannerPlusieursPlages(ModbusProbe sonde)
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== Scanner : plusieurs plages ===");
+
+            ModbusScanner scanner = new ModbusScanner(sonde);
+            ReadForm simple = new ReadForm(ModbusFunction.ReadHoldingRegisters);
+            ReadForm paires = new ReadForm(ModbusFunction.ReadHoldingRegisters, 2);
+
+            // Deux zones éloignées : on ne trouve que ce qu'elles contiennent.
+            ScanRangeSet deuxZones = new ScanRangeSet(new[] { new ScanRange(100, 105), new ScanRange(20090, 20095) });
+            List<ProbeResult> deuxTrouves = scanner.Scan(simple, deuxZones, null, CancellationToken.None);
+            string attenduDeuxZones = Suite(100, 105) + "," + Suite(20090, 20095);
+            Verifier("FC03 sur " + deuxZones + " : " + Adresses(deuxTrouves)
+                     + "  (attendu : " + attenduDeuxZones + ")",
+                     deuxTrouves.All(r => r.Exists) && Adresses(deuxTrouves) == attenduDeuxZones);
+
+            // Progression sur l'ensemble : 50 + 50 adresses, annonces à 50 puis à 100.
+            ScanRangeSet cent = new ScanRangeSet(new[] { new ScanRange(100, 149), new ScanRange(20090, 20139) });
+            ProgressionSynchrone suivi = new ProgressionSynchrone();
+            scanner.Scan(simple, cent, suivi, CancellationToken.None);
+
+            Verifier("progression sur " + cent + " : " + suivi.Rapports.Count + " annonces  (attendu : 2)",
+                     suivi.Rapports.Count == 2);
+            Verifier("première annonce : " + DecrireProgression(suivi.Rapports.FirstOrDefault())
+                     + "  (attendu : 50/100, 10 trouvées, 50 %)",
+                     DecrireProgression(suivi.Rapports.FirstOrDefault()) == "50/100, 10 trouvées, 50 %");
+            Verifier("dernière annonce : " + DecrireProgression(suivi.Rapports.LastOrDefault())
+                     + "  (attendu : 100/100, 21 trouvées, 100 %)",
+                     DecrireProgression(suivi.Rapports.LastOrDefault()) == "100/100, 21 trouvées, 100 %");
+
+            // L'écart entre deux plages n'est jamais sondé : 6 adresses au total, pas 40 003.
+            ScanRangeSet ecart = new ScanRangeSet(new[] { new ScanRange(100, 102), new ScanRange(40000, 40002) });
+            ProgressionSynchrone suiviEcart = new ProgressionSynchrone();
+            List<ProbeResult> trouvesEcart = scanner.Scan(simple, ecart, suiviEcart, CancellationToken.None);
+
+            Verifier("FC03 sur " + ecart + " : " + Adresses(trouvesEcart) + "  (attendu : 100,101,102)",
+                     Adresses(trouvesEcart) == "100,101,102");
+            Verifier("écart non sondé : " + DecrireProgression(suiviEcart.Rapports.LastOrDefault())
+                     + "  (attendu : 6/6, 3 trouvées, 100 %)",
+                     DecrireProgression(suiviEcart.Rapports.LastOrDefault()) == "6/6, 3 trouvées, 100 %");
+
+            // Paires sur deux zones : 108 (108+109) et 400 (400+401) réussissent.
+            ScanRangeSet zonesPaires = new ScanRangeSet(new[] { new ScanRange(108, 109), new ScanRange(400, 401) });
+            ProgressionSynchrone suiviPaires = new ProgressionSynchrone();
+            List<ProbeResult> trouvesPaires = scanner.Scan(paires, zonesPaires, suiviPaires, CancellationToken.None);
+
+            Verifier("FC03 x2 sur " + zonesPaires + " : départs trouvés " + Adresses(trouvesPaires)
+                     + "  (attendu : 108,400)",
+                     Adresses(trouvesPaires) == "108,400");
+            Verifier("progression en paires : " + DecrireProgression(suiviPaires.Rapports.LastOrDefault())
+                     + "  (attendu : 4/4, 2 trouvées, 100 %)",
+                     DecrireProgression(suiviPaires.Rapports.LastOrDefault()) == "4/4, 2 trouvées, 100 %");
+
+            // Fin de l'espace d'adresses : en paires, le départ 65535 n'existe pas.
+            ScanRangeSet finEspace = new ScanRangeSet(new[] { new ScanRange(100, 101), new ScanRange(65534, 65535) });
+            ProgressionSynchrone suiviFin = new ProgressionSynchrone();
+            List<ProbeResult> trouvesFin = scanner.Scan(paires, finEspace, suiviFin, CancellationToken.None);
+
+            Verifier("FC03 x2 sur " + finEspace + " : départs trouvés " + Adresses(trouvesFin)
+                     + "  (attendu : 100,101)",
+                     Adresses(trouvesFin) == "100,101");
+            Verifier("fin d'espace : " + DecrireProgression(suiviFin.Rapports.LastOrDefault())
+                     + "  (attendu : 3/3, 2 trouvées, 100 %)",
+                     DecrireProgression(suiviFin.Rapports.LastOrDefault()) == "3/3, 2 trouvées, 100 %");
+
+            // Arrêt demandé à la fin de la première plage : tout s'arrête, rien n'est perdu.
+            using (CancellationTokenSource cts = new CancellationTokenSource())
+            {
+                ProgressionSynchrone suiviArret = new ProgressionSynchrone();
+                suiviArret.SurRapport = annonce =>
+                {
+                    if (annonce.Done >= 50)
+                    {
+                        cts.Cancel();
+                    }
+                };
+
+                List<ProbeResult> partiel = scanner.Scan(simple, cent, suiviArret, cts.Token);
+
+                Verifier("arrêt demandé : " + DecrireProgression(suiviArret.Rapports.LastOrDefault())
+                         + "  (attendu : 50/100, 10 trouvées, 50 %)",
+                         DecrireProgression(suiviArret.Rapports.LastOrDefault()) == "50/100, 10 trouvées, 50 %");
+                Verifier("résultats partiels : " + Adresses(partiel) + "  (attendu : " + Suite(100, 109) + ")",
+                         Adresses(partiel) == Suite(100, 109));
+            }
+
+            // Un rapport à deux formes sur deux zones.
+            ScanRangeSet deuxBlocs = new ScanRangeSet(new[] { new ScanRange(100, 109), new ScanRange(20090, 20100) });
+            ScanReport rapport = scanner.ScanForms(new[] { simple, paires }, deuxBlocs,
+                                                   null, CancellationToken.None);
+
+            Verifier("formes du rapport : " + string.Join(",", rapport.Forms) + "  (attendu : FC03 x1,FC03 x2)",
+                     string.Join(",", rapport.Forms) == "FC03 x1,FC03 x2");
+            Verifier("FC03 x1 : " + rapport.GetFound(simple).Count + " lecture(s) réussie(s)  (attendu : 21)",
+                     rapport.GetFound(simple).Count == 21);
+            Verifier("FC03 x2 : " + rapport.GetFound(paires).Count + " lecture(s) réussie(s)  (attendu : 19)",
+                     rapport.GetFound(paires).Count == 19);
+            Verifier("total trouvé : " + rapport.TotalFound + "  (attendu : 40)",
+                     rapport.TotalFound == 40);
+
+            // Un ensemble d'une seule plage donne le même résultat qu'une plage.
+            List<ProbeResult> viaEnsemble = scanner.Scan(new ReadForm(ModbusFunction.ReadCoils),
+                                                         new ScanRangeSet(new[] { new ScanRange(0, 25) }),
+                                                         null, CancellationToken.None);
+            Verifier("FC01 sur 0..25 via un ensemble : " + Adresses(viaEnsemble) + "  (attendu : 10,11,20)",
+                     Adresses(viaEnsemble) == "10,11,20");
+        }
+
+        private static string DecrireProgression(ScanProgress p)
+        {
+            if (p == null)
+            {
+                return "(aucune annonce)";
+            }
+
+            return p.Done + "/" + p.Total + ", " + p.Found + " trouvées, " + p.Percent + " %";
         }
 
         // ------------------------------------------------------------------
