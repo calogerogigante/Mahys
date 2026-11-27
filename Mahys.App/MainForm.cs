@@ -17,6 +17,13 @@ namespace Mahys.App
         public MainForm()
         {
             InitializeComponent();
+
+            string savedLanguage = Properties.Settings.Default.Language;
+            if (!string.IsNullOrEmpty(savedLanguage))
+            {
+                Thread.CurrentThread.CurrentUICulture = new CultureInfo(savedLanguage);
+            }
+
             ApplyTexts();
         }
 
@@ -24,11 +31,19 @@ namespace Mahys.App
         {
             Text = Strings.MainForm_Title;
             menuLanguage.Text = Strings.Menu_Language;
+
+            string current = Thread.CurrentThread.CurrentUICulture.TwoLetterISOLanguageName;
+            menuLanguageFrench.Checked = (current == "fr");
+            menuLanguageEnglish.Checked = (current != "fr");
         }
 
         private void ChangeLanguage(string cultureName)
         {
             Thread.CurrentThread.CurrentUICulture = new CultureInfo(cultureName);
+
+            Properties.Settings.Default.Language = cultureName;
+            Properties.Settings.Default.Save();
+
             ApplyTexts();
         }
 
