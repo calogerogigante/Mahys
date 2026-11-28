@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Globalization;
+using System.Collections.Generic;
 using System.IO;
 using System.Xml.Linq;
 
@@ -50,8 +51,17 @@ namespace Mahys.Core
             profile.Device.StopBits = ReadChoice(connection, "stopBits", "One", "Two");
 
             XElement scan = Required(root, "Scan");
-            profile.Range = new ScanRange((ushort)ReadInt(scan, "rangeStart", 0, 65535),
-                                          (ushort)ReadInt(scan, "rangeEnd", 0, 65535));
+            List<ScanRange> ranges = new List<ScanRange>();
+            foreach (XElement rangeElement in scan.Elements("Range"))
+            {
+                ranges.Add(new ScanRange((ushort)ReadInt(rangeElement, "start", 0, 65535),
+                                         (ushort)ReadInt(rangeElement, "end", 0, 65535)));
+            }
+            if (ranges.Count == 0)
+            {
+                throw new InvalidDataException("Au moins une plage <Range> est attendue dans <Scan>.");
+            }
+            profile.Ranges = new ScanRangeSet(ranges);
 
             DateTime date;
             if (!DateTime.TryParseExact(ReadText(scan, "date"), "yyyy-MM-dd'T'HH:mm:ss",

@@ -47,7 +47,8 @@ namespace Mahys.Core
     {
         public DeviceInfo Device { get; set; }
 
-        public ScanRange Range { get; set; }
+        /// <summary>Les plages scannées (triées, sans chevauchement ni contact).</summary>
+        public ScanRangeSet Ranges { get; set; }
 
         public DateTime ScanDate { get; set; }
 
@@ -58,7 +59,7 @@ namespace Mahys.Core
         public ScanProfile()
         {
             Device = new DeviceInfo();
-            Range = new ScanRange(0, 0);
+            Ranges = new ScanRangeSet(new[] { new ScanRange(0, 0) });
             Reads = new List<ProfileRead>();
             Anomalies = new List<ProbeResult>();
         }

@@ -87,8 +87,8 @@ namespace Mahys.Cli
             XElement racine = XDocument.Parse(brut.ToString()).Root;
 
             Verifier("racine : " + racine.Name + " version " + (string)racine.Attribute("formatVersion")
-                     + "  (attendu : MahysProfile version 1)",
-                     racine.Name == "MahysProfile" && (string)racine.Attribute("formatVersion") == "1");
+                     + "  (attendu : MahysProfile version 2)",
+                     racine.Name == "MahysProfile" && (string)racine.Attribute("formatVersion") == "2");
 
             XElement dev = racine.Element("Device");
             string texteDev = (string)dev.Attribute("brand") + " / " + (string)dev.Attribute("model");
@@ -103,7 +103,8 @@ namespace Mahys.Cli
                      texteCon == "3,19200,Even,8,One");
 
             XElement scan = racine.Element("Scan");
-            string texteScan = (string)scan.Attribute("rangeStart") + ".." + (string)scan.Attribute("rangeEnd")
+            string texteScan = string.Join(", ", scan.Elements("Range").Select(r =>
+                                   (string)r.Attribute("start") + ".." + (string)r.Attribute("end")))
                                + " le " + (string)scan.Attribute("date");
             Verifier("scan : " + texteScan + "  (attendu : 0..310 le 2026-11-25T18:30:00)",
                      texteScan == "0..310 le 2026-11-25T18:30:00");
@@ -163,7 +164,7 @@ namespace Mahys.Cli
                      + "  (attendu : Acme/PM-100, esclave 3, 19200 Even 8 One)",
                      texteAppareil == "Acme/PM-100, esclave 3, 19200 Even 8 One");
 
-            string texteScanRelu = profil.Range.Start + ".." + profil.Range.End + " le " + profil.ScanDate.ToString("s");
+            string texteScanRelu = profil.Ranges + " le " + profil.ScanDate.ToString("s");
             Verifier("profil relu, scan : " + texteScanRelu + "  (attendu : 0..310 le 2026-11-25T18:30:00)",
                      texteScanRelu == "0..310 le 2026-11-25T18:30:00");
 
@@ -256,11 +257,11 @@ namespace Mahys.Cli
         /// </summary>
         private static bool ProfilEstRefuse(string esclave, string parite, string nombre, string adresse)
         {
-            string xml = "<MahysProfile formatVersion=\"1\">"
+            string xml = "<MahysProfile formatVersion=\"2\">"
                 + "<Device brand=\"A\" model=\"B\" />"
                 + "<Connection slaveId=\"" + esclave + "\" baudRate=\"38400\" parity=\"" + parite
                 + "\" dataBits=\"8\" stopBits=\"One\" />"
-                + "<Scan rangeStart=\"0\" rangeEnd=\"100\" date=\"2026-11-25T18:30:00\" />"
+                + "<Scan date=\"2026-11-25T18:30:00\"><Range start=\"0\" end=\"100\" /></Scan>"
                 + "<Reads><Read functionCode=\"3\" registerCount=\"" + nombre + "\">"
                 + "<Point address=\"" + adresse + "\" values=\"\" access=\"r\" description=\"\" />"
                 + "</Read></Reads>"
@@ -1067,7 +1068,7 @@ namespace Mahys.Cli
                      profil.Anomalies.Count == 0);
 
             string texteProfil = profil.Device.Brand + "/" + profil.Device.Model + ", plage "
-                                 + profil.Range.Start + ".." + profil.Range.End;
+                                 + profil.Ranges;
             Verifier("en-tête : " + texteProfil + "  (attendu : Mahys/FakeSlave, plage 90..520)",
                      texteProfil == "Mahys/FakeSlave, plage 90..520");
         }
