@@ -20,6 +20,7 @@ namespace Mahys.Cli
             VerifierReadForm();
             VerifierProfilXml();
             VerifierProfilInvalide();
+            VerifierProfilPlusieursPlages();
             VerifierInterpretation();
             VerifierOuvertureConnexion();
             VerifierEnsembleDePlages();
@@ -268,6 +269,89 @@ namespace Mahys.Cli
                 + "<Anomalies />"
                 + "</MahysProfile>";
 
+            try
+            {
+                ProfileXmlReader.Parse(XDocument.Parse(xml));
+                return false;
+            }
+            catch (InvalidDataException)
+            {
+                return true;
+            }
+        }
+
+        private static void VerifierProfilPlusieursPlages()
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== Profil XML : plusieurs plages ===");
+
+            ModbusFunction fc03 = ModbusFunction.ReadHoldingRegisters;
+            ScanReport rapport = new ScanReport();
+            rapport.Add(new ReadForm(fc03), new[]
+            {
+                ProbeResult.FromValue(fc03, 1000, 1234),
+                ProbeResult.FromValue(fc03, 40000, 5678)
+            });
+
+            ScanRangeSet plages = new ScanRangeSet(new[] { new ScanRange(40000, 40010), new ScanRange(1000, 1005) });
+            DateTime date = new DateTime(2026, 11, 28, 14, 0, 0);
+
+            // Ce qui est écrit : une ligne Range par plage, triées.
+            XDocument document = ProfileXmlWriter.Build(new DeviceInfo(), plages, rapport, date);
+            XElement scan = document.Root.Element("Scan");
+            string plagesEcrites = string.Join(",", scan.Elements("Range").Select(r =>
+                (string)r.Attribute("start") + ".." + (string)r.Attribute("end")));
+            Verifier("plages écrites dans le fichier : " + plagesEcrites
+                     + "  (attendu : 1000..1005,40000..40010, triées)",
+                     plagesEcrites == "1000..1005,40000..40010");
+
+            // Écriture dans un fichier, puis relecture.
+            string chemin = Path.Combine(Path.GetTempPath(), "mahys_test_plages.xml");
+            ProfileXmlWriter.Save(chemin, new DeviceInfo(), plages, rapport, date);
+            ScanProfile relu = ProfileXmlReader.Load(chemin);
+            File.Delete(chemin);
+
+            Verifier("plages relues : " + relu.Ranges + "  (attendu : 1000..1005, 40000..40010)",
+                     relu.Ranges.ToString() == "1000..1005, 40000..40010");
+
+            string pointsRelus = string.Join(",", relu.Reads.SelectMany(l => l.Points).Select(p => p.Address.ToString()));
+            Verifier("points relus : " + pointsRelus + "  (attendu : 1000,40000)",
+                     pointsRelus == "1000,40000");
+
+            // Un profil écrit à la main, avec des plages qui se chevauchent : elles sont fusionnées.
+            ScanProfile fusionne = ProfileXmlReader.Parse(XDocument.Parse(ProfilAvecScan(
+                "<Range start=\"10\" end=\"20\" /><Range start=\"15\" end=\"30\" />", "2")));
+            Verifier("plages 10..20 et 15..30 relues : " + fusionne.Ranges + "  (attendu : 10..30)",
+                     fusionne.Ranges.ToString() == "10..30");
+
+            // Les profils refusés.
+            bool refuseSansPlage = XmlProfilEstRefuse(ProfilAvecScan("", "2"));
+            Verifier("profil sans aucune plage refusé = " + refuseSansPlage + "  (attendu : True)",
+                     refuseSansPlage);
+
+            bool refuse70000 = XmlProfilEstRefuse(ProfilAvecScan("<Range start=\"0\" end=\"70000\" />", "2"));
+            Verifier("plage finissant à 70000 refusée = " + refuse70000 + "  (attendu : True)",
+                     refuse70000);
+
+            bool refuseVersion1 = XmlProfilEstRefuse(ProfilAvecScan("<Range start=\"0\" end=\"100\" />", "1"));
+            Verifier("ancien format (version 1) refusé = " + refuseVersion1 + "  (attendu : True)",
+                     refuseVersion1);
+        }
+
+        /// <summary>Un petit profil valide dont on choisit le contenu de Scan et la version du format.</summary>
+        private static string ProfilAvecScan(string contenuScan, string version)
+        {
+            return "<MahysProfile formatVersion=\"" + version + "\">"
+                + "<Device brand=\"A\" model=\"B\" />"
+                + "<Connection slaveId=\"1\" baudRate=\"38400\" parity=\"None\" dataBits=\"8\" stopBits=\"One\" />"
+                + "<Scan date=\"2026-11-28T14:00:00\">" + contenuScan + "</Scan>"
+                + "<Reads />"
+                + "<Anomalies />"
+                + "</MahysProfile>";
+        }
+
+        private static bool XmlProfilEstRefuse(string xml)
+        {
             try
             {
                 ProfileXmlReader.Parse(XDocument.Parse(xml));
