@@ -61,6 +61,33 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to COM port.
+        /// </summary>
+        internal static string Comm_Port {
+            get {
+                return ResourceManager.GetString("Comm_Port", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Refresh.
+        /// </summary>
+        internal static string Comm_Refresh {
+            get {
+                return ResourceManager.GetString("Comm_Refresh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Communication.
+        /// </summary>
+        internal static string Comm_Title {
+            get {
+                return ResourceManager.GetString("Comm_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Mahys - Modbus address scanner.
         /// </summary>
         internal static string MainForm_Title {
