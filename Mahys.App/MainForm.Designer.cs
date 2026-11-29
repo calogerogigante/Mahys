@@ -35,6 +35,16 @@
             this.panTop = new System.Windows.Forms.Panel();
             this.picLogo = new System.Windows.Forms.PictureBox();
             this.grpCommunication = new System.Windows.Forms.GroupBox();
+            this.lblStopBits = new System.Windows.Forms.Label();
+            this.cmbStopBits = new System.Windows.Forms.ComboBox();
+            this.lblDataBits = new System.Windows.Forms.Label();
+            this.cmbDataBits = new System.Windows.Forms.ComboBox();
+            this.lblParity = new System.Windows.Forms.Label();
+            this.cmbParity = new System.Windows.Forms.ComboBox();
+            this.lblBaud = new System.Windows.Forms.Label();
+            this.cmbBaud = new System.Windows.Forms.ComboBox();
+            this.lblSlaveId = new System.Windows.Forms.Label();
+            this.nudSlaveId = new System.Windows.Forms.NumericUpDown();
             this.btnRefreshPorts = new System.Windows.Forms.Button();
             this.cmbPort = new System.Windows.Forms.ComboBox();
             this.lblPort = new System.Windows.Forms.Label();
@@ -42,22 +52,14 @@
             this.tabScan = new System.Windows.Forms.TabPage();
             this.tabReport = new System.Windows.Forms.TabPage();
             this.tabRead = new System.Windows.Forms.TabPage();
-            this.nudSlaveId = new System.Windows.Forms.NumericUpDown();
-            this.lblSlaveId = new System.Windows.Forms.Label();
-            this.cmbBaud = new System.Windows.Forms.ComboBox();
-            this.lblBaud = new System.Windows.Forms.Label();
-            this.cmbParity = new System.Windows.Forms.ComboBox();
-            this.lblParity = new System.Windows.Forms.Label();
-            this.cmbDataBits = new System.Windows.Forms.ComboBox();
-            this.lblDataBits = new System.Windows.Forms.Label();
-            this.cmbStopBits = new System.Windows.Forms.ComboBox();
-            this.lblStopBits = new System.Windows.Forms.Label();
+            this.progScan = new System.Windows.Forms.ProgressBar();
+            this.lblScanStatus = new System.Windows.Forms.Label();
             this.mainMenu.SuspendLayout();
             this.panTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
             this.grpCommunication.SuspendLayout();
-            this.tabMain.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudSlaveId)).BeginInit();
+            this.tabMain.SuspendLayout();
             this.SuspendLayout();
             // 
             // mainMenu
@@ -95,12 +97,14 @@
             // 
             // panTop
             // 
+            this.panTop.Controls.Add(this.lblScanStatus);
+            this.panTop.Controls.Add(this.progScan);
             this.panTop.Controls.Add(this.picLogo);
             this.panTop.Controls.Add(this.grpCommunication);
             this.panTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panTop.Location = new System.Drawing.Point(0, 24);
             this.panTop.Name = "panTop";
-            this.panTop.Size = new System.Drawing.Size(1084, 77);
+            this.panTop.Size = new System.Drawing.Size(1084, 108);
             this.panTop.TabIndex = 3;
             // 
             // picLogo
@@ -138,6 +142,90 @@
             this.grpCommunication.Text = "Communication";
             this.grpCommunication.Enter += new System.EventHandler(this.grpCommunication_Enter);
             // 
+            // lblStopBits
+            // 
+            this.lblStopBits.AutoSize = true;
+            this.lblStopBits.Location = new System.Drawing.Point(706, 18);
+            this.lblStopBits.Name = "lblStopBits";
+            this.lblStopBits.Size = new System.Drawing.Size(56, 13);
+            this.lblStopBits.TabIndex = 12;
+            this.lblStopBits.Text = "Bits d\'arrêt";
+            // 
+            // cmbStopBits
+            // 
+            this.cmbStopBits.FormattingEnabled = true;
+            this.cmbStopBits.Location = new System.Drawing.Point(709, 34);
+            this.cmbStopBits.Name = "cmbStopBits";
+            this.cmbStopBits.Size = new System.Drawing.Size(73, 21);
+            this.cmbStopBits.TabIndex = 11;
+            // 
+            // lblDataBits
+            // 
+            this.lblDataBits.AutoSize = true;
+            this.lblDataBits.Location = new System.Drawing.Point(604, 18);
+            this.lblDataBits.Name = "lblDataBits";
+            this.lblDataBits.Size = new System.Drawing.Size(83, 13);
+            this.lblDataBits.TabIndex = 10;
+            this.lblDataBits.Text = "Bits de données";
+            // 
+            // cmbDataBits
+            // 
+            this.cmbDataBits.FormattingEnabled = true;
+            this.cmbDataBits.Location = new System.Drawing.Point(607, 34);
+            this.cmbDataBits.Name = "cmbDataBits";
+            this.cmbDataBits.Size = new System.Drawing.Size(85, 21);
+            this.cmbDataBits.TabIndex = 9;
+            // 
+            // lblParity
+            // 
+            this.lblParity.AutoSize = true;
+            this.lblParity.Location = new System.Drawing.Point(482, 18);
+            this.lblParity.Name = "lblParity";
+            this.lblParity.Size = new System.Drawing.Size(33, 13);
+            this.lblParity.TabIndex = 8;
+            this.lblParity.Text = "Parity";
+            // 
+            // cmbParity
+            // 
+            this.cmbParity.FormattingEnabled = true;
+            this.cmbParity.Location = new System.Drawing.Point(485, 34);
+            this.cmbParity.Name = "cmbParity";
+            this.cmbParity.Size = new System.Drawing.Size(106, 21);
+            this.cmbParity.TabIndex = 7;
+            // 
+            // lblBaud
+            // 
+            this.lblBaud.AutoSize = true;
+            this.lblBaud.Location = new System.Drawing.Point(343, 18);
+            this.lblBaud.Name = "lblBaud";
+            this.lblBaud.Size = new System.Drawing.Size(79, 13);
+            this.lblBaud.TabIndex = 6;
+            this.lblBaud.Text = "Vitesse (bauds)";
+            // 
+            // cmbBaud
+            // 
+            this.cmbBaud.FormattingEnabled = true;
+            this.cmbBaud.Location = new System.Drawing.Point(346, 34);
+            this.cmbBaud.Name = "cmbBaud";
+            this.cmbBaud.Size = new System.Drawing.Size(121, 21);
+            this.cmbBaud.TabIndex = 5;
+            // 
+            // lblSlaveId
+            // 
+            this.lblSlaveId.AutoSize = true;
+            this.lblSlaveId.Location = new System.Drawing.Point(255, 18);
+            this.lblSlaveId.Name = "lblSlaveId";
+            this.lblSlaveId.Size = new System.Drawing.Size(48, 13);
+            this.lblSlaveId.TabIndex = 4;
+            this.lblSlaveId.Text = "Slave ID";
+            // 
+            // nudSlaveId
+            // 
+            this.nudSlaveId.Location = new System.Drawing.Point(258, 35);
+            this.nudSlaveId.Name = "nudSlaveId";
+            this.nudSlaveId.Size = new System.Drawing.Size(72, 20);
+            this.nudSlaveId.TabIndex = 3;
+            // 
             // btnRefreshPorts
             // 
             this.btnRefreshPorts.Location = new System.Drawing.Point(148, 32);
@@ -170,10 +258,10 @@
             this.tabMain.Controls.Add(this.tabReport);
             this.tabMain.Controls.Add(this.tabRead);
             this.tabMain.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tabMain.Location = new System.Drawing.Point(0, 101);
+            this.tabMain.Location = new System.Drawing.Point(0, 132);
             this.tabMain.Name = "tabMain";
             this.tabMain.SelectedIndex = 0;
-            this.tabMain.Size = new System.Drawing.Size(1084, 560);
+            this.tabMain.Size = new System.Drawing.Size(1084, 529);
             this.tabMain.TabIndex = 4;
             // 
             // tabScan
@@ -181,7 +269,7 @@
             this.tabScan.Location = new System.Drawing.Point(4, 22);
             this.tabScan.Name = "tabScan";
             this.tabScan.Padding = new System.Windows.Forms.Padding(3);
-            this.tabScan.Size = new System.Drawing.Size(1076, 534);
+            this.tabScan.Size = new System.Drawing.Size(1076, 503);
             this.tabScan.TabIndex = 0;
             this.tabScan.Text = "Scan a device";
             this.tabScan.UseVisualStyleBackColor = true;
@@ -206,89 +294,27 @@
             this.tabRead.Text = "Read a device";
             this.tabRead.UseVisualStyleBackColor = true;
             // 
-            // nudSlaveId
+            // progScan
             // 
-            this.nudSlaveId.Location = new System.Drawing.Point(258, 35);
-            this.nudSlaveId.Name = "nudSlaveId";
-            this.nudSlaveId.Size = new System.Drawing.Size(72, 20);
-            this.nudSlaveId.TabIndex = 3;
+            this.progScan.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.progScan.Location = new System.Drawing.Point(12, 73);
+            this.progScan.Name = "progScan";
+            this.progScan.Size = new System.Drawing.Size(1060, 7);
+            this.progScan.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
+            this.progScan.TabIndex = 5;
+            this.progScan.Visible = false;
             // 
-            // lblSlaveId
+            // lblScanStatus
             // 
-            this.lblSlaveId.AutoSize = true;
-            this.lblSlaveId.Location = new System.Drawing.Point(255, 18);
-            this.lblSlaveId.Name = "lblSlaveId";
-            this.lblSlaveId.Size = new System.Drawing.Size(48, 13);
-            this.lblSlaveId.TabIndex = 4;
-            this.lblSlaveId.Text = "Slave ID";
-            // 
-            // cmbBaud
-            // 
-            this.cmbBaud.FormattingEnabled = true;
-            this.cmbBaud.Location = new System.Drawing.Point(346, 34);
-            this.cmbBaud.Name = "cmbBaud";
-            this.cmbBaud.Size = new System.Drawing.Size(121, 21);
-            this.cmbBaud.TabIndex = 5;
-            // 
-            // lblBaud
-            // 
-            this.lblBaud.AutoSize = true;
-            this.lblBaud.Location = new System.Drawing.Point(343, 18);
-            this.lblBaud.Name = "lblBaud";
-            this.lblBaud.Size = new System.Drawing.Size(79, 13);
-            this.lblBaud.TabIndex = 6;
-            this.lblBaud.Text = "Vitesse (bauds)";
-            // 
-            // cmbParity
-            // 
-            this.cmbParity.FormattingEnabled = true;
-            this.cmbParity.Location = new System.Drawing.Point(485, 34);
-            this.cmbParity.Name = "cmbParity";
-            this.cmbParity.Size = new System.Drawing.Size(106, 21);
-            this.cmbParity.TabIndex = 7;
-            // 
-            // lblParity
-            // 
-            this.lblParity.AutoSize = true;
-            this.lblParity.Location = new System.Drawing.Point(482, 18);
-            this.lblParity.Name = "lblParity";
-            this.lblParity.Size = new System.Drawing.Size(33, 13);
-            this.lblParity.TabIndex = 8;
-            this.lblParity.Text = "Parity";
-            // 
-            // cmbDataBits
-            // 
-            this.cmbDataBits.FormattingEnabled = true;
-            this.cmbDataBits.Location = new System.Drawing.Point(607, 34);
-            this.cmbDataBits.Name = "cmbDataBits";
-            this.cmbDataBits.Size = new System.Drawing.Size(85, 21);
-            this.cmbDataBits.TabIndex = 9;
-            // 
-            // lblDataBits
-            // 
-            this.lblDataBits.AutoSize = true;
-            this.lblDataBits.Location = new System.Drawing.Point(604, 18);
-            this.lblDataBits.Name = "lblDataBits";
-            this.lblDataBits.Size = new System.Drawing.Size(83, 13);
-            this.lblDataBits.TabIndex = 10;
-            this.lblDataBits.Text = "Bits de données";
-            // 
-            // cmbStopBits
-            // 
-            this.cmbStopBits.FormattingEnabled = true;
-            this.cmbStopBits.Location = new System.Drawing.Point(709, 34);
-            this.cmbStopBits.Name = "cmbStopBits";
-            this.cmbStopBits.Size = new System.Drawing.Size(97, 21);
-            this.cmbStopBits.TabIndex = 11;
-            // 
-            // lblStopBits
-            // 
-            this.lblStopBits.AutoSize = true;
-            this.lblStopBits.Location = new System.Drawing.Point(706, 18);
-            this.lblStopBits.Name = "lblStopBits";
-            this.lblStopBits.Size = new System.Drawing.Size(56, 13);
-            this.lblStopBits.TabIndex = 12;
-            this.lblStopBits.Text = "Bits d\'arrêt";
+            this.lblScanStatus.AutoSize = true;
+            this.lblScanStatus.ForeColor = System.Drawing.SystemColors.Highlight;
+            this.lblScanStatus.Location = new System.Drawing.Point(12, 86);
+            this.lblScanStatus.Name = "lblScanStatus";
+            this.lblScanStatus.Size = new System.Drawing.Size(165, 13);
+            this.lblScanStatus.TabIndex = 6;
+            this.lblScanStatus.Text = "Ceci est un texte de test 45 / 263";
+            this.lblScanStatus.Visible = false;
             // 
             // MainForm
             // 
@@ -306,11 +332,12 @@
             this.mainMenu.ResumeLayout(false);
             this.mainMenu.PerformLayout();
             this.panTop.ResumeLayout(false);
+            this.panTop.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
             this.grpCommunication.ResumeLayout(false);
             this.grpCommunication.PerformLayout();
-            this.tabMain.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.nudSlaveId)).EndInit();
+            this.tabMain.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -342,6 +369,8 @@
         private System.Windows.Forms.ComboBox cmbDataBits;
         private System.Windows.Forms.Label lblParity;
         private System.Windows.Forms.ComboBox cmbParity;
+        private System.Windows.Forms.Label lblScanStatus;
+        private System.Windows.Forms.ProgressBar progScan;
     }
 }
 
