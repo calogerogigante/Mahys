@@ -158,6 +158,21 @@
     <value>Language</value>
     <comment>Language menu</comment>
   </data>
+  <data name="Msg_NoForm" xml:space="preserve">
+    <value>Tick at least one read form.</value>
+  </data>
+  <data name="Msg_NoPort" xml:space="preserve">
+    <value>Select a COM port first.</value>
+  </data>
+  <data name="Msg_NoRange" xml:space="preserve">
+    <value>Tick at least one address range.</value>
+  </data>
+  <data name="Msg_ScanError" xml:space="preserve">
+    <value>The scan failed: {0}</value>
+  </data>
+  <data name="Msg_ScanRunning" xml:space="preserve">
+    <value>A scan is running. Stop it before closing the window.</value>
+  </data>
   <data name="Parity_Even" xml:space="preserve">
     <value>Even</value>
   </data>
@@ -190,6 +205,15 @@
   </data>
   <data name="Scan_Title" xml:space="preserve">
     <value>Scan</value>
+  </data>
+  <data name="Status_Done" xml:space="preserve">
+    <value>Scan finished: {0} found.</value>
+  </data>
+  <data name="Status_Progress" xml:space="preserve">
+    <value>Form {0} of {1} · {2} · {3:N0} / {4:N0} addresses · {5} found</value>
+  </data>
+  <data name="Status_Stopped" xml:space="preserve">
+    <value>Scan stopped: {0} found so far.</value>
   </data>
   <data name="Tab_Read" xml:space="preserve">
     <value>  Read a device  </value>

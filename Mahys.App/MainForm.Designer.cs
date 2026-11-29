@@ -64,7 +64,7 @@
             this.chkFc04x2 = new System.Windows.Forms.CheckBox();
             this.chkFc03x2 = new System.Windows.Forms.CheckBox();
             this.chkFc04 = new System.Windows.Forms.CheckBox();
-            this.checkBox2chkFc03 = new System.Windows.Forms.CheckBox();
+            this.chkFc03 = new System.Windows.Forms.CheckBox();
             this.chkFc02 = new System.Windows.Forms.CheckBox();
             this.chkFc01 = new System.Windows.Forms.CheckBox();
             this.grpRanges = new System.Windows.Forms.GroupBox();
@@ -382,7 +382,7 @@
             this.grpForms.Controls.Add(this.chkFc04x2);
             this.grpForms.Controls.Add(this.chkFc03x2);
             this.grpForms.Controls.Add(this.chkFc04);
-            this.grpForms.Controls.Add(this.checkBox2chkFc03);
+            this.grpForms.Controls.Add(this.chkFc03);
             this.grpForms.Controls.Add(this.chkFc02);
             this.grpForms.Controls.Add(this.chkFc01);
             this.grpForms.Location = new System.Drawing.Point(506, 8);
@@ -456,17 +456,17 @@
             this.chkFc04.Text = "FC04";
             this.chkFc04.UseVisualStyleBackColor = true;
             // 
-            // checkBox2chkFc03
+            // chkFc03
             // 
-            this.checkBox2chkFc03.AutoSize = true;
-            this.checkBox2chkFc03.Checked = true;
-            this.checkBox2chkFc03.CheckState = System.Windows.Forms.CheckState.Checked;
-            this.checkBox2chkFc03.Location = new System.Drawing.Point(222, 28);
-            this.checkBox2chkFc03.Name = "checkBox2chkFc03";
-            this.checkBox2chkFc03.Size = new System.Drawing.Size(51, 17);
-            this.checkBox2chkFc03.TabIndex = 2;
-            this.checkBox2chkFc03.Text = "FC03";
-            this.checkBox2chkFc03.UseVisualStyleBackColor = true;
+            this.chkFc03.AutoSize = true;
+            this.chkFc03.Checked = true;
+            this.chkFc03.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkFc03.Location = new System.Drawing.Point(222, 28);
+            this.chkFc03.Name = "chkFc03";
+            this.chkFc03.Size = new System.Drawing.Size(51, 17);
+            this.chkFc03.TabIndex = 2;
+            this.chkFc03.Text = "FC03";
+            this.chkFc03.UseVisualStyleBackColor = true;
             // 
             // chkFc02
             // 
@@ -608,7 +608,7 @@
         private System.Windows.Forms.Panel panRanges;
         private System.Windows.Forms.GroupBox grpForms;
         private System.Windows.Forms.CheckBox chkFc04;
-        private System.Windows.Forms.CheckBox checkBox2chkFc03;
+        private System.Windows.Forms.CheckBox chkFc03;
         private System.Windows.Forms.CheckBox chkFc02;
         private System.Windows.Forms.CheckBox chkFc01;
         private System.Windows.Forms.CheckBox chkFc04x4;

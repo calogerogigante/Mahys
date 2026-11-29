@@ -153,6 +153,21 @@
   <data name="Menu_Language" xml:space="preserve">
     <value>Langue</value>
   </data>
+  <data name="Msg_NoForm" xml:space="preserve">
+    <value>Cochez au moins une forme de lecture.</value>
+  </data>
+  <data name="Msg_NoPort" xml:space="preserve">
+    <value>Choisissez d'abord un port COM.</value>
+  </data>
+  <data name="Msg_NoRange" xml:space="preserve">
+    <value>Cochez au moins une plage d'adresses.</value>
+  </data>
+  <data name="Msg_ScanError" xml:space="preserve">
+    <value>Le scan a échoué : {0}</value>
+  </data>
+  <data name="Msg_ScanRunning" xml:space="preserve">
+    <value>Un scan est en cours. Arrêtez-le avant de fermer la fenêtre.</value>
+  </data>
   <data name="Parity_Even" xml:space="preserve">
     <value>Paire</value>
   </data>
@@ -185,6 +200,15 @@
   </data>
   <data name="Scan_Title" xml:space="preserve">
     <value>Scan</value>
+  </data>
+  <data name="Status_Done" xml:space="preserve">
+    <value>Scan terminé : {0} trouvées.</value>
+  </data>
+  <data name="Status_Progress" xml:space="preserve">
+    <value>Forme {0} sur {1} · {2} · {3:N0} / {4:N0} adresses · {5} trouvées</value>
+  </data>
+  <data name="Status_Stopped" xml:space="preserve">
+    <value>Scan arrêté : {0} trouvées jusque-là.</value>
   </data>
   <data name="Tab_Read" xml:space="preserve">
     <value>  Lire un appareil  </value>

@@ -10,6 +10,7 @@ using System.IO.Ports;
 using System.Globalization;
 using System.Threading;
 using System.Windows.Forms;
+using Mahys.Core;
 
 namespace Mahys.App
 {
@@ -20,6 +21,12 @@ namespace Mahys.App
         private readonly List<RangeRow> rangeRows = new List<RangeRow>();
 
         private bool scanning;
+
+        private const int ScanTimeoutMs = 500;
+        private CancellationTokenSource scanCts;
+        private ScanReport lastReport;
+        private List<ReadForm> scanForms = new List<ReadForm>();
+        private readonly Dictionary<ReadForm, int> foundByForm = new Dictionary<ReadForm, int>();
 
         public MainForm()
         {
@@ -232,17 +239,172 @@ namespace Mahys.App
 
         }
 
-        private void btnStart_Click(object sender, EventArgs e)
+        private async void btnStart_Click(object sender, EventArgs e)
         {
-            // PROVISOIRE : simulation, le vrai scan viendra à l'étape suivante
+            string portName = cmbPort.Text;
+            if (string.IsNullOrEmpty(portName))
+            {
+                ShowMessage(Strings.Msg_NoPort);
+                return;
+            }
+
+            List<ScanRange> ranges = new List<ScanRange>();
+            foreach (RangeRow row in rangeRows)
+            {
+                if (row.Used)
+                {
+                    ranges.Add(new ScanRange((ushort)row.Start, (ushort)row.End));
+                }
+            }
+            if (ranges.Count == 0)
+            {
+                ShowMessage(Strings.Msg_NoRange);
+                return;
+            }
+            ScanRangeSet rangeSet = new ScanRangeSet(ranges);
+
+            List<ReadForm> forms = GetSelectedForms();
+            if (forms.Count == 0)
+            {
+                ShowMessage(Strings.Msg_NoForm);
+                return;
+            }
+
+            DeviceInfo device = GetDeviceInfo();
+
+            scanForms = forms;
+            foundByForm.Clear();
+            scanCts = new CancellationTokenSource();
+            CancellationToken token = scanCts.Token;
+            Progress<ScanProgress> progress = new Progress<ScanProgress>(OnScanProgress);
+
+            progScan.Maximum = 1000;
             progScan.Value = 0;
             lblScanStatus.Text = string.Empty;
             SetScanning(true);
+
+            ScanReport report = null;
+            string error = null;
+            try
+            {
+                report = await Task.Run(() =>
+                {
+                    using (SerialModbusConnection connection =
+                        SerialModbusConnection.Open(portName, device, ScanTimeoutMs))
+                    {
+                        ModbusScanner scanner = new ModbusScanner(connection.CreateProbe(device.SlaveId));
+                        return scanner.ScanForms(forms, rangeSet, progress, token);
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                error = ex.Message;
+            }
+
+            bool stopped = token.IsCancellationRequested;
+            scanCts.Dispose();
+            scanCts = null;
+            SetScanning(false);
+
+            if (error != null)
+            {
+                ShowMessage(string.Format(Strings.Msg_ScanError, error));
+                return;
+            }
+
+            lastReport = report;
+            string format = stopped ? Strings.Status_Stopped : Strings.Status_Done;
+            lblScanStatus.Text = string.Format(format, report.TotalFound);
+            lblScanStatus.Visible = true;
         }
 
         private void btnStop_Click(object sender, EventArgs e)
         {
-            SetScanning(false);
+            if (scanCts != null)
+            {
+                scanCts.Cancel();
+                btnStop.Enabled = false;
+            }
+        }
+
+        private void OnScanProgress(ScanProgress p)
+        {
+            if (!scanning)
+            {
+                return;
+            }
+
+            foundByForm[p.Form] = p.Found;
+            int index = scanForms.IndexOf(p.Form);
+            double inForm = (p.Total == 0) ? 1.0 : (double)p.Done / p.Total;
+            double fraction = (index + inForm) / scanForms.Count;
+            progScan.Value = Math.Min(progScan.Maximum, (int)(fraction * progScan.Maximum));
+
+            lblScanStatus.Text = string.Format(Strings.Status_Progress,
+                index + 1, scanForms.Count, FormLabel(p.Form), p.Done, p.Total,
+                foundByForm.Values.Sum());
+        }
+
+        private DeviceInfo GetDeviceInfo()
+        {
+            DeviceInfo device = new DeviceInfo();
+            device.SlaveId = (byte)nudSlaveId.Value;
+            device.BaudRate = int.Parse(cmbBaud.Text);
+            string[] parities = { "None", "Odd", "Even" };
+            device.Parity = parities[cmbParity.SelectedIndex];
+            device.DataBits = int.Parse(cmbDataBits.Text);
+            device.StopBits = (cmbStopBits.Text == "2") ? "Two" : "One";
+            return device;
+        }
+
+        private List<ReadForm> GetSelectedForms()
+        {
+            List<ReadForm> forms = new List<ReadForm>();
+            AddFormIfChecked(forms, chkFc01, ModbusFunction.ReadCoils, 1);
+            AddFormIfChecked(forms, chkFc02, ModbusFunction.ReadDiscreteInputs, 1);
+            AddFormIfChecked(forms, chkFc03, ModbusFunction.ReadHoldingRegisters, 1);
+            AddFormIfChecked(forms, chkFc04, ModbusFunction.ReadInputRegisters, 1);
+            AddFormIfChecked(forms, chkFc03x2, ModbusFunction.ReadHoldingRegisters, 2);
+            AddFormIfChecked(forms, chkFc04x2, ModbusFunction.ReadInputRegisters, 2);
+            AddFormIfChecked(forms, chkFc03x4, ModbusFunction.ReadHoldingRegisters, 4);
+            AddFormIfChecked(forms, chkFc04x4, ModbusFunction.ReadInputRegisters, 4);
+            return forms;
+        }
+
+        private static void AddFormIfChecked(List<ReadForm> forms, CheckBox box,
+                                             ModbusFunction function, int count)
+        {
+            if (box.Checked)
+            {
+                forms.Add(new ReadForm(function, count));
+            }
+        }
+
+        private static string FormLabel(ReadForm form)
+        {
+            string text = "FC" + ((int)form.Function).ToString("D2");
+            if (form.Count > 1)
+            {
+                text += " ×" + form.Count;
+            }
+            return text;
+        }
+
+        private void ShowMessage(string text)
+        {
+            MessageBox.Show(this, text, Strings.MainForm_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
+        }
+
+        protected override void OnFormClosing(FormClosingEventArgs e)
+        {
+            if (scanning)
+            {
+                e.Cancel = true;
+                ShowMessage(Strings.Msg_ScanRunning);
+                return;
+            }
+            base.OnFormClosing(e);
         }
 
         private void tabMain_Selecting(object sender, TabControlCancelEventArgs e)

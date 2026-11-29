@@ -169,6 +169,51 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Tick at least one read form..
+        /// </summary>
+        internal static string Msg_NoForm {
+            get {
+                return ResourceManager.GetString("Msg_NoForm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Select a COM port first..
+        /// </summary>
+        internal static string Msg_NoPort {
+            get {
+                return ResourceManager.GetString("Msg_NoPort", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Tick at least one address range..
+        /// </summary>
+        internal static string Msg_NoRange {
+            get {
+                return ResourceManager.GetString("Msg_NoRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The scan failed: {0}.
+        /// </summary>
+        internal static string Msg_ScanError {
+            get {
+                return ResourceManager.GetString("Msg_ScanError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A scan is running. Stop it before closing the window..
+        /// </summary>
+        internal static string Msg_ScanRunning {
+            get {
+                return ResourceManager.GetString("Msg_ScanRunning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Even.
         /// </summary>
         internal static string Parity_Even {
@@ -264,6 +309,33 @@ namespace Mahys.App {
         internal static string Scan_Title {
             get {
                 return ResourceManager.GetString("Scan_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scan finished: {0} found..
+        /// </summary>
+        internal static string Status_Done {
+            get {
+                return ResourceManager.GetString("Status_Done", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Form {0} of {1} · {2} · {3:N0} / {4:N0} addresses · {5} found.
+        /// </summary>
+        internal static string Status_Progress {
+            get {
+                return ResourceManager.GetString("Status_Progress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scan stopped: {0} found so far..
+        /// </summary>
+        internal static string Status_Stopped {
+            get {
+                return ResourceManager.GetString("Status_Stopped", resourceCulture);
             }
         }
         
