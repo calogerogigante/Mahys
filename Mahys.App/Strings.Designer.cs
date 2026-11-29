@@ -133,6 +133,24 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to A form reads 1, 2 or 4 registers (FC01 and FC02 read bits). Each form is scanned separately..
+        /// </summary>
+        internal static string Forms_Help {
+            get {
+                return ResourceManager.GetString("Forms_Help", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Read forms to scan.
+        /// </summary>
+        internal static string Forms_Title {
+            get {
+                return ResourceManager.GetString("Forms_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Mahys - Modbus address scanner.
         /// </summary>
         internal static string MainForm_Title {

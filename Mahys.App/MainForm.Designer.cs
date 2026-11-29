@@ -53,6 +53,16 @@
             this.tabMain = new System.Windows.Forms.TabControl();
             this.tabScan = new System.Windows.Forms.TabPage();
             this.panScanTop = new System.Windows.Forms.Panel();
+            this.grpForms = new System.Windows.Forms.GroupBox();
+            this.lblFormsHelp = new System.Windows.Forms.Label();
+            this.chkFc04x4 = new System.Windows.Forms.CheckBox();
+            this.chkFc03x4 = new System.Windows.Forms.CheckBox();
+            this.chkFc04x2 = new System.Windows.Forms.CheckBox();
+            this.chkFc03x2 = new System.Windows.Forms.CheckBox();
+            this.chkFc04 = new System.Windows.Forms.CheckBox();
+            this.checkBox2chkFc03 = new System.Windows.Forms.CheckBox();
+            this.chkFc02 = new System.Windows.Forms.CheckBox();
+            this.chkFc01 = new System.Windows.Forms.CheckBox();
             this.grpRanges = new System.Windows.Forms.GroupBox();
             this.btnAddRange = new System.Windows.Forms.Button();
             this.panRanges = new System.Windows.Forms.Panel();
@@ -66,6 +76,7 @@
             this.tabMain.SuspendLayout();
             this.tabScan.SuspendLayout();
             this.panScanTop.SuspendLayout();
+            this.grpForms.SuspendLayout();
             this.grpRanges.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -75,7 +86,7 @@
             this.menuLanguage});
             this.mainMenu.Location = new System.Drawing.Point(0, 0);
             this.mainMenu.Name = "mainMenu";
-            this.mainMenu.Size = new System.Drawing.Size(1342, 24);
+            this.mainMenu.Size = new System.Drawing.Size(1344, 24);
             this.mainMenu.TabIndex = 0;
             this.mainMenu.Text = "menuStrip1";
             // 
@@ -111,7 +122,7 @@
             this.panTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panTop.Location = new System.Drawing.Point(0, 24);
             this.panTop.Name = "panTop";
-            this.panTop.Size = new System.Drawing.Size(1342, 108);
+            this.panTop.Size = new System.Drawing.Size(1344, 108);
             this.panTop.TabIndex = 3;
             // 
             // lblScanStatus
@@ -131,7 +142,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.progScan.Location = new System.Drawing.Point(12, 73);
             this.progScan.Name = "progScan";
-            this.progScan.Size = new System.Drawing.Size(1318, 7);
+            this.progScan.Size = new System.Drawing.Size(1320, 7);
             this.progScan.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
             this.progScan.TabIndex = 5;
             this.progScan.Visible = false;
@@ -165,7 +176,7 @@
             this.grpCommunication.Controls.Add(this.lblPort);
             this.grpCommunication.Location = new System.Drawing.Point(70, 1);
             this.grpCommunication.Name = "grpCommunication";
-            this.grpCommunication.Size = new System.Drawing.Size(1260, 66);
+            this.grpCommunication.Size = new System.Drawing.Size(1262, 66);
             this.grpCommunication.TabIndex = 3;
             this.grpCommunication.TabStop = false;
             this.grpCommunication.Text = "Communication";
@@ -291,7 +302,7 @@
             this.tabMain.Location = new System.Drawing.Point(0, 132);
             this.tabMain.Name = "tabMain";
             this.tabMain.SelectedIndex = 0;
-            this.tabMain.Size = new System.Drawing.Size(1342, 672);
+            this.tabMain.Size = new System.Drawing.Size(1344, 679);
             this.tabMain.TabIndex = 4;
             // 
             // tabScan
@@ -300,19 +311,138 @@
             this.tabScan.Location = new System.Drawing.Point(4, 22);
             this.tabScan.Name = "tabScan";
             this.tabScan.Padding = new System.Windows.Forms.Padding(3);
-            this.tabScan.Size = new System.Drawing.Size(1334, 646);
+            this.tabScan.Size = new System.Drawing.Size(1336, 653);
             this.tabScan.TabIndex = 0;
             this.tabScan.Text = "Scan a device";
             this.tabScan.UseVisualStyleBackColor = true;
             // 
             // panScanTop
             // 
+            this.panScanTop.Controls.Add(this.grpForms);
             this.panScanTop.Controls.Add(this.grpRanges);
             this.panScanTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panScanTop.Location = new System.Drawing.Point(3, 3);
             this.panScanTop.Name = "panScanTop";
-            this.panScanTop.Size = new System.Drawing.Size(1328, 175);
+            this.panScanTop.Size = new System.Drawing.Size(1330, 175);
             this.panScanTop.TabIndex = 0;
+            // 
+            // grpForms
+            // 
+            this.grpForms.Controls.Add(this.lblFormsHelp);
+            this.grpForms.Controls.Add(this.chkFc04x4);
+            this.grpForms.Controls.Add(this.chkFc03x4);
+            this.grpForms.Controls.Add(this.chkFc04x2);
+            this.grpForms.Controls.Add(this.chkFc03x2);
+            this.grpForms.Controls.Add(this.chkFc04);
+            this.grpForms.Controls.Add(this.checkBox2chkFc03);
+            this.grpForms.Controls.Add(this.chkFc02);
+            this.grpForms.Controls.Add(this.chkFc01);
+            this.grpForms.Location = new System.Drawing.Point(506, 8);
+            this.grpForms.Name = "grpForms";
+            this.grpForms.Size = new System.Drawing.Size(440, 160);
+            this.grpForms.TabIndex = 1;
+            this.grpForms.TabStop = false;
+            this.grpForms.Text = "groupBox1";
+            // 
+            // lblFormsHelp
+            // 
+            this.lblFormsHelp.Location = new System.Drawing.Point(12, 94);
+            this.lblFormsHelp.Name = "lblFormsHelp";
+            this.lblFormsHelp.Size = new System.Drawing.Size(420, 50);
+            this.lblFormsHelp.TabIndex = 8;
+            this.lblFormsHelp.Text = "label1";
+            // 
+            // chkFc04x4
+            // 
+            this.chkFc04x4.AutoSize = true;
+            this.chkFc04x4.Location = new System.Drawing.Point(327, 58);
+            this.chkFc04x4.Name = "chkFc04x4";
+            this.chkFc04x4.Size = new System.Drawing.Size(66, 17);
+            this.chkFc04x4.TabIndex = 7;
+            this.chkFc04x4.Text = "FC04 ×4";
+            this.chkFc04x4.UseVisualStyleBackColor = true;
+            // 
+            // chkFc03x4
+            // 
+            this.chkFc03x4.AutoSize = true;
+            this.chkFc03x4.Checked = true;
+            this.chkFc03x4.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkFc03x4.Location = new System.Drawing.Point(222, 58);
+            this.chkFc03x4.Name = "chkFc03x4";
+            this.chkFc03x4.Size = new System.Drawing.Size(66, 17);
+            this.chkFc03x4.TabIndex = 6;
+            this.chkFc03x4.Text = "FC03 ×4";
+            this.chkFc03x4.UseVisualStyleBackColor = true;
+            // 
+            // chkFc04x2
+            // 
+            this.chkFc04x2.AutoSize = true;
+            this.chkFc04x2.Location = new System.Drawing.Point(117, 58);
+            this.chkFc04x2.Name = "chkFc04x2";
+            this.chkFc04x2.Size = new System.Drawing.Size(66, 17);
+            this.chkFc04x2.TabIndex = 5;
+            this.chkFc04x2.Text = "FC04 ×2";
+            this.chkFc04x2.UseVisualStyleBackColor = true;
+            // 
+            // chkFc03x2
+            // 
+            this.chkFc03x2.AutoSize = true;
+            this.chkFc03x2.Checked = true;
+            this.chkFc03x2.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkFc03x2.Location = new System.Drawing.Point(12, 58);
+            this.chkFc03x2.Name = "chkFc03x2";
+            this.chkFc03x2.Size = new System.Drawing.Size(66, 17);
+            this.chkFc03x2.TabIndex = 4;
+            this.chkFc03x2.Text = "FC03 ×2";
+            this.chkFc03x2.UseVisualStyleBackColor = true;
+            // 
+            // chkFc04
+            // 
+            this.chkFc04.AutoSize = true;
+            this.chkFc04.Checked = true;
+            this.chkFc04.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkFc04.Location = new System.Drawing.Point(327, 28);
+            this.chkFc04.Name = "chkFc04";
+            this.chkFc04.Size = new System.Drawing.Size(51, 17);
+            this.chkFc04.TabIndex = 3;
+            this.chkFc04.Text = "FC04";
+            this.chkFc04.UseVisualStyleBackColor = true;
+            // 
+            // checkBox2chkFc03
+            // 
+            this.checkBox2chkFc03.AutoSize = true;
+            this.checkBox2chkFc03.Checked = true;
+            this.checkBox2chkFc03.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.checkBox2chkFc03.Location = new System.Drawing.Point(222, 28);
+            this.checkBox2chkFc03.Name = "checkBox2chkFc03";
+            this.checkBox2chkFc03.Size = new System.Drawing.Size(51, 17);
+            this.checkBox2chkFc03.TabIndex = 2;
+            this.checkBox2chkFc03.Text = "FC03";
+            this.checkBox2chkFc03.UseVisualStyleBackColor = true;
+            // 
+            // chkFc02
+            // 
+            this.chkFc02.AutoSize = true;
+            this.chkFc02.Checked = true;
+            this.chkFc02.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkFc02.Location = new System.Drawing.Point(117, 28);
+            this.chkFc02.Name = "chkFc02";
+            this.chkFc02.Size = new System.Drawing.Size(51, 17);
+            this.chkFc02.TabIndex = 1;
+            this.chkFc02.Text = "FC02";
+            this.chkFc02.UseVisualStyleBackColor = true;
+            // 
+            // chkFc01
+            // 
+            this.chkFc01.AutoSize = true;
+            this.chkFc01.Checked = true;
+            this.chkFc01.CheckState = System.Windows.Forms.CheckState.Checked;
+            this.chkFc01.Location = new System.Drawing.Point(12, 28);
+            this.chkFc01.Name = "chkFc01";
+            this.chkFc01.Size = new System.Drawing.Size(51, 17);
+            this.chkFc01.TabIndex = 0;
+            this.chkFc01.Text = "FC01";
+            this.chkFc01.UseVisualStyleBackColor = true;
             // 
             // grpRanges
             // 
@@ -367,7 +497,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1342, 804);
+            this.ClientSize = new System.Drawing.Size(1344, 811);
             this.Controls.Add(this.tabMain);
             this.Controls.Add(this.panTop);
             this.Controls.Add(this.mainMenu);
@@ -387,6 +517,8 @@
             this.tabMain.ResumeLayout(false);
             this.tabScan.ResumeLayout(false);
             this.panScanTop.ResumeLayout(false);
+            this.grpForms.ResumeLayout(false);
+            this.grpForms.PerformLayout();
             this.grpRanges.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -425,6 +557,16 @@
         private System.Windows.Forms.GroupBox grpRanges;
         private System.Windows.Forms.Button btnAddRange;
         private System.Windows.Forms.Panel panRanges;
+        private System.Windows.Forms.GroupBox grpForms;
+        private System.Windows.Forms.CheckBox chkFc04;
+        private System.Windows.Forms.CheckBox checkBox2chkFc03;
+        private System.Windows.Forms.CheckBox chkFc02;
+        private System.Windows.Forms.CheckBox chkFc01;
+        private System.Windows.Forms.CheckBox chkFc04x4;
+        private System.Windows.Forms.CheckBox chkFc03x4;
+        private System.Windows.Forms.CheckBox chkFc04x2;
+        private System.Windows.Forms.CheckBox chkFc03x2;
+        private System.Windows.Forms.Label lblFormsHelp;
     }
 }
 

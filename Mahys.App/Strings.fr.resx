@@ -141,6 +141,12 @@
   <data name="Comm_Title" xml:space="preserve">
     <value>Communication</value>
   </data>
+  <data name="Forms_Help" xml:space="preserve">
+    <value>Une forme lit 1, 2 ou 4 registres (FC01 et FC02 lisent des bits). Chaque forme est scannée séparément.</value>
+  </data>
+  <data name="Forms_Title" xml:space="preserve">
+    <value>Formes de lecture à scanner</value>
+  </data>
   <data name="MainForm_Title" xml:space="preserve">
     <value>Mahys - Scanner d'adresses Modbus</value>
   </data>

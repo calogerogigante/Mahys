@@ -71,6 +71,8 @@ namespace Mahys.App
             {
                 row.ApplyTexts();
             }
+            grpForms.Text = Strings.Forms_Title;
+            lblFormsHelp.Text = Strings.Forms_Help;
         }
 
         private void ChangeLanguage(string cultureName)

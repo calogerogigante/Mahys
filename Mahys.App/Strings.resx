@@ -144,6 +144,12 @@
     <value>Communication</value>
     <comment>Communication group box title</comment>
   </data>
+  <data name="Forms_Help" xml:space="preserve">
+    <value>A form reads 1, 2 or 4 registers (FC01 and FC02 read bits). Each form is scanned separately.</value>
+  </data>
+  <data name="Forms_Title" xml:space="preserve">
+    <value>Read forms to scan</value>
+  </data>
   <data name="MainForm_Title" xml:space="preserve">
     <value>Mahys - Modbus address scanner</value>
     <comment>Window title</comment>
