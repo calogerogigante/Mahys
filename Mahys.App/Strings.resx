@@ -227,4 +227,16 @@
     <value>  Scan a device  </value>
     <comment>Main tab 1</comment>
   </data>
+  <data name="Word_High" xml:space="preserve">
+    <value>High word first</value>
+  </data>
+  <data name="Word_Low" xml:space="preserve">
+    <value>Low word first</value>
+  </data>
+  <data name="Word_Note" xml:space="preserve">
+    <value>Display only: it can be changed any time, before or after a scan. The raw values are never altered.</value>
+  </data>
+  <data name="Word_Title" xml:space="preserve">
+    <value>Word order</value>
+  </data>
 </root>

@@ -52,6 +52,14 @@
             this.lblPort = new System.Windows.Forms.Label();
             this.tabMain = new System.Windows.Forms.TabControl();
             this.tabScan = new System.Windows.Forms.TabPage();
+            this.tabForms = new System.Windows.Forms.TabControl();
+            this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.tabPage2 = new System.Windows.Forms.TabPage();
+            this.panWord = new System.Windows.Forms.Panel();
+            this.lblWordNote = new System.Windows.Forms.Label();
+            this.radLowWord = new System.Windows.Forms.RadioButton();
+            this.radHighWord = new System.Windows.Forms.RadioButton();
+            this.lblWordOrder = new System.Windows.Forms.Label();
             this.panScanTop = new System.Windows.Forms.Panel();
             this.grpScan = new System.Windows.Forms.GroupBox();
             this.lblScanNote = new System.Windows.Forms.Label();
@@ -79,6 +87,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.nudSlaveId)).BeginInit();
             this.tabMain.SuspendLayout();
             this.tabScan.SuspendLayout();
+            this.tabForms.SuspendLayout();
+            this.panWord.SuspendLayout();
             this.panScanTop.SuspendLayout();
             this.grpScan.SuspendLayout();
             this.grpForms.SuspendLayout();
@@ -91,7 +101,7 @@
             this.menuLanguage});
             this.mainMenu.Location = new System.Drawing.Point(0, 0);
             this.mainMenu.Name = "mainMenu";
-            this.mainMenu.Size = new System.Drawing.Size(1344, 24);
+            this.mainMenu.Size = new System.Drawing.Size(1274, 24);
             this.mainMenu.TabIndex = 0;
             this.mainMenu.Text = "menuStrip1";
             // 
@@ -127,7 +137,7 @@
             this.panTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panTop.Location = new System.Drawing.Point(0, 24);
             this.panTop.Name = "panTop";
-            this.panTop.Size = new System.Drawing.Size(1344, 108);
+            this.panTop.Size = new System.Drawing.Size(1274, 108);
             this.panTop.TabIndex = 3;
             // 
             // lblScanStatus
@@ -147,7 +157,7 @@
             | System.Windows.Forms.AnchorStyles.Right)));
             this.progScan.Location = new System.Drawing.Point(12, 73);
             this.progScan.Name = "progScan";
-            this.progScan.Size = new System.Drawing.Size(1320, 7);
+            this.progScan.Size = new System.Drawing.Size(1250, 7);
             this.progScan.Style = System.Windows.Forms.ProgressBarStyle.Continuous;
             this.progScan.TabIndex = 5;
             this.progScan.Visible = false;
@@ -181,7 +191,7 @@
             this.grpCommunication.Controls.Add(this.lblPort);
             this.grpCommunication.Location = new System.Drawing.Point(70, 1);
             this.grpCommunication.Name = "grpCommunication";
-            this.grpCommunication.Size = new System.Drawing.Size(1262, 66);
+            this.grpCommunication.Size = new System.Drawing.Size(1192, 66);
             this.grpCommunication.TabIndex = 3;
             this.grpCommunication.TabStop = false;
             this.grpCommunication.Text = "Communication";
@@ -306,21 +316,111 @@
             this.tabMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tabMain.Location = new System.Drawing.Point(0, 132);
             this.tabMain.Name = "tabMain";
+            this.tabMain.Padding = new System.Drawing.Point(18, 5);
             this.tabMain.SelectedIndex = 0;
-            this.tabMain.Size = new System.Drawing.Size(1344, 679);
+            this.tabMain.Size = new System.Drawing.Size(1274, 679);
             this.tabMain.TabIndex = 4;
             this.tabMain.Selecting += new System.Windows.Forms.TabControlCancelEventHandler(this.tabMain_Selecting);
             // 
             // tabScan
             // 
+            this.tabScan.Controls.Add(this.tabForms);
+            this.tabScan.Controls.Add(this.panWord);
             this.tabScan.Controls.Add(this.panScanTop);
-            this.tabScan.Location = new System.Drawing.Point(4, 22);
+            this.tabScan.Location = new System.Drawing.Point(4, 26);
             this.tabScan.Name = "tabScan";
             this.tabScan.Padding = new System.Windows.Forms.Padding(3);
-            this.tabScan.Size = new System.Drawing.Size(1336, 653);
+            this.tabScan.Size = new System.Drawing.Size(1266, 649);
             this.tabScan.TabIndex = 0;
             this.tabScan.Text = "Scan a device";
             this.tabScan.UseVisualStyleBackColor = true;
+            // 
+            // tabForms
+            // 
+            this.tabForms.Controls.Add(this.tabPage1);
+            this.tabForms.Controls.Add(this.tabPage2);
+            this.tabForms.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tabForms.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tabForms.Location = new System.Drawing.Point(3, 210);
+            this.tabForms.Name = "tabForms";
+            this.tabForms.Padding = new System.Drawing.Point(18, 5);
+            this.tabForms.SelectedIndex = 0;
+            this.tabForms.Size = new System.Drawing.Size(1260, 436);
+            this.tabForms.TabIndex = 2;
+            // 
+            // tabPage1
+            // 
+            this.tabPage1.Location = new System.Drawing.Point(4, 26);
+            this.tabPage1.Name = "tabPage1";
+            this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage1.Size = new System.Drawing.Size(1252, 406);
+            this.tabPage1.TabIndex = 0;
+            this.tabPage1.Text = "tabPage1";
+            this.tabPage1.UseVisualStyleBackColor = true;
+            // 
+            // tabPage2
+            // 
+            this.tabPage2.Location = new System.Drawing.Point(4, 26);
+            this.tabPage2.Name = "tabPage2";
+            this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
+            this.tabPage2.Size = new System.Drawing.Size(1252, 410);
+            this.tabPage2.TabIndex = 1;
+            this.tabPage2.Text = "tabPage2";
+            this.tabPage2.UseVisualStyleBackColor = true;
+            // 
+            // panWord
+            // 
+            this.panWord.Controls.Add(this.lblWordNote);
+            this.panWord.Controls.Add(this.radLowWord);
+            this.panWord.Controls.Add(this.radHighWord);
+            this.panWord.Controls.Add(this.lblWordOrder);
+            this.panWord.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panWord.Location = new System.Drawing.Point(3, 178);
+            this.panWord.Name = "panWord";
+            this.panWord.Size = new System.Drawing.Size(1260, 32);
+            this.panWord.TabIndex = 1;
+            // 
+            // lblWordNote
+            // 
+            this.lblWordNote.AutoSize = true;
+            this.lblWordNote.Location = new System.Drawing.Point(560, 8);
+            this.lblWordNote.Name = "lblWordNote";
+            this.lblWordNote.Size = new System.Drawing.Size(35, 13);
+            this.lblWordNote.TabIndex = 3;
+            this.lblWordNote.Text = "label1";
+            // 
+            // radLowWord
+            // 
+            this.radLowWord.AutoSize = true;
+            this.radLowWord.Location = new System.Drawing.Point(330, 6);
+            this.radLowWord.Name = "radLowWord";
+            this.radLowWord.Size = new System.Drawing.Size(85, 17);
+            this.radLowWord.TabIndex = 2;
+            this.radLowWord.TabStop = true;
+            this.radLowWord.Text = "radioButton1";
+            this.radLowWord.UseVisualStyleBackColor = true;
+            // 
+            // radHighWord
+            // 
+            this.radHighWord.AutoSize = true;
+            this.radHighWord.Checked = true;
+            this.radHighWord.Location = new System.Drawing.Point(110, 6);
+            this.radHighWord.Name = "radHighWord";
+            this.radHighWord.Size = new System.Drawing.Size(85, 17);
+            this.radHighWord.TabIndex = 1;
+            this.radHighWord.TabStop = true;
+            this.radHighWord.Text = "radioButton1";
+            this.radHighWord.UseVisualStyleBackColor = true;
+            // 
+            // lblWordOrder
+            // 
+            this.lblWordOrder.AutoSize = true;
+            this.lblWordOrder.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblWordOrder.Location = new System.Drawing.Point(12, 8);
+            this.lblWordOrder.Name = "lblWordOrder";
+            this.lblWordOrder.Size = new System.Drawing.Size(92, 13);
+            this.lblWordOrder.TabIndex = 0;
+            this.lblWordOrder.Text = "Ordre des mots";
             // 
             // panScanTop
             // 
@@ -330,7 +430,7 @@
             this.panScanTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panScanTop.Location = new System.Drawing.Point(3, 3);
             this.panScanTop.Name = "panScanTop";
-            this.panScanTop.Size = new System.Drawing.Size(1330, 175);
+            this.panScanTop.Size = new System.Drawing.Size(1260, 175);
             this.panScanTop.TabIndex = 0;
             // 
             // grpScan
@@ -523,20 +623,20 @@
             // 
             // tabReport
             // 
-            this.tabReport.Location = new System.Drawing.Point(4, 22);
+            this.tabReport.Location = new System.Drawing.Point(4, 26);
             this.tabReport.Name = "tabReport";
             this.tabReport.Padding = new System.Windows.Forms.Padding(3);
-            this.tabReport.Size = new System.Drawing.Size(1336, 653);
+            this.tabReport.Size = new System.Drawing.Size(1266, 649);
             this.tabReport.TabIndex = 1;
             this.tabReport.Text = "Create a report";
             this.tabReport.UseVisualStyleBackColor = true;
             // 
             // tabRead
             // 
-            this.tabRead.Location = new System.Drawing.Point(4, 22);
+            this.tabRead.Location = new System.Drawing.Point(4, 26);
             this.tabRead.Name = "tabRead";
             this.tabRead.Padding = new System.Windows.Forms.Padding(3);
-            this.tabRead.Size = new System.Drawing.Size(1336, 653);
+            this.tabRead.Size = new System.Drawing.Size(1266, 649);
             this.tabRead.TabIndex = 2;
             this.tabRead.Text = "Read a device";
             this.tabRead.UseVisualStyleBackColor = true;
@@ -545,7 +645,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1344, 811);
+            this.ClientSize = new System.Drawing.Size(1274, 811);
             this.Controls.Add(this.tabMain);
             this.Controls.Add(this.panTop);
             this.Controls.Add(this.mainMenu);
@@ -564,6 +664,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.nudSlaveId)).EndInit();
             this.tabMain.ResumeLayout(false);
             this.tabScan.ResumeLayout(false);
+            this.tabForms.ResumeLayout(false);
+            this.panWord.ResumeLayout(false);
+            this.panWord.PerformLayout();
             this.panScanTop.ResumeLayout(false);
             this.grpScan.ResumeLayout(false);
             this.grpForms.ResumeLayout(false);
@@ -620,6 +723,14 @@
         private System.Windows.Forms.Button btnStart;
         private System.Windows.Forms.Label lblScanNote;
         private System.Windows.Forms.Button btnStop;
+        private System.Windows.Forms.TabControl tabForms;
+        private System.Windows.Forms.TabPage tabPage1;
+        private System.Windows.Forms.TabPage tabPage2;
+        private System.Windows.Forms.Panel panWord;
+        private System.Windows.Forms.Label lblWordOrder;
+        private System.Windows.Forms.Label lblWordNote;
+        private System.Windows.Forms.RadioButton radLowWord;
+        private System.Windows.Forms.RadioButton radHighWord;
     }
 }
 

@@ -365,5 +365,41 @@ namespace Mahys.App {
                 return ResourceManager.GetString("Tab_Scan", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to High word first.
+        /// </summary>
+        internal static string Word_High {
+            get {
+                return ResourceManager.GetString("Word_High", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Low word first.
+        /// </summary>
+        internal static string Word_Low {
+            get {
+                return ResourceManager.GetString("Word_Low", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Display only: it can be changed any time, before or after a scan. The raw values are never altered..
+        /// </summary>
+        internal static string Word_Note {
+            get {
+                return ResourceManager.GetString("Word_Note", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Word order.
+        /// </summary>
+        internal static string Word_Title {
+            get {
+                return ResourceManager.GetString("Word_Title", resourceCulture);
+            }
+        }
     }
 }

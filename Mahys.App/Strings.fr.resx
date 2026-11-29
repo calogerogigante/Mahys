@@ -219,4 +219,16 @@
   <data name="Tab_Scan" xml:space="preserve">
     <value>  Scanner un appareil  </value>
   </data>
+  <data name="Word_High" xml:space="preserve">
+    <value>Mot de poids fort en premier</value>
+  </data>
+  <data name="Word_Low" xml:space="preserve">
+    <value>Mot de poids faible en premier</value>
+  </data>
+  <data name="Word_Note" xml:space="preserve">
+    <value>Affichage seulement : modifiable à tout moment, avant ou après un scan. Les valeurs brutes ne sont jamais modifiées.</value>
+  </data>
+  <data name="Word_Title" xml:space="preserve">
+    <value>Ordre des mots</value>
+  </data>
 </root>

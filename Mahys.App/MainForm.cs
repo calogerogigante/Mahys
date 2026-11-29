@@ -28,11 +28,24 @@ namespace Mahys.App
         private List<ReadForm> scanForms = new List<ReadForm>();
         private readonly Dictionary<ReadForm, int> foundByForm = new Dictionary<ReadForm, int>();
 
+        private static readonly ReadForm[] AllForms =
+        {
+            new ReadForm(ModbusFunction.ReadCoils, 1),
+            new ReadForm(ModbusFunction.ReadDiscreteInputs, 1),
+            new ReadForm(ModbusFunction.ReadHoldingRegisters, 1),
+            new ReadForm(ModbusFunction.ReadInputRegisters, 1),
+            new ReadForm(ModbusFunction.ReadHoldingRegisters, 2),
+            new ReadForm(ModbusFunction.ReadInputRegisters, 2),
+            new ReadForm(ModbusFunction.ReadHoldingRegisters, 4),
+            new ReadForm(ModbusFunction.ReadInputRegisters, 4)
+        };
+
         public MainForm()
         {
             InitializeComponent();
             InitLinkSettings();
             InitRanges();
+            BuildFormTabs();
 
             string savedLanguage = Properties.Settings.Default.Language;
             if (!string.IsNullOrEmpty(savedLanguage))
@@ -88,6 +101,11 @@ namespace Mahys.App
             btnStart.Text = Strings.Scan_Start;
             btnStop.Text = Strings.Scan_Stop;
             lblScanNote.Text = Strings.Scan_LockNote;
+
+            lblWordOrder.Text = Strings.Word_Title;
+            radHighWord.Text = Strings.Word_High;
+            radLowWord.Text = Strings.Word_Low;
+            lblWordNote.Text = Strings.Word_Note;
         }
 
         private void ChangeLanguage(string cultureName)
@@ -281,6 +299,7 @@ namespace Mahys.App
             progScan.Maximum = 1000;
             progScan.Value = 0;
             lblScanStatus.Text = string.Empty;
+            ResetFormTabs();
             SetScanning(true);
 
             ScanReport report = null;
@@ -314,6 +333,7 @@ namespace Mahys.App
             }
 
             lastReport = report;
+            UpdateFormTabs(report);
             string format = stopped ? Strings.Status_Stopped : Strings.Status_Done;
             lblScanStatus.Text = string.Format(format, report.TotalFound);
             lblScanStatus.Visible = true;
@@ -389,6 +409,40 @@ namespace Mahys.App
                 text += " ×" + form.Count;
             }
             return text;
+        }
+
+        private void BuildFormTabs()
+        {
+            // Les titres des onglets sont en gras (police du TabControl),
+            // le contenu des pages reprend la police normale de la fenêtre.
+            Font pageFont = new Font(Font, FontStyle.Regular);
+
+            tabForms.TabPages.Clear();
+            foreach (ReadForm form in AllForms)
+            {
+                TabPage page = new TabPage();
+                page.Font = pageFont;
+                tabForms.TabPages.Add(page);
+            }
+            ResetFormTabs();
+        }
+
+        private void ResetFormTabs()
+        {
+            for (int i = 0; i < AllForms.Length; i++)
+            {
+                tabForms.TabPages[i].Text = FormLabel(AllForms[i]);
+            }
+        }
+
+        private void UpdateFormTabs(ScanReport report)
+        {
+            for (int i = 0; i < AllForms.Length; i++)
+            {
+                ReadForm form = AllForms[i];
+                string count = report.Forms.Contains(form) ? report.GetFound(form).Count.ToString() : "–";
+                tabForms.TabPages[i].Text = FormLabel(form) + " [ " + count + " ]";
+            }
         }
 
         private void ShowMessage(string text)
