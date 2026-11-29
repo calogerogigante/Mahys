@@ -132,4 +132,13 @@
   <data name="Menu_Language" xml:space="preserve">
     <value>Langue</value>
   </data>
+  <data name="Tab_Read" xml:space="preserve">
+    <value>Lire un appareil</value>
+  </data>
+  <data name="Tab_Report" xml:space="preserve">
+    <value>Créer un rapport</value>
+  </data>
+  <data name="Tab_Scan" xml:space="preserve">
+    <value>Scanner un appareil</value>
+  </data>
 </root>

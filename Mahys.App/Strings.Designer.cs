@@ -104,5 +104,32 @@ namespace Mahys.App {
                 return ResourceManager.GetString("Menu_Language", resourceCulture);
             }
         }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Read a device.
+        /// </summary>
+        internal static string Tab_Read {
+            get {
+                return ResourceManager.GetString("Tab_Read", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Create a report.
+        /// </summary>
+        internal static string Tab_Report {
+            get {
+                return ResourceManager.GetString("Tab_Report", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scan a device.
+        /// </summary>
+        internal static string Tab_Scan {
+            get {
+                return ResourceManager.GetString("Tab_Scan", resourceCulture);
+            }
+        }
     }
 }

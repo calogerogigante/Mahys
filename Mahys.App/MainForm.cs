@@ -47,6 +47,10 @@ namespace Mahys.App
             grpCommunication.Text = Strings.Comm_Title;
             lblPort.Text = Strings.Comm_Port;
             btnRefreshPorts.Text = Strings.Comm_Refresh;
+
+            tabScan.Text = Strings.Tab_Scan;
+            tabReport.Text = Strings.Tab_Report;
+            tabRead.Text = Strings.Tab_Read;
         }
 
         private void ChangeLanguage(string cultureName)
@@ -113,6 +117,11 @@ namespace Mahys.App
         private void menuLanguageFrench_Click(object sender, EventArgs e)
         {
             ChangeLanguage("fr");
+        }
+
+        private void MainForm_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }

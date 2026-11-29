@@ -137,4 +137,16 @@
     <value>Language</value>
     <comment>Language menu</comment>
   </data>
+  <data name="Tab_Read" xml:space="preserve">
+    <value>Read a device</value>
+    <comment>Main tab 3</comment>
+  </data>
+  <data name="Tab_Report" xml:space="preserve">
+    <value>Create a report</value>
+    <comment>Main tab 2</comment>
+  </data>
+  <data name="Tab_Scan" xml:space="preserve">
+    <value>Scan a device</value>
+    <comment>Main tab 1</comment>
+  </data>
 </root>
