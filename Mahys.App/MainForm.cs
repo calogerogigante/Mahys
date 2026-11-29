@@ -19,6 +19,8 @@ namespace Mahys.App
         private const int RangeRowHeight = 32;
         private readonly List<RangeRow> rangeRows = new List<RangeRow>();
 
+        private bool scanning;
+
         public MainForm()
         {
             InitializeComponent();
@@ -40,6 +42,7 @@ namespace Mahys.App
 
             ApplyTexts();
             RefreshPorts();
+            SetScanning(false);
         }
 
         private void ApplyTexts()
@@ -73,6 +76,11 @@ namespace Mahys.App
             }
             grpForms.Text = Strings.Forms_Title;
             lblFormsHelp.Text = Strings.Forms_Help;
+
+            grpScan.Text = Strings.Scan_Title;
+            btnStart.Text = Strings.Scan_Start;
+            btnStop.Text = Strings.Scan_Stop;
+            lblScanNote.Text = Strings.Scan_LockNote;
         }
 
         private void ChangeLanguage(string cultureName)
@@ -222,6 +230,39 @@ namespace Mahys.App
         private void grpCommunication_Enter(object sender, EventArgs e)
         {
 
+        }
+
+        private void btnStart_Click(object sender, EventArgs e)
+        {
+            // PROVISOIRE : simulation, le vrai scan viendra à l'étape suivante
+            progScan.Value = 0;
+            lblScanStatus.Text = string.Empty;
+            SetScanning(true);
+        }
+
+        private void btnStop_Click(object sender, EventArgs e)
+        {
+            SetScanning(false);
+        }
+
+        private void tabMain_Selecting(object sender, TabControlCancelEventArgs e)
+        {
+            if (scanning && e.TabPage != tabScan)
+            {
+                e.Cancel = true;
+            }
+        }
+
+        private void SetScanning(bool value)
+        {
+            scanning = value;
+            grpCommunication.Enabled = !value;
+            grpRanges.Enabled = !value;
+            grpForms.Enabled = !value;
+            btnStart.Enabled = !value;
+            btnStop.Enabled = value;
+            progScan.Visible = value;
+            lblScanStatus.Visible = value;
         }
     }
 }

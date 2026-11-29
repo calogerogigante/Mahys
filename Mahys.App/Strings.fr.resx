@@ -174,6 +174,18 @@
   <data name="Range_To" xml:space="preserve">
     <value>à</value>
   </data>
+  <data name="Scan_LockNote" xml:space="preserve">
+    <value>Les réglages et les autres onglets sont verrouillés pendant un scan.</value>
+  </data>
+  <data name="Scan_Start" xml:space="preserve">
+    <value>Lancer le scan</value>
+  </data>
+  <data name="Scan_Stop" xml:space="preserve">
+    <value>Arrêter</value>
+  </data>
+  <data name="Scan_Title" xml:space="preserve">
+    <value>Scan</value>
+  </data>
   <data name="Tab_Read" xml:space="preserve">
     <value>  Lire un appareil  </value>
   </data>

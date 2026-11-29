@@ -179,6 +179,18 @@
   <data name="Range_To" xml:space="preserve">
     <value>to</value>
   </data>
+  <data name="Scan_LockNote" xml:space="preserve">
+    <value>The settings and the other tabs are locked while a scan runs.</value>
+  </data>
+  <data name="Scan_Start" xml:space="preserve">
+    <value>Start scan</value>
+  </data>
+  <data name="Scan_Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Scan_Title" xml:space="preserve">
+    <value>Scan</value>
+  </data>
   <data name="Tab_Read" xml:space="preserve">
     <value>  Read a device  </value>
     <comment>Main tab 3</comment>

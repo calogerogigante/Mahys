@@ -53,6 +53,10 @@
             this.tabMain = new System.Windows.Forms.TabControl();
             this.tabScan = new System.Windows.Forms.TabPage();
             this.panScanTop = new System.Windows.Forms.Panel();
+            this.grpScan = new System.Windows.Forms.GroupBox();
+            this.lblScanNote = new System.Windows.Forms.Label();
+            this.btnStop = new System.Windows.Forms.Button();
+            this.btnStart = new System.Windows.Forms.Button();
             this.grpForms = new System.Windows.Forms.GroupBox();
             this.lblFormsHelp = new System.Windows.Forms.Label();
             this.chkFc04x4 = new System.Windows.Forms.CheckBox();
@@ -76,6 +80,7 @@
             this.tabMain.SuspendLayout();
             this.tabScan.SuspendLayout();
             this.panScanTop.SuspendLayout();
+            this.grpScan.SuspendLayout();
             this.grpForms.SuspendLayout();
             this.grpRanges.SuspendLayout();
             this.SuspendLayout();
@@ -304,6 +309,7 @@
             this.tabMain.SelectedIndex = 0;
             this.tabMain.Size = new System.Drawing.Size(1344, 679);
             this.tabMain.TabIndex = 4;
+            this.tabMain.Selecting += new System.Windows.Forms.TabControlCancelEventHandler(this.tabMain_Selecting);
             // 
             // tabScan
             // 
@@ -318,6 +324,7 @@
             // 
             // panScanTop
             // 
+            this.panScanTop.Controls.Add(this.grpScan);
             this.panScanTop.Controls.Add(this.grpForms);
             this.panScanTop.Controls.Add(this.grpRanges);
             this.panScanTop.Dock = System.Windows.Forms.DockStyle.Top;
@@ -325,6 +332,47 @@
             this.panScanTop.Name = "panScanTop";
             this.panScanTop.Size = new System.Drawing.Size(1330, 175);
             this.panScanTop.TabIndex = 0;
+            // 
+            // grpScan
+            // 
+            this.grpScan.Controls.Add(this.lblScanNote);
+            this.grpScan.Controls.Add(this.btnStop);
+            this.grpScan.Controls.Add(this.btnStart);
+            this.grpScan.Location = new System.Drawing.Point(954, 8);
+            this.grpScan.Name = "grpScan";
+            this.grpScan.Size = new System.Drawing.Size(300, 160);
+            this.grpScan.TabIndex = 2;
+            this.grpScan.TabStop = false;
+            this.grpScan.Text = "groupBox1";
+            // 
+            // lblScanNote
+            // 
+            this.lblScanNote.Location = new System.Drawing.Point(12, 76);
+            this.lblScanNote.Name = "lblScanNote";
+            this.lblScanNote.Size = new System.Drawing.Size(276, 70);
+            this.lblScanNote.TabIndex = 2;
+            this.lblScanNote.Text = "label1";
+            // 
+            // btnStop
+            // 
+            this.btnStop.Enabled = false;
+            this.btnStop.Location = new System.Drawing.Point(152, 28);
+            this.btnStop.Name = "btnStop";
+            this.btnStop.Size = new System.Drawing.Size(130, 32);
+            this.btnStop.TabIndex = 1;
+            this.btnStop.Text = "Stop";
+            this.btnStop.UseVisualStyleBackColor = true;
+            this.btnStop.Click += new System.EventHandler(this.btnStop_Click);
+            // 
+            // btnStart
+            // 
+            this.btnStart.Location = new System.Drawing.Point(12, 28);
+            this.btnStart.Name = "btnStart";
+            this.btnStart.Size = new System.Drawing.Size(130, 32);
+            this.btnStart.TabIndex = 0;
+            this.btnStart.Text = "Start";
+            this.btnStart.UseVisualStyleBackColor = true;
+            this.btnStart.Click += new System.EventHandler(this.btnStart_Click);
             // 
             // grpForms
             // 
@@ -478,7 +526,7 @@
             this.tabReport.Location = new System.Drawing.Point(4, 22);
             this.tabReport.Name = "tabReport";
             this.tabReport.Padding = new System.Windows.Forms.Padding(3);
-            this.tabReport.Size = new System.Drawing.Size(1334, 646);
+            this.tabReport.Size = new System.Drawing.Size(1336, 653);
             this.tabReport.TabIndex = 1;
             this.tabReport.Text = "Create a report";
             this.tabReport.UseVisualStyleBackColor = true;
@@ -488,7 +536,7 @@
             this.tabRead.Location = new System.Drawing.Point(4, 22);
             this.tabRead.Name = "tabRead";
             this.tabRead.Padding = new System.Windows.Forms.Padding(3);
-            this.tabRead.Size = new System.Drawing.Size(1334, 646);
+            this.tabRead.Size = new System.Drawing.Size(1336, 653);
             this.tabRead.TabIndex = 2;
             this.tabRead.Text = "Read a device";
             this.tabRead.UseVisualStyleBackColor = true;
@@ -517,6 +565,7 @@
             this.tabMain.ResumeLayout(false);
             this.tabScan.ResumeLayout(false);
             this.panScanTop.ResumeLayout(false);
+            this.grpScan.ResumeLayout(false);
             this.grpForms.ResumeLayout(false);
             this.grpForms.PerformLayout();
             this.grpRanges.ResumeLayout(false);
@@ -567,6 +616,10 @@
         private System.Windows.Forms.CheckBox chkFc04x2;
         private System.Windows.Forms.CheckBox chkFc03x2;
         private System.Windows.Forms.Label lblFormsHelp;
+        private System.Windows.Forms.GroupBox grpScan;
+        private System.Windows.Forms.Button btnStart;
+        private System.Windows.Forms.Label lblScanNote;
+        private System.Windows.Forms.Button btnStop;
     }
 }
 

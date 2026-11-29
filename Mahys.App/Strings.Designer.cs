@@ -232,6 +232,42 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to The settings and the other tabs are locked while a scan runs..
+        /// </summary>
+        internal static string Scan_LockNote {
+            get {
+                return ResourceManager.GetString("Scan_LockNote", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Start scan.
+        /// </summary>
+        internal static string Scan_Start {
+            get {
+                return ResourceManager.GetString("Scan_Start", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop.
+        /// </summary>
+        internal static string Scan_Stop {
+            get {
+                return ResourceManager.GetString("Scan_Stop", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Scan.
+        /// </summary>
+        internal static string Scan_Title {
+            get {
+                return ResourceManager.GetString("Scan_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to   Read a device  .
         /// </summary>
         internal static string Tab_Read {
