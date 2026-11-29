@@ -178,6 +178,15 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Add range.
+        /// </summary>
+        internal static string Range_Add {
+            get {
+                return ResourceManager.GetString("Range_Add", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to From.
         /// </summary>
         internal static string Range_From {
@@ -187,11 +196,20 @@ namespace Mahys.App {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to To.
+        ///   Looks up a localized string similar to to.
         /// </summary>
         internal static string Range_To {
             get {
                 return ResourceManager.GetString("Range_To", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Address ranges.
+        /// </summary>
+        internal static string Ranges_Title {
+            get {
+                return ResourceManager.GetString("Ranges_Title", resourceCulture);
             }
         }
         

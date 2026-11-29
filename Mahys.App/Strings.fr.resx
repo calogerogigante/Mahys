@@ -156,6 +156,12 @@
   <data name="Parity_Odd" xml:space="preserve">
     <value>Impaire</value>
   </data>
+  <data name="Ranges_Title" xml:space="preserve">
+    <value>Plages d'adresses</value>
+  </data>
+  <data name="Range_Add" xml:space="preserve">
+    <value>Ajouter une plage</value>
+  </data>
   <data name="Range_From" xml:space="preserve">
     <value>De</value>
   </data>

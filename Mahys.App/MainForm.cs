@@ -15,10 +15,15 @@ namespace Mahys.App
 {
     public partial class MainForm : Form
     {
+        private const int MaxRanges = 10;
+        private const int RangeRowHeight = 32;
+        private readonly List<RangeRow> rangeRows = new List<RangeRow>();
+
         public MainForm()
         {
             InitializeComponent();
             InitLinkSettings();
+            InitRanges();
 
             string savedLanguage = Properties.Settings.Default.Language;
             if (!string.IsNullOrEmpty(savedLanguage))
@@ -59,6 +64,13 @@ namespace Mahys.App
             lblDataBits.Text = Strings.Comm_DataBits;
             lblStopBits.Text = Strings.Comm_StopBits;
             FillParity();
+
+            grpRanges.Text = Strings.Ranges_Title;
+            btnAddRange.Text = Strings.Range_Add;
+            foreach (RangeRow row in rangeRows)
+            {
+                row.ApplyTexts();
+            }
         }
 
         private void ChangeLanguage(string cultureName)
@@ -132,6 +144,51 @@ namespace Mahys.App
             cmbParity.Items.Clear();
             cmbParity.Items.AddRange(new object[] { Strings.Parity_None, Strings.Parity_Odd, Strings.Parity_Even });
             cmbParity.SelectedIndex = index;
+        }
+
+        private void InitRanges()
+        {
+            AddRangeRow();
+        }
+
+        private void btnAddRange_Click(object sender, EventArgs e)
+        {
+            AddRangeRow();
+        }
+
+        private void AddRangeRow()
+        {
+            if (rangeRows.Count >= MaxRanges)
+            {
+                return;
+            }
+            RangeRow row = new RangeRow();
+            row.ApplyTexts();
+            row.RemoveClicked += RangeRow_RemoveClicked;
+            rangeRows.Add(row);
+            panRanges.Controls.Add(row);
+            UpdateRangesLayout();
+            panRanges.ScrollControlIntoView(row);
+        }
+
+        private void RangeRow_RemoveClicked(object sender, EventArgs e)
+        {
+            RangeRow row = (RangeRow)sender;
+            rangeRows.Remove(row);
+            panRanges.Controls.Remove(row);
+            row.Dispose();
+            UpdateRangesLayout();
+        }
+
+        private void UpdateRangesLayout()
+        {
+            panRanges.AutoScrollPosition = new Point(0, 0);
+            for (int i = 0; i < rangeRows.Count; i++)
+            {
+                rangeRows[i].Location = new Point(0, i * RangeRowHeight);
+                rangeRows[i].CanRemove = (i > 0);
+            }
+            btnAddRange.Enabled = (rangeRows.Count < MaxRanges);
         }
 
         // "COM12" donne 12, pour trier COM2 avant COM10.
