@@ -117,6 +117,15 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Comm_Baud" xml:space="preserve">
+    <value>Baud rate</value>
+  </data>
+  <data name="Comm_DataBits" xml:space="preserve">
+    <value>Data bits</value>
+  </data>
+  <data name="Comm_Parity" xml:space="preserve">
+    <value>Parity</value>
+  </data>
   <data name="Comm_Port" xml:space="preserve">
     <value>COM port</value>
     <comment>Label of the port list</comment>
@@ -124,6 +133,12 @@
   <data name="Comm_Refresh" xml:space="preserve">
     <value>Refresh</value>
     <comment>Button that reloads the port list</comment>
+  </data>
+  <data name="Comm_SlaveId" xml:space="preserve">
+    <value>Slave ID</value>
+  </data>
+  <data name="Comm_StopBits" xml:space="preserve">
+    <value>Stop bits</value>
   </data>
   <data name="Comm_Title" xml:space="preserve">
     <value>Communication</value>
@@ -137,16 +152,25 @@
     <value>Language</value>
     <comment>Language menu</comment>
   </data>
+  <data name="Parity_Even" xml:space="preserve">
+    <value>Even</value>
+  </data>
+  <data name="Parity_None" xml:space="preserve">
+    <value>None</value>
+  </data>
+  <data name="Parity_Odd" xml:space="preserve">
+    <value>Odd</value>
+  </data>
   <data name="Tab_Read" xml:space="preserve">
-    <value>Read a device</value>
+    <value>  Read a device  </value>
     <comment>Main tab 3</comment>
   </data>
   <data name="Tab_Report" xml:space="preserve">
-    <value>Create a report</value>
+    <value>  Create a report  </value>
     <comment>Main tab 2</comment>
   </data>
   <data name="Tab_Scan" xml:space="preserve">
-    <value>Scan a device</value>
+    <value>  Scan a device  </value>
     <comment>Main tab 1</comment>
   </data>
 </root>

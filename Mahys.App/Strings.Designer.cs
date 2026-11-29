@@ -61,6 +61,33 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Baud rate.
+        /// </summary>
+        internal static string Comm_Baud {
+            get {
+                return ResourceManager.GetString("Comm_Baud", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Data bits.
+        /// </summary>
+        internal static string Comm_DataBits {
+            get {
+                return ResourceManager.GetString("Comm_DataBits", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Parity.
+        /// </summary>
+        internal static string Comm_Parity {
+            get {
+                return ResourceManager.GetString("Comm_Parity", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to COM port.
         /// </summary>
         internal static string Comm_Port {
@@ -75,6 +102,24 @@ namespace Mahys.App {
         internal static string Comm_Refresh {
             get {
                 return ResourceManager.GetString("Comm_Refresh", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Slave ID.
+        /// </summary>
+        internal static string Comm_SlaveId {
+            get {
+                return ResourceManager.GetString("Comm_SlaveId", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop bits.
+        /// </summary>
+        internal static string Comm_StopBits {
+            get {
+                return ResourceManager.GetString("Comm_StopBits", resourceCulture);
             }
         }
         
@@ -106,7 +151,34 @@ namespace Mahys.App {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Read a device.
+        ///   Looks up a localized string similar to Even.
+        /// </summary>
+        internal static string Parity_Even {
+            get {
+                return ResourceManager.GetString("Parity_Even", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to None.
+        /// </summary>
+        internal static string Parity_None {
+            get {
+                return ResourceManager.GetString("Parity_None", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Odd.
+        /// </summary>
+        internal static string Parity_Odd {
+            get {
+                return ResourceManager.GetString("Parity_Odd", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to   Read a device  .
         /// </summary>
         internal static string Tab_Read {
             get {
@@ -115,7 +187,7 @@ namespace Mahys.App {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Create a report.
+        ///   Looks up a localized string similar to   Create a report  .
         /// </summary>
         internal static string Tab_Report {
             get {
@@ -124,7 +196,7 @@ namespace Mahys.App {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Scan a device.
+        ///   Looks up a localized string similar to   Scan a device  .
         /// </summary>
         internal static string Tab_Scan {
             get {

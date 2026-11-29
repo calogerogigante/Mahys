@@ -117,11 +117,26 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Comm_Baud" xml:space="preserve">
+    <value>Vitesse (bauds)</value>
+  </data>
+  <data name="Comm_DataBits" xml:space="preserve">
+    <value>Bits de données</value>
+  </data>
+  <data name="Comm_Parity" xml:space="preserve">
+    <value>Parité</value>
+  </data>
   <data name="Comm_Port" xml:space="preserve">
     <value>Port COM</value>
   </data>
   <data name="Comm_Refresh" xml:space="preserve">
     <value>Rafraîchir</value>
+  </data>
+  <data name="Comm_SlaveId" xml:space="preserve">
+    <value>ID esclave</value>
+  </data>
+  <data name="Comm_StopBits" xml:space="preserve">
+    <value>Bits d'arrêt</value>
   </data>
   <data name="Comm_Title" xml:space="preserve">
     <value>Communication</value>
@@ -132,13 +147,22 @@
   <data name="Menu_Language" xml:space="preserve">
     <value>Langue</value>
   </data>
+  <data name="Parity_Even" xml:space="preserve">
+    <value>Paire</value>
+  </data>
+  <data name="Parity_None" xml:space="preserve">
+    <value>Aucune</value>
+  </data>
+  <data name="Parity_Odd" xml:space="preserve">
+    <value>Impaire</value>
+  </data>
   <data name="Tab_Read" xml:space="preserve">
-    <value>Lire un appareil</value>
+    <value>  Lire un appareil  </value>
   </data>
   <data name="Tab_Report" xml:space="preserve">
-    <value>Créer un rapport</value>
+    <value>  Créer un rapport  </value>
   </data>
   <data name="Tab_Scan" xml:space="preserve">
-    <value>Scanner un appareil</value>
+    <value>  Scanner un appareil  </value>
   </data>
 </root>

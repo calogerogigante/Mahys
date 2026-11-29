@@ -18,6 +18,7 @@ namespace Mahys.App
         public MainForm()
         {
             InitializeComponent();
+            InitLinkSettings();
 
             string savedLanguage = Properties.Settings.Default.Language;
             if (!string.IsNullOrEmpty(savedLanguage))
@@ -51,6 +52,13 @@ namespace Mahys.App
             tabScan.Text = Strings.Tab_Scan;
             tabReport.Text = Strings.Tab_Report;
             tabRead.Text = Strings.Tab_Read;
+
+            lblSlaveId.Text = Strings.Comm_SlaveId;
+            lblBaud.Text = Strings.Comm_Baud;
+            lblParity.Text = Strings.Comm_Parity;
+            lblDataBits.Text = Strings.Comm_DataBits;
+            lblStopBits.Text = Strings.Comm_StopBits;
+            FillParity();
         }
 
         private void ChangeLanguage(string cultureName)
@@ -98,6 +106,34 @@ namespace Mahys.App
             }
         }
 
+        private void InitLinkSettings()
+        {
+            nudSlaveId.Minimum = 1;
+            nudSlaveId.Maximum = 247;
+            nudSlaveId.Value = 1;
+
+            cmbBaud.Items.AddRange(new object[] { "1200", "2400", "4800", "9600", "19200", "38400", "57600", "115200" });
+            cmbBaud.SelectedItem = "38400";
+
+            cmbDataBits.Items.AddRange(new object[] { "7", "8" });
+            cmbDataBits.SelectedItem = "8";
+
+            cmbStopBits.Items.AddRange(new object[] { "1", "2" });
+            cmbStopBits.SelectedItem = "1";
+        }
+
+        private void FillParity()
+        {
+            int index = cmbParity.SelectedIndex;
+            if (index < 0)
+            {
+                index = 0;
+            }
+            cmbParity.Items.Clear();
+            cmbParity.Items.AddRange(new object[] { Strings.Parity_None, Strings.Parity_Odd, Strings.Parity_Even });
+            cmbParity.SelectedIndex = index;
+        }
+
         // "COM12" donne 12, pour trier COM2 avant COM10.
         private static int PortNumber(string name)
         {
@@ -120,6 +156,11 @@ namespace Mahys.App
         }
 
         private void MainForm_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void grpCommunication_Enter(object sender, EventArgs e)
         {
 
         }
