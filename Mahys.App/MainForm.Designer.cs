@@ -221,6 +221,7 @@
             // 
             // nudSlaveId
             // 
+            this.nudSlaveId.BackColor = System.Drawing.Color.LemonChiffon;
             this.nudSlaveId.Location = new System.Drawing.Point(258, 35);
             this.nudSlaveId.Name = "nudSlaveId";
             this.nudSlaveId.Size = new System.Drawing.Size(72, 20);

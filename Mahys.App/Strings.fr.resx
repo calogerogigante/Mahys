@@ -156,6 +156,12 @@
   <data name="Parity_Odd" xml:space="preserve">
     <value>Impaire</value>
   </data>
+  <data name="Range_From" xml:space="preserve">
+    <value>De</value>
+  </data>
+  <data name="Range_To" xml:space="preserve">
+    <value>à</value>
+  </data>
   <data name="Tab_Read" xml:space="preserve">
     <value>  Lire un appareil  </value>
   </data>

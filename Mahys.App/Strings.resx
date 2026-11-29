@@ -161,6 +161,12 @@
   <data name="Parity_Odd" xml:space="preserve">
     <value>Odd</value>
   </data>
+  <data name="Range_From" xml:space="preserve">
+    <value>From</value>
+  </data>
+  <data name="Range_To" xml:space="preserve">
+    <value>To</value>
+  </data>
   <data name="Tab_Read" xml:space="preserve">
     <value>  Read a device  </value>
     <comment>Main tab 3</comment>

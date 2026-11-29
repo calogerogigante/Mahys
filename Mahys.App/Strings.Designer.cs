@@ -178,6 +178,24 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to From.
+        /// </summary>
+        internal static string Range_From {
+            get {
+                return ResourceManager.GetString("Range_From", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to To.
+        /// </summary>
+        internal static string Range_To {
+            get {
+                return ResourceManager.GetString("Range_To", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to   Read a device  .
         /// </summary>
         internal static string Tab_Read {
