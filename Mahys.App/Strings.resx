@@ -150,6 +150,21 @@
   <data name="Forms_Title" xml:space="preserve">
     <value>Read forms to scan</value>
   </data>
+  <data name="Grid_Address" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Grid_Binary" xml:space="preserve">
+    <value>Binary ({0} bits)</value>
+  </data>
+  <data name="Grid_Signed" xml:space="preserve">
+    <value>Signed integer</value>
+  </data>
+  <data name="Grid_Unsigned" xml:space="preserve">
+    <value>Unsigned integer</value>
+  </data>
+  <data name="Grid_Value" xml:space="preserve">
+    <value>Value</value>
+  </data>
   <data name="MainForm_Title" xml:space="preserve">
     <value>Mahys - Modbus address scanner</value>
     <comment>Window title</comment>

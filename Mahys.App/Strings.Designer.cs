@@ -151,6 +151,51 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Address.
+        /// </summary>
+        internal static string Grid_Address {
+            get {
+                return ResourceManager.GetString("Grid_Address", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Binary ({0} bits).
+        /// </summary>
+        internal static string Grid_Binary {
+            get {
+                return ResourceManager.GetString("Grid_Binary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Signed integer.
+        /// </summary>
+        internal static string Grid_Signed {
+            get {
+                return ResourceManager.GetString("Grid_Signed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unsigned integer.
+        /// </summary>
+        internal static string Grid_Unsigned {
+            get {
+                return ResourceManager.GetString("Grid_Unsigned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Value.
+        /// </summary>
+        internal static string Grid_Value {
+            get {
+                return ResourceManager.GetString("Grid_Value", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Mahys - Modbus address scanner.
         /// </summary>
         internal static string MainForm_Title {

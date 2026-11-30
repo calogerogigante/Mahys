@@ -40,12 +40,16 @@ namespace Mahys.App
             new ReadForm(ModbusFunction.ReadInputRegisters, 4)
         };
 
+        private readonly Dictionary<ReadForm, ResultGrid> grids = new Dictionary<ReadForm, ResultGrid>();
+
         public MainForm()
         {
             InitializeComponent();
             InitLinkSettings();
             InitRanges();
             BuildFormTabs();
+            radHighWord.CheckedChanged += radWordOrder_CheckedChanged;
+            radLowWord.CheckedChanged += radWordOrder_CheckedChanged;
 
             string savedLanguage = Properties.Settings.Default.Language;
             if (!string.IsNullOrEmpty(savedLanguage))
@@ -106,6 +110,11 @@ namespace Mahys.App
             radHighWord.Text = Strings.Word_High;
             radLowWord.Text = Strings.Word_Low;
             lblWordNote.Text = Strings.Word_Note;
+
+            foreach (ResultGrid grid in grids.Values)
+            {
+                grid.ApplyTexts();
+            }
         }
 
         private void ChangeLanguage(string cultureName)
@@ -300,6 +309,7 @@ namespace Mahys.App
             progScan.Value = 0;
             lblScanStatus.Text = string.Empty;
             ResetFormTabs();
+            FillGrids(null);
             SetScanning(true);
 
             ScanReport report = null;
@@ -334,6 +344,7 @@ namespace Mahys.App
 
             lastReport = report;
             UpdateFormTabs(report);
+            FillGrids(report);
             string format = stopped ? Strings.Status_Stopped : Strings.Status_Done;
             lblScanStatus.Text = string.Format(format, report.TotalFound);
             lblScanStatus.Visible = true;
@@ -422,6 +433,9 @@ namespace Mahys.App
             {
                 TabPage page = new TabPage();
                 page.Font = pageFont;
+                ResultGrid grid = new ResultGrid(form);
+                page.Controls.Add(grid);
+                grids[form] = grid;
                 tabForms.TabPages.Add(page);
             }
             ResetFormTabs();
@@ -442,6 +456,30 @@ namespace Mahys.App
                 ReadForm form = AllForms[i];
                 string count = report.Forms.Contains(form) ? report.GetFound(form).Count.ToString() : "–";
                 tabForms.TabPages[i].Text = FormLabel(form) + " [ " + count + " ]";
+            }
+        }
+
+        private void FillGrids(ScanReport report)
+        {
+            foreach (ReadForm form in AllForms)
+            {
+                if (report == null)
+                {
+                    grids[form].Fill(new ProbeResult[0]);
+                }
+                else
+                {
+                    grids[form].Fill(report.GetFound(form));
+                }
+            }
+        }
+
+        private void radWordOrder_CheckedChanged(object sender, EventArgs e)
+        {
+            WordOrder order = radHighWord.Checked ? WordOrder.HighWordFirst : WordOrder.LowWordFirst;
+            foreach (ResultGrid grid in grids.Values)
+            {
+                grid.WordOrder = order;
             }
         }
 
