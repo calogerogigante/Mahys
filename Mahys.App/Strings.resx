@@ -188,6 +188,12 @@
   <data name="Msg_ScanRunning" xml:space="preserve">
     <value>A scan is running. Stop it before closing the window.</value>
   </data>
+  <data name="Note_Dash" xml:space="preserve">
+    <value>A dash means the value cannot be read in that type (not a number, or too tiny to be meaningful).</value>
+  </data>
+  <data name="Note_Results" xml:space="preserve">
+    <value>{0} result(s) in {1}.</value>
+  </data>
   <data name="Parity_Even" xml:space="preserve">
     <value>Even</value>
   </data>

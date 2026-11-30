@@ -259,6 +259,24 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to A dash means the value cannot be read in that type (not a number, or too tiny to be meaningful)..
+        /// </summary>
+        internal static string Note_Dash {
+            get {
+                return ResourceManager.GetString("Note_Dash", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} result(s) in {1}..
+        /// </summary>
+        internal static string Note_Results {
+            get {
+                return ResourceManager.GetString("Note_Results", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Even.
         /// </summary>
         internal static string Parity_Even {

@@ -80,6 +80,7 @@
             this.panRanges = new System.Windows.Forms.Panel();
             this.tabReport = new System.Windows.Forms.TabPage();
             this.tabRead = new System.Windows.Forms.TabPage();
+            this.lblGridNote = new System.Windows.Forms.Label();
             this.mainMenu.SuspendLayout();
             this.panTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
@@ -325,6 +326,7 @@
             // tabScan
             // 
             this.tabScan.Controls.Add(this.tabForms);
+            this.tabScan.Controls.Add(this.lblGridNote);
             this.tabScan.Controls.Add(this.panWord);
             this.tabScan.Controls.Add(this.panScanTop);
             this.tabScan.Location = new System.Drawing.Point(4, 26);
@@ -345,7 +347,7 @@
             this.tabForms.Name = "tabForms";
             this.tabForms.Padding = new System.Drawing.Point(18, 5);
             this.tabForms.SelectedIndex = 0;
-            this.tabForms.Size = new System.Drawing.Size(1260, 436);
+            this.tabForms.Size = new System.Drawing.Size(1260, 396);
             this.tabForms.TabIndex = 2;
             // 
             // tabPage1
@@ -353,7 +355,7 @@
             this.tabPage1.Location = new System.Drawing.Point(4, 26);
             this.tabPage1.Name = "tabPage1";
             this.tabPage1.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage1.Size = new System.Drawing.Size(1252, 406);
+            this.tabPage1.Size = new System.Drawing.Size(1252, 366);
             this.tabPage1.TabIndex = 0;
             this.tabPage1.Text = "tabPage1";
             this.tabPage1.UseVisualStyleBackColor = true;
@@ -363,7 +365,7 @@
             this.tabPage2.Location = new System.Drawing.Point(4, 26);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(1252, 410);
+            this.tabPage2.Size = new System.Drawing.Size(1252, 406);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "tabPage2";
             this.tabPage2.UseVisualStyleBackColor = true;
@@ -641,6 +643,16 @@
             this.tabRead.Text = "Read a device";
             this.tabRead.UseVisualStyleBackColor = true;
             // 
+            // lblGridNote
+            // 
+            this.lblGridNote.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.lblGridNote.Location = new System.Drawing.Point(3, 606);
+            this.lblGridNote.Name = "lblGridNote";
+            this.lblGridNote.Size = new System.Drawing.Size(1260, 40);
+            this.lblGridNote.TabIndex = 3;
+            this.lblGridNote.Text = "label1";
+            this.lblGridNote.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -731,6 +743,7 @@
         private System.Windows.Forms.Label lblWordNote;
         private System.Windows.Forms.RadioButton radLowWord;
         private System.Windows.Forms.RadioButton radHighWord;
+        private System.Windows.Forms.Label lblGridNote;
     }
 }
 

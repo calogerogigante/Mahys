@@ -51,6 +51,8 @@ namespace Mahys.App
             radHighWord.CheckedChanged += radWordOrder_CheckedChanged;
             radLowWord.CheckedChanged += radWordOrder_CheckedChanged;
 
+            tabForms.SelectedIndexChanged += tabForms_SelectedIndexChanged;
+
             string savedLanguage = Properties.Settings.Default.Language;
             if (!string.IsNullOrEmpty(savedLanguage))
             {
@@ -115,6 +117,7 @@ namespace Mahys.App
             {
                 grid.ApplyTexts();
             }
+            UpdateGridNote();
         }
 
         private void ChangeLanguage(string cultureName)
@@ -310,6 +313,8 @@ namespace Mahys.App
             lblScanStatus.Text = string.Empty;
             ResetFormTabs();
             FillGrids(null);
+            lastReport = null;
+            UpdateGridNote();
             SetScanning(true);
 
             ScanReport report = null;
@@ -345,6 +350,7 @@ namespace Mahys.App
             lastReport = report;
             UpdateFormTabs(report);
             FillGrids(report);
+            UpdateGridNote();
             string format = stopped ? Strings.Status_Stopped : Strings.Status_Done;
             lblScanStatus.Text = string.Format(format, report.TotalFound);
             lblScanStatus.Visible = true;
@@ -481,6 +487,28 @@ namespace Mahys.App
             {
                 grid.WordOrder = order;
             }
+        }
+
+        private void tabForms_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            UpdateGridNote();
+        }
+
+        private void UpdateGridNote()
+        {
+            if (lastReport == null || tabForms.SelectedIndex < 0)
+            {
+                lblGridNote.Text = string.Empty;
+                return;
+            }
+
+            ReadForm form = AllForms[tabForms.SelectedIndex];
+            string text = string.Format(Strings.Note_Results, grids[form].RowCount, FormLabel(form));
+            if (form.Count == 2 || form.Count == 4)
+            {
+                text += " " + Strings.Note_Dash;
+            }
+            lblGridNote.Text = text;
         }
 
         private void ShowMessage(string text)
