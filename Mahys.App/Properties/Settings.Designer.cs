@@ -34,5 +34,29 @@ namespace Mahys.App.Properties {
                 this["Language"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string TableBackColor {
+            get {
+                return ((string)(this["TableBackColor"]));
+            }
+            set {
+                this["TableBackColor"] = value;
+            }
+        }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool TableStripes {
+            get {
+                return ((bool)(this["TableStripes"]));
+            }
+            set {
+                this["TableStripes"] = value;
+            }
+        }
     }
 }

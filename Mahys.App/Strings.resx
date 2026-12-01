@@ -117,6 +117,12 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="About_Author" xml:space="preserve">
+    <value>Author: Calogero GIGANTE</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>License: MIT</value>
+  </data>
   <data name="Comm_Baud" xml:space="preserve">
     <value>Baud rate</value>
   </data>
@@ -169,9 +175,36 @@
     <value>Mahys - Modbus address scanner</value>
     <comment>Window title</comment>
   </data>
+  <data name="Menu_File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Menu_FileExit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
+  <data name="Menu_Help" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="Menu_HelpAbout" xml:space="preserve">
+    <value>About Mahys...</value>
+  </data>
+  <data name="Menu_HelpProject" xml:space="preserve">
+    <value>Project page on GitHub</value>
+  </data>
   <data name="Menu_Language" xml:space="preserve">
     <value>Language</value>
     <comment>Language menu</comment>
+  </data>
+  <data name="Menu_ResetColors" xml:space="preserve">
+    <value>Reset table colors</value>
+  </data>
+  <data name="Menu_Stripes" xml:space="preserve">
+    <value>Alternate row shading</value>
+  </data>
+  <data name="Menu_TableColor" xml:space="preserve">
+    <value>Table background color...</value>
+  </data>
+  <data name="Menu_View" xml:space="preserve">
+    <value>View</value>
   </data>
   <data name="Msg_NoForm" xml:space="preserve">
     <value>Tick at least one read form.</value>

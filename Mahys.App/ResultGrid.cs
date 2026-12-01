@@ -156,6 +156,37 @@ namespace Mahys.App
             return isDouble ? value.ToString("G15") : ((float)value).ToString("G7");
         }
 
+        /// <summary>Applique la couleur de fond, avec un texte noir ou blanc selon la luminosité.</summary>
+        public void ApplyColors(Color back, bool stripes)
+        {
+            bool dark = IsDark(back);
+            Color text = dark ? Color.White : Color.Black;
+
+            BackgroundColor = back;
+            GridColor = dark ? Color.DimGray : SystemColors.ControlDark;
+            DefaultCellStyle.BackColor = back;
+            DefaultCellStyle.ForeColor = text;
+            AlternatingRowsDefaultCellStyle.BackColor = stripes ? Shade(back) : back;
+            AlternatingRowsDefaultCellStyle.ForeColor = text;
+            Invalidate();
+        }
+
+        private static bool IsDark(Color color)
+        {
+            double luminance = 0.299 * color.R + 0.587 * color.G + 0.114 * color.B;
+            return luminance < 128;
+        }
+
+        // Une teinte voisine : un peu plus sombre pour un fond clair, un peu plus claire pour un fond foncé.
+        private static Color Shade(Color color)
+        {
+            if (IsDark(color))
+            {
+                return Color.FromArgb(Math.Min(255, color.R + 22), Math.Min(255, color.G + 22), Math.Min(255, color.B + 22));
+            }
+            return Color.FromArgb((int)(color.R * 0.94), (int)(color.G * 0.94), (int)(color.B * 0.94));
+        }
+
         private DataGridViewTextBoxColumn AddColumn(string name, int width, float fillWeight, bool alignRight)
         {
             DataGridViewTextBoxColumn column = new DataGridViewTextBoxColumn();

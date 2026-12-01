@@ -55,6 +55,7 @@
             this.tabForms = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
             this.tabPage2 = new System.Windows.Forms.TabPage();
+            this.lblGridNote = new System.Windows.Forms.Label();
             this.panWord = new System.Windows.Forms.Panel();
             this.lblWordNote = new System.Windows.Forms.Label();
             this.radLowWord = new System.Windows.Forms.RadioButton();
@@ -80,7 +81,15 @@
             this.panRanges = new System.Windows.Forms.Panel();
             this.tabReport = new System.Windows.Forms.TabPage();
             this.tabRead = new System.Windows.Forms.TabPage();
-            this.lblGridNote = new System.Windows.Forms.Label();
+            this.menuFile = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuFileExit = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuView = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuHelp = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuViewTableColor = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuViewStripes = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuViewResetColors = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuHelpAbout = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuHelpProject = new System.Windows.Forms.ToolStripMenuItem();
             this.mainMenu.SuspendLayout();
             this.panTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
@@ -99,7 +108,10 @@
             // mainMenu
             // 
             this.mainMenu.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.menuLanguage});
+            this.menuFile,
+            this.menuLanguage,
+            this.menuView,
+            this.menuHelp});
             this.mainMenu.Location = new System.Drawing.Point(0, 0);
             this.mainMenu.Name = "mainMenu";
             this.mainMenu.Size = new System.Drawing.Size(1274, 24);
@@ -118,14 +130,14 @@
             // menuLanguageEnglish
             // 
             this.menuLanguageEnglish.Name = "menuLanguageEnglish";
-            this.menuLanguageEnglish.Size = new System.Drawing.Size(117, 22);
+            this.menuLanguageEnglish.Size = new System.Drawing.Size(180, 22);
             this.menuLanguageEnglish.Text = "English";
             this.menuLanguageEnglish.Click += new System.EventHandler(this.menuLanguageEnglish_Click);
             // 
             // menuLanguageFrench
             // 
             this.menuLanguageFrench.Name = "menuLanguageFrench";
-            this.menuLanguageFrench.Size = new System.Drawing.Size(117, 22);
+            this.menuLanguageFrench.Size = new System.Drawing.Size(180, 22);
             this.menuLanguageFrench.Text = "Français";
             this.menuLanguageFrench.Click += new System.EventHandler(this.menuLanguageFrench_Click);
             // 
@@ -365,10 +377,20 @@
             this.tabPage2.Location = new System.Drawing.Point(4, 26);
             this.tabPage2.Name = "tabPage2";
             this.tabPage2.Padding = new System.Windows.Forms.Padding(3);
-            this.tabPage2.Size = new System.Drawing.Size(1252, 406);
+            this.tabPage2.Size = new System.Drawing.Size(1252, 366);
             this.tabPage2.TabIndex = 1;
             this.tabPage2.Text = "tabPage2";
             this.tabPage2.UseVisualStyleBackColor = true;
+            // 
+            // lblGridNote
+            // 
+            this.lblGridNote.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.lblGridNote.Location = new System.Drawing.Point(3, 606);
+            this.lblGridNote.Name = "lblGridNote";
+            this.lblGridNote.Size = new System.Drawing.Size(1260, 40);
+            this.lblGridNote.TabIndex = 3;
+            this.lblGridNote.Text = "label1";
+            this.lblGridNote.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
             // panWord
             // 
@@ -643,15 +665,68 @@
             this.tabRead.Text = "Read a device";
             this.tabRead.UseVisualStyleBackColor = true;
             // 
-            // lblGridNote
+            // menuFile
             // 
-            this.lblGridNote.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.lblGridNote.Location = new System.Drawing.Point(3, 606);
-            this.lblGridNote.Name = "lblGridNote";
-            this.lblGridNote.Size = new System.Drawing.Size(1260, 40);
-            this.lblGridNote.TabIndex = 3;
-            this.lblGridNote.Text = "label1";
-            this.lblGridNote.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.menuFile.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.menuFileExit});
+            this.menuFile.Name = "menuFile";
+            this.menuFile.Size = new System.Drawing.Size(37, 20);
+            this.menuFile.Text = "File";
+            // 
+            // menuFileExit
+            // 
+            this.menuFileExit.Name = "menuFileExit";
+            this.menuFileExit.Size = new System.Drawing.Size(180, 22);
+            this.menuFileExit.Text = "Exit";
+            // 
+            // menuView
+            // 
+            this.menuView.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.menuViewTableColor,
+            this.menuViewStripes,
+            this.menuViewResetColors});
+            this.menuView.Name = "menuView";
+            this.menuView.Size = new System.Drawing.Size(44, 20);
+            this.menuView.Text = "View";
+            // 
+            // menuHelp
+            // 
+            this.menuHelp.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.menuHelpAbout,
+            this.menuHelpProject});
+            this.menuHelp.Name = "menuHelp";
+            this.menuHelp.Size = new System.Drawing.Size(44, 20);
+            this.menuHelp.Text = "Help";
+            // 
+            // menuViewTableColor
+            // 
+            this.menuViewTableColor.Name = "menuViewTableColor";
+            this.menuViewTableColor.Size = new System.Drawing.Size(200, 22);
+            this.menuViewTableColor.Text = "Table Background Color";
+            // 
+            // menuViewStripes
+            // 
+            this.menuViewStripes.Name = "menuViewStripes";
+            this.menuViewStripes.Size = new System.Drawing.Size(200, 22);
+            this.menuViewStripes.Text = "Alternate Row Shading";
+            // 
+            // menuViewResetColors
+            // 
+            this.menuViewResetColors.Name = "menuViewResetColors";
+            this.menuViewResetColors.Size = new System.Drawing.Size(200, 22);
+            this.menuViewResetColors.Text = "Reset Table Color";
+            // 
+            // menuHelpAbout
+            // 
+            this.menuHelpAbout.Name = "menuHelpAbout";
+            this.menuHelpAbout.Size = new System.Drawing.Size(180, 22);
+            this.menuHelpAbout.Text = "About";
+            // 
+            // menuHelpProject
+            // 
+            this.menuHelpProject.Name = "menuHelpProject";
+            this.menuHelpProject.Size = new System.Drawing.Size(180, 22);
+            this.menuHelpProject.Text = "Github";
             // 
             // MainForm
             // 
@@ -744,6 +819,15 @@
         private System.Windows.Forms.RadioButton radLowWord;
         private System.Windows.Forms.RadioButton radHighWord;
         private System.Windows.Forms.Label lblGridNote;
+        private System.Windows.Forms.ToolStripMenuItem menuFile;
+        private System.Windows.Forms.ToolStripMenuItem menuFileExit;
+        private System.Windows.Forms.ToolStripMenuItem menuView;
+        private System.Windows.Forms.ToolStripMenuItem menuViewTableColor;
+        private System.Windows.Forms.ToolStripMenuItem menuViewStripes;
+        private System.Windows.Forms.ToolStripMenuItem menuViewResetColors;
+        private System.Windows.Forms.ToolStripMenuItem menuHelp;
+        private System.Windows.Forms.ToolStripMenuItem menuHelpAbout;
+        private System.Windows.Forms.ToolStripMenuItem menuHelpProject;
     }
 }
 

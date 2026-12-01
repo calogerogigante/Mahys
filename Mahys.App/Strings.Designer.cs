@@ -61,6 +61,24 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Author: Calogero GIGANTE.
+        /// </summary>
+        internal static string About_Author {
+            get {
+                return ResourceManager.GetString("About_Author", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to License: MIT.
+        /// </summary>
+        internal static string About_License {
+            get {
+                return ResourceManager.GetString("About_License", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Baud rate.
         /// </summary>
         internal static string Comm_Baud {
@@ -205,11 +223,92 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to File.
+        /// </summary>
+        internal static string Menu_File {
+            get {
+                return ResourceManager.GetString("Menu_File", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Exit.
+        /// </summary>
+        internal static string Menu_FileExit {
+            get {
+                return ResourceManager.GetString("Menu_FileExit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Help.
+        /// </summary>
+        internal static string Menu_Help {
+            get {
+                return ResourceManager.GetString("Menu_Help", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to About Mahys....
+        /// </summary>
+        internal static string Menu_HelpAbout {
+            get {
+                return ResourceManager.GetString("Menu_HelpAbout", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Project page on GitHub.
+        /// </summary>
+        internal static string Menu_HelpProject {
+            get {
+                return ResourceManager.GetString("Menu_HelpProject", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Language.
         /// </summary>
         internal static string Menu_Language {
             get {
                 return ResourceManager.GetString("Menu_Language", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reset table colors.
+        /// </summary>
+        internal static string Menu_ResetColors {
+            get {
+                return ResourceManager.GetString("Menu_ResetColors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Alternate row shading.
+        /// </summary>
+        internal static string Menu_Stripes {
+            get {
+                return ResourceManager.GetString("Menu_Stripes", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Table background color....
+        /// </summary>
+        internal static string Menu_TableColor {
+            get {
+                return ResourceManager.GetString("Menu_TableColor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to View.
+        /// </summary>
+        internal static string Menu_View {
+            get {
+                return ResourceManager.GetString("Menu_View", resourceCulture);
             }
         }
         

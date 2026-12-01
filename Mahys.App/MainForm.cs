@@ -41,6 +41,7 @@ namespace Mahys.App
         };
 
         private readonly Dictionary<ReadForm, ResultGrid> grids = new Dictionary<ReadForm, ResultGrid>();
+        private const string ProjectUrl = "https://github.com/calogerogigante/Mahys";
 
         public MainForm()
         {
@@ -48,6 +49,15 @@ namespace Mahys.App
             InitLinkSettings();
             InitRanges();
             BuildFormTabs();
+
+            menuViewTableColor.Click += menuViewTableColor_Click;
+            menuViewStripes.Click += menuViewStripes_Click;
+            menuViewResetColors.Click += menuViewResetColors_Click;
+            menuFileExit.Click += menuFileExit_Click;
+            menuHelpAbout.Click += menuHelpAbout_Click;
+            menuHelpProject.Click += menuHelpProject_Click;
+            ApplyTableColors();
+
             radHighWord.CheckedChanged += radWordOrder_CheckedChanged;
             radLowWord.CheckedChanged += radWordOrder_CheckedChanged;
 
@@ -118,6 +128,17 @@ namespace Mahys.App
                 grid.ApplyTexts();
             }
             UpdateGridNote();
+
+            menuView.Text = Strings.Menu_View;
+            menuViewTableColor.Text = Strings.Menu_TableColor;
+            menuViewStripes.Text = Strings.Menu_Stripes;
+            menuViewResetColors.Text = Strings.Menu_ResetColors;
+
+            menuFile.Text = Strings.Menu_File;
+            menuFileExit.Text = Strings.Menu_FileExit;
+            menuHelp.Text = Strings.Menu_Help;
+            menuHelpAbout.Text = Strings.Menu_HelpAbout;
+            menuHelpProject.Text = Strings.Menu_HelpProject;
         }
 
         private void ChangeLanguage(string cultureName)
@@ -509,6 +530,91 @@ namespace Mahys.App
                 text += " " + Strings.Note_Dash;
             }
             lblGridNote.Text = text;
+        }
+
+        private Color GetTableBackColor()
+        {
+            string saved = Properties.Settings.Default.TableBackColor;
+            if (string.IsNullOrEmpty(saved))
+            {
+                return SystemColors.Window;
+            }
+            try
+            {
+                return ColorTranslator.FromHtml(saved);
+            }
+            catch (Exception)
+            {
+                return SystemColors.Window;
+            }
+        }
+
+        private void ApplyTableColors()
+        {
+            Color back = GetTableBackColor();
+            bool stripes = Properties.Settings.Default.TableStripes;
+            foreach (ResultGrid grid in grids.Values)
+            {
+                grid.ApplyColors(back, stripes);
+            }
+            menuViewStripes.Checked = stripes;
+        }
+
+        private void menuViewTableColor_Click(object sender, EventArgs e)
+        {
+            using (ColorDialog dialog = new ColorDialog())
+            {
+                dialog.Color = GetTableBackColor();
+                dialog.FullOpen = true;
+                if (dialog.ShowDialog(this) == DialogResult.OK)
+                {
+                    Properties.Settings.Default.TableBackColor = ColorTranslator.ToHtml(dialog.Color);
+                    Properties.Settings.Default.Save();
+                    ApplyTableColors();
+                }
+            }
+        }
+
+        private void menuViewStripes_Click(object sender, EventArgs e)
+        {
+            Properties.Settings.Default.TableStripes = !Properties.Settings.Default.TableStripes;
+            Properties.Settings.Default.Save();
+            ApplyTableColors();
+        }
+
+        private void menuViewResetColors_Click(object sender, EventArgs e)
+        {
+            Properties.Settings.Default.TableBackColor = string.Empty;
+            Properties.Settings.Default.TableStripes = false;
+            Properties.Settings.Default.Save();
+            ApplyTableColors();
+        }
+
+        private void menuFileExit_Click(object sender, EventArgs e)
+        {
+            Close();
+        }
+
+        private void menuHelpAbout_Click(object sender, EventArgs e)
+        {
+            string text = "Mahys " + Application.ProductVersion + Environment.NewLine
+                + "Modbus Adresses HYper Scanner" + Environment.NewLine + Environment.NewLine
+                + Strings.About_Author + Environment.NewLine
+                + Strings.About_License + Environment.NewLine
+                + ProjectUrl;
+            ShowMessage(text);
+        }
+
+        private void menuHelpProject_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                System.Diagnostics.Process.Start(ProjectUrl);
+            }
+            catch (Exception)
+            {
+                ShowMessage(ProjectUrl);
+            }
         }
 
         private void ShowMessage(string text)
