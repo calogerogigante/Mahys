@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using System.Collections.Generic;
 
 namespace Mahys.Core
@@ -17,11 +18,19 @@ namespace Mahys.Core
         /// <summary>Ce que représente l'adresse (ex. "tension phase L1"), à remplir à la main.</summary>
         public string Description { get; set; }
 
+        /// <summary>Le type retenu pour ce point.</summary>
+        public ValueKind Kind { get; set; }
+
+        /// <summary>L'ordre des mots (sans effet pour une lecture d'un seul point).</summary>
+        public WordOrder WordOrder { get; set; }
+
         public ProfilePoint()
         {
             Values = new ushort[0];
             Access = "r";
             Description = "";
+            Kind = ValueKind.Unsigned;
+            WordOrder = WordOrder.HighWordFirst;
         }
     }
 
@@ -62,6 +71,45 @@ namespace Mahys.Core
             Ranges = new ScanRangeSet(new[] { new ScanRange(0, 0) });
             Reads = new List<ProfileRead>();
             Anomalies = new List<ProbeResult>();
+        }
+
+        /// <summary>
+        /// Un profil qui reprend tout ce qu'un scan a trouvé, avec le type par défaut de chaque forme
+        /// (Bit pour les bits, Unsigned pour les registres) et l'ordre High word first.
+        /// </summary>
+        public static ScanProfile FromReport(DeviceInfo device, ScanRangeSet ranges,
+                                             ScanReport report, DateTime scanDate)
+        {
+            ScanProfile profile = new ScanProfile();
+            profile.Device = device;
+            profile.Ranges = ranges;
+            profile.ScanDate = scanDate;
+
+            foreach (ReadForm form in report.Forms)
+            {
+                IReadOnlyList<ProbeResult> found = report.GetFound(form);
+                if (found.Count > 0)
+                {
+                    ProfileRead read = new ProfileRead(form);
+                    ValueKind kind = ValueKinds.AllowedFor(form)[0];
+                    foreach (ProbeResult result in found)
+                    {
+                        ProfilePoint point = new ProfilePoint();
+                        point.Address = result.Address;
+                        point.Values = result.Values.ToArray();
+                        point.Kind = kind;
+                        read.Points.Add(point);
+                    }
+                    profile.Reads.Add(read);
+                }
+
+                foreach (ProbeResult anomaly in report.GetAnomalies(form))
+                {
+                    profile.Anomalies.Add(anomaly);
+                }
+            }
+
+            return profile;
         }
     }
 }

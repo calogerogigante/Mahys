@@ -81,6 +81,8 @@ namespace Mahys.Core
                     ProfilePoint point = new ProfilePoint();
                     point.Address = ReadAddress(pointElement, form);
                     point.Values = ReadValues(pointElement, form);
+                    point.Kind = ReadKind(pointElement, form);
+                    point.WordOrder = ReadWordOrder(pointElement, form);
                     point.Access = ReadText(pointElement, "access");
                     point.Description = ReadText(pointElement, "description");
                     read.Points.Add(point);
@@ -175,6 +177,39 @@ namespace Mahys.Core
                 values[i] = value;
             }
             return values;
+        }
+
+        /// <summary>Le type du point : un type connu, et permis pour la forme de lecture.</summary>
+        private static ValueKind ReadKind(XElement element, ReadForm form)
+        {
+            string text = ReadText(element, "type");
+            ValueKind kind;
+            if (!Enum.TryParse(text, false, out kind) || !Enum.IsDefined(typeof(ValueKind), kind))
+            {
+                throw new InvalidDataException("Type inconnu : \"" + text + "\".");
+            }
+            if (!ValueKinds.IsAllowed(form, kind))
+            {
+                throw new InvalidDataException("Le type " + text + " n'est pas permis pour la forme " + form + ".");
+            }
+            return kind;
+        }
+
+        /// <summary>L'ordre des mots : obligatoire pour plusieurs registres, sans objet sinon.</summary>
+        private static WordOrder ReadWordOrder(XElement element, ReadForm form)
+        {
+            if (!ValueKinds.NeedsWordOrder(form))
+            {
+                return WordOrder.HighWordFirst;
+            }
+
+            string text = ReadText(element, "wordOrder");
+            WordOrder order;
+            if (!Enum.TryParse(text, false, out order) || !Enum.IsDefined(typeof(WordOrder), order))
+            {
+                throw new InvalidDataException("Ordre des mots inconnu : \"" + text + "\".");
+            }
+            return order;
         }
 
         private static XElement Required(XElement parent, string name)

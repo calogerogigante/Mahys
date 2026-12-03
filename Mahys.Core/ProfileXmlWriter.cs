@@ -6,17 +6,19 @@ using System.Xml.Linq;
 namespace Mahys.Core
 {
     /// <summary>
-    /// Construit le document XML de profil d'un appareil à partir d'un scan.
+    /// Construit le document XML de profil d'un appareil.
     /// </summary>
     public static class ProfileXmlWriter
     {
         /// <summary>
         /// Version du format du fichier, pour pouvoir le faire évoluer plus tard.
-        /// Version 2 : le scan contient une ou plusieurs lignes Range (en version 1,
-        /// la plage était dans deux attributs de Scan).
+        /// Version 2 : le scan contient une ou plusieurs lignes Range.
+        /// Version 3 : chaque Point porte son type (type) et, pour plusieurs registres,
+        /// l'ordre des mots (wordOrder).
         /// </summary>
-        public const int FormatVersion = 2;
+        public const int FormatVersion = 3;
 
+        /// <summary>Le profil d'un scan complet : tout ce qui a été trouvé, avec les types par défaut.</summary>
         public static XDocument Build(DeviceInfo device, ScanRange range,
                                       ScanReport report, DateTime scanDate)
         {
@@ -26,58 +28,74 @@ namespace Mahys.Core
         public static XDocument Build(DeviceInfo device, ScanRangeSet ranges,
                                       ScanReport report, DateTime scanDate)
         {
+            return Build(ScanProfile.FromReport(device, ranges, report, scanDate));
+        }
+
+        /// <summary>Le document XML d'un profil : seuls les points présents dans le profil sont écrits.</summary>
+        public static XDocument Build(ScanProfile profile)
+        {
             XElement reads = new XElement("Reads");
-            XElement anomalies = new XElement("Anomalies");
-
-            foreach (ReadForm form in report.Forms)
+            foreach (ProfileRead profileRead in profile.Reads)
             {
-                IReadOnlyList<ProbeResult> found = report.GetFound(form);
-                if (found.Count > 0)
+                if (profileRead.Points.Count == 0)
                 {
-                    XElement read = new XElement("Read",
-                        new XAttribute("functionCode", (int)form.Function),
-                        new XAttribute("registerCount", form.Count));
-
-                    foreach (ProbeResult result in found)
-                    {
-                        read.Add(new XElement("Point",
-                            new XAttribute("address", result.Address),
-                            new XAttribute("values", string.Join(" ", result.Values)),
-                            new XAttribute("access", "r"),
-                            new XAttribute("description", "")));
-                    }
-
-                    reads.Add(read);
+                    continue;
                 }
 
-                foreach (ProbeResult result in report.GetAnomalies(form))
-                {
-                    XElement anomaly = new XElement("Anomaly",
-                        new XAttribute("functionCode", (int)form.Function),
-                        new XAttribute("registerCount", form.Count),
-                        new XAttribute("address", result.Address),
-                        new XAttribute("kind", result.Outcome.ToString()));
+                ReadForm form = profileRead.Form;
+                XElement read = new XElement("Read",
+                    new XAttribute("functionCode", (int)form.Function),
+                    new XAttribute("registerCount", form.Count));
 
-                    if (result.Outcome == ProbeOutcome.OtherException)
+                foreach (ProfilePoint point in profileRead.Points)
+                {
+                    XElement element = new XElement("Point",
+                        new XAttribute("address", point.Address),
+                        new XAttribute("type", point.Kind.ToString()));
+
+                    if (ValueKinds.NeedsWordOrder(form))
                     {
-                        anomaly.Add(new XAttribute("exceptionCode", (int)result.ExceptionCode));
+                        element.Add(new XAttribute("wordOrder", point.WordOrder.ToString()));
                     }
 
-                    anomalies.Add(anomaly);
+                    element.Add(new XAttribute("values", string.Join(" ", point.Values)));
+                    element.Add(new XAttribute("access", point.Access ?? "r"));
+                    element.Add(new XAttribute("description", point.Description ?? ""));
+                    read.Add(element);
                 }
+
+                reads.Add(read);
+            }
+
+            XElement anomalies = new XElement("Anomalies");
+            foreach (ProbeResult result in profile.Anomalies)
+            {
+                XElement anomaly = new XElement("Anomaly",
+                    new XAttribute("functionCode", (int)result.Function),
+                    new XAttribute("registerCount", result.Count),
+                    new XAttribute("address", result.Address),
+                    new XAttribute("kind", result.Outcome.ToString()));
+
+                if (result.Outcome == ProbeOutcome.OtherException)
+                {
+                    anomaly.Add(new XAttribute("exceptionCode", (int)result.ExceptionCode));
+                }
+
+                anomalies.Add(anomaly);
             }
 
             XElement scan = new XElement("Scan",
-                new XAttribute("date", scanDate.ToString("yyyy-MM-dd'T'HH:mm:ss",
-                                                         CultureInfo.InvariantCulture)));
+                new XAttribute("date", profile.ScanDate.ToString("yyyy-MM-dd'T'HH:mm:ss",
+                                                                 CultureInfo.InvariantCulture)));
 
-            foreach (ScanRange range in ranges.Ranges)
+            foreach (ScanRange range in profile.Ranges.Ranges)
             {
                 scan.Add(new XElement("Range",
                     new XAttribute("start", range.Start),
                     new XAttribute("end", range.End)));
             }
 
+            DeviceInfo device = profile.Device;
             XElement root = new XElement("MahysProfile",
                 new XAttribute("formatVersion", FormatVersion),
                 new XElement("Device",
@@ -96,9 +114,7 @@ namespace Mahys.Core
             return new XDocument(new XDeclaration("1.0", "utf-8", null), root);
         }
 
-        /// <summary>
-        /// Construit le profil et l'enregistre dans un fichier XML (UTF-8).
-        /// </summary>
+        /// <summary>Construit le profil d'un scan complet et l'enregistre (UTF-8).</summary>
         public static void Save(string filePath, DeviceInfo device, ScanRange range,
                                 ScanReport report, DateTime scanDate)
         {
@@ -108,8 +124,13 @@ namespace Mahys.Core
         public static void Save(string filePath, DeviceInfo device, ScanRangeSet ranges,
                                 ScanReport report, DateTime scanDate)
         {
-            XDocument document = Build(device, ranges, report, scanDate);
-            document.Save(filePath);
+            Save(filePath, ScanProfile.FromReport(device, ranges, report, scanDate));
+        }
+
+        /// <summary>Enregistre un profil dans un fichier XML (UTF-8).</summary>
+        public static void Save(string filePath, ScanProfile profile)
+        {
+            Build(profile).Save(filePath);
         }
     }
 }

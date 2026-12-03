@@ -21,6 +21,7 @@ namespace Mahys.Cli
             VerifierProfilXml();
             VerifierProfilInvalide();
             VerifierProfilPlusieursPlages();
+            VerifierProfilV3();
             VerifierInterpretation();
             VerifierOuvertureConnexion();
             VerifierEnsembleDePlages();
@@ -88,8 +89,8 @@ namespace Mahys.Cli
             XElement racine = XDocument.Parse(brut.ToString()).Root;
 
             Verifier("racine : " + racine.Name + " version " + (string)racine.Attribute("formatVersion")
-                     + "  (attendu : MahysProfile version 2)",
-                     racine.Name == "MahysProfile" && (string)racine.Attribute("formatVersion") == "2");
+                     + "  (attendu : MahysProfile version 3)",
+                     racine.Name == "MahysProfile" && (string)racine.Attribute("formatVersion") == "3");
 
             XElement dev = racine.Element("Device");
             string texteDev = (string)dev.Attribute("brand") + " / " + (string)dev.Attribute("model");
@@ -130,6 +131,18 @@ namespace Mahys.Cli
                                 + ", description \"" + (string)point.Attribute("description") + "\"";
             Verifier("FC03 x2 : " + textePoint + "  (attendu : 400 = 4000 4001, accès r, description vide)",
                      textePoint == "400 = 4000 4001, accès r, description \"\"");
+
+            string typeX2 = (string)point.Attribute("type") + ", " + (string)point.Attribute("wordOrder");
+            Verifier("FC03 x2 : type et ordre " + typeX2 + "  (attendu : Unsigned, HighWordFirst)",
+                     typeX2 == "Unsigned, HighWordFirst");
+
+            XElement pointX1 = lecture3x1.Element("Point");
+            Verifier("FC03 x1 : type " + (string)pointX1.Attribute("type") + ", sans ordre des mots  (attendu : Unsigned)",
+                     (string)pointX1.Attribute("type") == "Unsigned" && pointX1.Attribute("wordOrder") == null);
+
+            XElement pointBit = lectures.First(e => (string)e.Attribute("functionCode") == "1").Element("Point");
+            Verifier("FC01 : type " + (string)pointBit.Attribute("type") + "  (attendu : Bit)",
+                     (string)pointBit.Attribute("type") == "Bit");
 
             string anomalies = string.Join(",", racine.Element("Anomalies").Elements("Anomaly").Select(a =>
                 (string)a.Attribute("kind") + "@" + (string)a.Attribute("address")
@@ -258,13 +271,14 @@ namespace Mahys.Cli
         /// </summary>
         private static bool ProfilEstRefuse(string esclave, string parite, string nombre, string adresse)
         {
-            string xml = "<MahysProfile formatVersion=\"2\">"
+            string xml = "<MahysProfile formatVersion=\"3\">"
                 + "<Device brand=\"A\" model=\"B\" />"
                 + "<Connection slaveId=\"" + esclave + "\" baudRate=\"38400\" parity=\"" + parite
                 + "\" dataBits=\"8\" stopBits=\"One\" />"
                 + "<Scan date=\"2026-11-25T18:30:00\"><Range start=\"0\" end=\"100\" /></Scan>"
                 + "<Reads><Read functionCode=\"3\" registerCount=\"" + nombre + "\">"
-                + "<Point address=\"" + adresse + "\" values=\"\" access=\"r\" description=\"\" />"
+                + "<Point address=\"" + adresse + "\" type=\"Unsigned\" wordOrder=\"HighWordFirst\""
+                + " values=\"\" access=\"r\" description=\"\" />"
                 + "</Read></Reads>"
                 + "<Anomalies />"
                 + "</MahysProfile>";
@@ -320,22 +334,164 @@ namespace Mahys.Cli
 
             // Un profil écrit à la main, avec des plages qui se chevauchent : elles sont fusionnées.
             ScanProfile fusionne = ProfileXmlReader.Parse(XDocument.Parse(ProfilAvecScan(
-                "<Range start=\"10\" end=\"20\" /><Range start=\"15\" end=\"30\" />", "2")));
+                "<Range start=\"10\" end=\"20\" /><Range start=\"15\" end=\"30\" />", "3")));
             Verifier("plages 10..20 et 15..30 relues : " + fusionne.Ranges + "  (attendu : 10..30)",
                      fusionne.Ranges.ToString() == "10..30");
 
             // Les profils refusés.
-            bool refuseSansPlage = XmlProfilEstRefuse(ProfilAvecScan("", "2"));
+            bool refuseSansPlage = XmlProfilEstRefuse(ProfilAvecScan("", "3"));
             Verifier("profil sans aucune plage refusé = " + refuseSansPlage + "  (attendu : True)",
                      refuseSansPlage);
 
-            bool refuse70000 = XmlProfilEstRefuse(ProfilAvecScan("<Range start=\"0\" end=\"70000\" />", "2"));
+            bool refuse70000 = XmlProfilEstRefuse(ProfilAvecScan("<Range start=\"0\" end=\"70000\" />", "3"));
             Verifier("plage finissant à 70000 refusée = " + refuse70000 + "  (attendu : True)",
                      refuse70000);
 
             bool refuseVersion1 = XmlProfilEstRefuse(ProfilAvecScan("<Range start=\"0\" end=\"100\" />", "1"));
             Verifier("ancien format (version 1) refusé = " + refuseVersion1 + "  (attendu : True)",
                      refuseVersion1);
+            bool refuseVersion2 = XmlProfilEstRefuse(ProfilAvecScan("<Range start=\"0\" end=\"100\" />", "2"));
+            Verifier("ancien format (version 2) refusé = " + refuseVersion2 + "  (attendu : True)",
+                     refuseVersion2);
+        }
+
+        // ------------------------------------------------------------------
+        //  Profil v3 : types permis, type et ordre des mots écrits puis relus
+        // ------------------------------------------------------------------
+        private static string TypesPermis(ReadForm forme)
+        {
+            return string.Join(",", ValueKinds.AllowedFor(forme));
+        }
+
+        private static void VerifierProfilV3()
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== Profil v3 : types et ordre des mots ===");
+
+            ModbusFunction fc01 = ModbusFunction.ReadCoils;
+            ModbusFunction fc03 = ModbusFunction.ReadHoldingRegisters;
+            ReadForm x1 = new ReadForm(fc03, 1);
+            ReadForm x2 = new ReadForm(fc03, 2);
+            ReadForm x4 = new ReadForm(fc03, 4);
+
+            string permisBits = TypesPermis(new ReadForm(fc01));
+            Verifier("types permis FC01 : " + permisBits + "  (attendu : Bit)", permisBits == "Bit");
+            string permisX1 = TypesPermis(x1);
+            Verifier("types permis FC03 x1 : " + permisX1 + "  (attendu : Unsigned,Signed,Binary)",
+                     permisX1 == "Unsigned,Signed,Binary");
+            string permisX2 = TypesPermis(x2);
+            Verifier("types permis FC03 x2 : " + permisX2 + "  (attendu : Unsigned,Signed,Float32,Binary)",
+                     permisX2 == "Unsigned,Signed,Float32,Binary");
+            string permisX4 = TypesPermis(x4);
+            Verifier("types permis FC03 x4 : " + permisX4 + "  (attendu : Unsigned,Signed,Float64,Binary)",
+                     permisX4 == "Unsigned,Signed,Float64,Binary");
+
+            // Un profil construit à la main, comme le fera l'onglet rapport.
+            ScanProfile profil = new ScanProfile();
+            profil.Device.Brand = "Acme";
+            profil.Device.Model = "PM-100";
+            profil.Ranges = new ScanRangeSet(new[] { new ScanRange(0, 500) });
+            profil.ScanDate = new DateTime(2026, 12, 2, 10, 0, 0);
+
+            ProfileRead bits = new ProfileRead(new ReadForm(fc01));
+            bits.Points.Add(new ProfilePoint { Address = 10, Values = new ushort[] { 1 }, Kind = ValueKind.Bit, Description = "Contact" });
+            ProfileRead simples = new ProfileRead(x1);
+            simples.Points.Add(new ProfilePoint { Address = 110, Values = new ushort[] { 1025 }, Kind = ValueKind.Binary, Description = "Mot d'état" });
+            ProfileRead paires = new ProfileRead(x2);
+            paires.Points.Add(new ProfilePoint
+            {
+                Address = 200,
+                Values = new ushort[] { 17142, 59769 },
+                Kind = ValueKind.Float32,
+                WordOrder = WordOrder.LowWordFirst,
+                Description = "Tension L1"
+            });
+            ProfileRead quadruples = new ProfileRead(x4);
+            quadruples.Points.Add(new ProfilePoint
+            {
+                Address = 500,
+                Values = new ushort[] { 0, 0, 0, 5 },
+                Kind = ValueKind.Signed,
+                WordOrder = WordOrder.HighWordFirst,
+                Description = "Compteur"
+            });
+            profil.Reads.AddRange(new[] { bits, simples, paires, quadruples });
+
+            // Ce qui est écrit : l'ordre des mots seulement pour plusieurs registres.
+            XElement racine = ProfileXmlWriter.Build(profil).Root;
+            List<XElement> pointsEcrits = racine.Element("Reads").Elements("Read")
+                                                .Select(r => r.Element("Point")).ToList();
+            string typesEcrits = string.Join(",", pointsEcrits.Select(p => (string)p.Attribute("type")));
+            Verifier("types écrits : " + typesEcrits + "  (attendu : Bit,Binary,Float32,Signed)",
+                     typesEcrits == "Bit,Binary,Float32,Signed");
+            string ordresEcrits = string.Join(",", pointsEcrits.Select(p =>
+                (string)p.Attribute("wordOrder") ?? "-"));
+            Verifier("ordres écrits : " + ordresEcrits + "  (attendu : -,-,LowWordFirst,HighWordFirst)",
+                     ordresEcrits == "-,-,LowWordFirst,HighWordFirst");
+
+            // Écriture dans un fichier puis relecture.
+            string chemin = Path.Combine(Path.GetTempPath(), "mahys_test_v3.xml");
+            ProfileXmlWriter.Save(chemin, profil);
+            ScanProfile relu = ProfileXmlReader.Load(chemin);
+            File.Delete(chemin);
+
+            string resume = string.Join(" | ", relu.Reads.Select(r =>
+            {
+                ProfilePoint p = r.Points[0];
+                return r.Form + " @" + p.Address + " " + p.Kind + " " + p.WordOrder + " \"" + p.Description + "\" = "
+                       + string.Join(" ", p.Values);
+            }));
+            string attendu = "FC01 x1 @10 Bit HighWordFirst \"Contact\" = 1"
+                           + " | FC03 x1 @110 Binary HighWordFirst \"Mot d'état\" = 1025"
+                           + " | FC03 x2 @200 Float32 LowWordFirst \"Tension L1\" = 17142 59769"
+                           + " | FC03 x4 @500 Signed HighWordFirst \"Compteur\" = 0 0 0 5";
+            Verifier("profil relu : " + resume, resume == attendu);
+
+            // Un point non présent dans le profil n'est pas écrit : ici 1 seul point par forme.
+            Verifier("un seul point par forme dans le fichier : "
+                     + string.Join(",", relu.Reads.Select(r => r.Points.Count)) + "  (attendu : 1,1,1,1)",
+                     relu.Reads.All(r => r.Points.Count == 1));
+
+            // Les profils v3 invalides sont refusés.
+            Verifier("Float32 sur 1 registre refusé = " + ProfilV3EstRefuse(3, 1, "Float32", null) + "  (attendu : True)",
+                     ProfilV3EstRefuse(3, 1, "Float32", null));
+            Verifier("Float64 sur 2 registres refusé = " + ProfilV3EstRefuse(3, 2, "Float64", "HighWordFirst") + "  (attendu : True)",
+                     ProfilV3EstRefuse(3, 2, "Float64", "HighWordFirst"));
+            Verifier("Bit sur FC03 refusé = " + ProfilV3EstRefuse(3, 1, "Bit", null) + "  (attendu : True)",
+                     ProfilV3EstRefuse(3, 1, "Bit", null));
+            Verifier("Unsigned sur FC01 refusé = " + ProfilV3EstRefuse(1, 1, "Unsigned", null) + "  (attendu : True)",
+                     ProfilV3EstRefuse(1, 1, "Unsigned", null));
+            Verifier("type inconnu (Hex) refusé = " + ProfilV3EstRefuse(3, 1, "Hex", null) + "  (attendu : True)",
+                     ProfilV3EstRefuse(3, 1, "Hex", null));
+            Verifier("2 registres sans ordre des mots refusé = " + ProfilV3EstRefuse(3, 2, "Unsigned", null) + "  (attendu : True)",
+                     ProfilV3EstRefuse(3, 2, "Unsigned", null));
+            Verifier("ordre des mots inconnu (Middle) refusé = " + ProfilV3EstRefuse(3, 2, "Unsigned", "Middle") + "  (attendu : True)",
+                     ProfilV3EstRefuse(3, 2, "Unsigned", "Middle"));
+            Verifier("Unsigned sur 5 registres refusé = " + ProfilV3EstRefuse(3, 5, "Unsigned", "HighWordFirst") + "  (attendu : True)",
+                     ProfilV3EstRefuse(3, 5, "Unsigned", "HighWordFirst"));
+            Verifier("Float32 sur 2 registres, poids faible d'abord, accepté = " + !ProfilV3EstRefuse(3, 2, "Float32", "LowWordFirst") + "  (attendu : True)",
+                     !ProfilV3EstRefuse(3, 2, "Float32", "LowWordFirst"));
+            Verifier("Binary sur 5 registres accepté = " + !ProfilV3EstRefuse(3, 5, "Binary", "HighWordFirst") + "  (attendu : True)",
+                     !ProfilV3EstRefuse(3, 5, "Binary", "HighWordFirst"));
+            Verifier("Bit sur FC01 accepté = " + !ProfilV3EstRefuse(1, 1, "Bit", null) + "  (attendu : True)",
+                     !ProfilV3EstRefuse(1, 1, "Bit", null));
+        }
+
+        /// <summary>Un petit profil v3 avec un point dont on choisit la forme, le type et l'ordre des mots.</summary>
+        private static bool ProfilV3EstRefuse(int fonction, int nombre, string type, string ordre)
+        {
+            string attributOrdre = (ordre == null) ? "" : " wordOrder=\"" + ordre + "\"";
+            string xml = "<MahysProfile formatVersion=\"3\">"
+                + "<Device brand=\"A\" model=\"B\" />"
+                + "<Connection slaveId=\"1\" baudRate=\"38400\" parity=\"None\" dataBits=\"8\" stopBits=\"One\" />"
+                + "<Scan date=\"2026-11-25T18:30:00\"><Range start=\"0\" end=\"200\" /></Scan>"
+                + "<Reads><Read functionCode=\"" + fonction + "\" registerCount=\"" + nombre + "\">"
+                + "<Point address=\"100\" type=\"" + type + "\"" + attributOrdre
+                + " values=\"\" access=\"r\" description=\"\" />"
+                + "</Read></Reads>"
+                + "<Anomalies />"
+                + "</MahysProfile>";
+            return XmlProfilEstRefuse(xml);
         }
 
         /// <summary>Un petit profil valide dont on choisit le contenu de Scan et la version du format.</summary>
