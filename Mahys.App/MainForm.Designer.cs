@@ -29,9 +29,18 @@
         private void InitializeComponent()
         {
             this.mainMenu = new System.Windows.Forms.MenuStrip();
+            this.menuFile = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuFileExit = new System.Windows.Forms.ToolStripMenuItem();
             this.menuLanguage = new System.Windows.Forms.ToolStripMenuItem();
             this.menuLanguageEnglish = new System.Windows.Forms.ToolStripMenuItem();
             this.menuLanguageFrench = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuView = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuViewTableColor = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuViewStripes = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuViewResetColors = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuHelp = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuHelpAbout = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuHelpProject = new System.Windows.Forms.ToolStripMenuItem();
             this.panTop = new System.Windows.Forms.Panel();
             this.lblScanStatus = new System.Windows.Forms.Label();
             this.progScan = new System.Windows.Forms.ProgressBar();
@@ -81,15 +90,13 @@
             this.panRanges = new System.Windows.Forms.Panel();
             this.tabReport = new System.Windows.Forms.TabPage();
             this.tabRead = new System.Windows.Forms.TabPage();
-            this.menuFile = new System.Windows.Forms.ToolStripMenuItem();
-            this.menuFileExit = new System.Windows.Forms.ToolStripMenuItem();
-            this.menuView = new System.Windows.Forms.ToolStripMenuItem();
-            this.menuHelp = new System.Windows.Forms.ToolStripMenuItem();
-            this.menuViewTableColor = new System.Windows.Forms.ToolStripMenuItem();
-            this.menuViewStripes = new System.Windows.Forms.ToolStripMenuItem();
-            this.menuViewResetColors = new System.Windows.Forms.ToolStripMenuItem();
-            this.menuHelpAbout = new System.Windows.Forms.ToolStripMenuItem();
-            this.menuHelpProject = new System.Windows.Forms.ToolStripMenuItem();
+            this.panReportTop = new System.Windows.Forms.Panel();
+            this.lblBrand = new System.Windows.Forms.Label();
+            this.txtBrand = new System.Windows.Forms.TextBox();
+            this.lblModel = new System.Windows.Forms.Label();
+            this.txtModel = new System.Windows.Forms.TextBox();
+            this.btnSaveProfile = new System.Windows.Forms.Button();
+            this.lblReportHint = new System.Windows.Forms.Label();
             this.mainMenu.SuspendLayout();
             this.panTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
@@ -103,6 +110,8 @@
             this.grpScan.SuspendLayout();
             this.grpForms.SuspendLayout();
             this.grpRanges.SuspendLayout();
+            this.tabReport.SuspendLayout();
+            this.panReportTop.SuspendLayout();
             this.SuspendLayout();
             // 
             // mainMenu
@@ -118,6 +127,20 @@
             this.mainMenu.TabIndex = 0;
             this.mainMenu.Text = "menuStrip1";
             // 
+            // menuFile
+            // 
+            this.menuFile.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.menuFileExit});
+            this.menuFile.Name = "menuFile";
+            this.menuFile.Size = new System.Drawing.Size(37, 20);
+            this.menuFile.Text = "File";
+            // 
+            // menuFileExit
+            // 
+            this.menuFileExit.Name = "menuFileExit";
+            this.menuFileExit.Size = new System.Drawing.Size(93, 22);
+            this.menuFileExit.Text = "Exit";
+            // 
             // menuLanguage
             // 
             this.menuLanguage.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
@@ -130,16 +153,65 @@
             // menuLanguageEnglish
             // 
             this.menuLanguageEnglish.Name = "menuLanguageEnglish";
-            this.menuLanguageEnglish.Size = new System.Drawing.Size(180, 22);
+            this.menuLanguageEnglish.Size = new System.Drawing.Size(117, 22);
             this.menuLanguageEnglish.Text = "English";
             this.menuLanguageEnglish.Click += new System.EventHandler(this.menuLanguageEnglish_Click);
             // 
             // menuLanguageFrench
             // 
             this.menuLanguageFrench.Name = "menuLanguageFrench";
-            this.menuLanguageFrench.Size = new System.Drawing.Size(180, 22);
+            this.menuLanguageFrench.Size = new System.Drawing.Size(117, 22);
             this.menuLanguageFrench.Text = "Français";
             this.menuLanguageFrench.Click += new System.EventHandler(this.menuLanguageFrench_Click);
+            // 
+            // menuView
+            // 
+            this.menuView.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.menuViewTableColor,
+            this.menuViewStripes,
+            this.menuViewResetColors});
+            this.menuView.Name = "menuView";
+            this.menuView.Size = new System.Drawing.Size(44, 20);
+            this.menuView.Text = "View";
+            // 
+            // menuViewTableColor
+            // 
+            this.menuViewTableColor.Name = "menuViewTableColor";
+            this.menuViewTableColor.Size = new System.Drawing.Size(200, 22);
+            this.menuViewTableColor.Text = "Table Background Color";
+            // 
+            // menuViewStripes
+            // 
+            this.menuViewStripes.Name = "menuViewStripes";
+            this.menuViewStripes.Size = new System.Drawing.Size(200, 22);
+            this.menuViewStripes.Text = "Alternate Row Shading";
+            // 
+            // menuViewResetColors
+            // 
+            this.menuViewResetColors.Name = "menuViewResetColors";
+            this.menuViewResetColors.Size = new System.Drawing.Size(200, 22);
+            this.menuViewResetColors.Text = "Reset Table Color";
+            // 
+            // menuHelp
+            // 
+            this.menuHelp.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.menuHelpAbout,
+            this.menuHelpProject});
+            this.menuHelp.Name = "menuHelp";
+            this.menuHelp.Size = new System.Drawing.Size(44, 20);
+            this.menuHelp.Text = "Help";
+            // 
+            // menuHelpAbout
+            // 
+            this.menuHelpAbout.Name = "menuHelpAbout";
+            this.menuHelpAbout.Size = new System.Drawing.Size(110, 22);
+            this.menuHelpAbout.Text = "About";
+            // 
+            // menuHelpProject
+            // 
+            this.menuHelpProject.Name = "menuHelpProject";
+            this.menuHelpProject.Size = new System.Drawing.Size(110, 22);
+            this.menuHelpProject.Text = "Github";
             // 
             // panTop
             // 
@@ -647,6 +719,7 @@
             // 
             // tabReport
             // 
+            this.tabReport.Controls.Add(this.panReportTop);
             this.tabReport.Location = new System.Drawing.Point(4, 26);
             this.tabReport.Name = "tabReport";
             this.tabReport.Padding = new System.Windows.Forms.Padding(3);
@@ -665,68 +738,70 @@
             this.tabRead.Text = "Read a device";
             this.tabRead.UseVisualStyleBackColor = true;
             // 
-            // menuFile
+            // panReportTop
             // 
-            this.menuFile.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.menuFileExit});
-            this.menuFile.Name = "menuFile";
-            this.menuFile.Size = new System.Drawing.Size(37, 20);
-            this.menuFile.Text = "File";
+            this.panReportTop.Controls.Add(this.lblReportHint);
+            this.panReportTop.Controls.Add(this.btnSaveProfile);
+            this.panReportTop.Controls.Add(this.txtModel);
+            this.panReportTop.Controls.Add(this.lblModel);
+            this.panReportTop.Controls.Add(this.txtBrand);
+            this.panReportTop.Controls.Add(this.lblBrand);
+            this.panReportTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panReportTop.Location = new System.Drawing.Point(3, 3);
+            this.panReportTop.Name = "panReportTop";
+            this.panReportTop.Size = new System.Drawing.Size(1260, 70);
+            this.panReportTop.TabIndex = 0;
             // 
-            // menuFileExit
+            // lblBrand
             // 
-            this.menuFileExit.Name = "menuFileExit";
-            this.menuFileExit.Size = new System.Drawing.Size(180, 22);
-            this.menuFileExit.Text = "Exit";
+            this.lblBrand.AutoSize = true;
+            this.lblBrand.Location = new System.Drawing.Point(12, 14);
+            this.lblBrand.Name = "lblBrand";
+            this.lblBrand.Size = new System.Drawing.Size(35, 13);
+            this.lblBrand.TabIndex = 0;
+            this.lblBrand.Text = "label1";
             // 
-            // menuView
+            // txtBrand
             // 
-            this.menuView.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.menuViewTableColor,
-            this.menuViewStripes,
-            this.menuViewResetColors});
-            this.menuView.Name = "menuView";
-            this.menuView.Size = new System.Drawing.Size(44, 20);
-            this.menuView.Text = "View";
+            this.txtBrand.Location = new System.Drawing.Point(80, 10);
+            this.txtBrand.MaxLength = 60;
+            this.txtBrand.Name = "txtBrand";
+            this.txtBrand.Size = new System.Drawing.Size(160, 20);
+            this.txtBrand.TabIndex = 1;
             // 
-            // menuHelp
+            // lblModel
             // 
-            this.menuHelp.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.menuHelpAbout,
-            this.menuHelpProject});
-            this.menuHelp.Name = "menuHelp";
-            this.menuHelp.Size = new System.Drawing.Size(44, 20);
-            this.menuHelp.Text = "Help";
+            this.lblModel.AutoSize = true;
+            this.lblModel.Location = new System.Drawing.Point(260, 14);
+            this.lblModel.Name = "lblModel";
+            this.lblModel.Size = new System.Drawing.Size(35, 13);
+            this.lblModel.TabIndex = 2;
+            this.lblModel.Text = "label1";
             // 
-            // menuViewTableColor
+            // txtModel
             // 
-            this.menuViewTableColor.Name = "menuViewTableColor";
-            this.menuViewTableColor.Size = new System.Drawing.Size(200, 22);
-            this.menuViewTableColor.Text = "Table Background Color";
+            this.txtModel.Location = new System.Drawing.Point(330, 10);
+            this.txtModel.MaxLength = 60;
+            this.txtModel.Name = "txtModel";
+            this.txtModel.Size = new System.Drawing.Size(160, 20);
+            this.txtModel.TabIndex = 3;
             // 
-            // menuViewStripes
+            // btnSaveProfile
             // 
-            this.menuViewStripes.Name = "menuViewStripes";
-            this.menuViewStripes.Size = new System.Drawing.Size(200, 22);
-            this.menuViewStripes.Text = "Alternate Row Shading";
+            this.btnSaveProfile.Location = new System.Drawing.Point(520, 7);
+            this.btnSaveProfile.Name = "btnSaveProfile";
+            this.btnSaveProfile.Size = new System.Drawing.Size(220, 28);
+            this.btnSaveProfile.TabIndex = 4;
+            this.btnSaveProfile.Text = "button1";
+            this.btnSaveProfile.UseVisualStyleBackColor = true;
             // 
-            // menuViewResetColors
+            // lblReportHint
             // 
-            this.menuViewResetColors.Name = "menuViewResetColors";
-            this.menuViewResetColors.Size = new System.Drawing.Size(200, 22);
-            this.menuViewResetColors.Text = "Reset Table Color";
-            // 
-            // menuHelpAbout
-            // 
-            this.menuHelpAbout.Name = "menuHelpAbout";
-            this.menuHelpAbout.Size = new System.Drawing.Size(180, 22);
-            this.menuHelpAbout.Text = "About";
-            // 
-            // menuHelpProject
-            // 
-            this.menuHelpProject.Name = "menuHelpProject";
-            this.menuHelpProject.Size = new System.Drawing.Size(180, 22);
-            this.menuHelpProject.Text = "Github";
+            this.lblReportHint.Location = new System.Drawing.Point(12, 42);
+            this.lblReportHint.Name = "lblReportHint";
+            this.lblReportHint.Size = new System.Drawing.Size(960, 22);
+            this.lblReportHint.TabIndex = 5;
+            this.lblReportHint.Text = "label1";
             // 
             // MainForm
             // 
@@ -759,6 +834,9 @@
             this.grpForms.ResumeLayout(false);
             this.grpForms.PerformLayout();
             this.grpRanges.ResumeLayout(false);
+            this.tabReport.ResumeLayout(false);
+            this.panReportTop.ResumeLayout(false);
+            this.panReportTop.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -828,6 +906,13 @@
         private System.Windows.Forms.ToolStripMenuItem menuHelp;
         private System.Windows.Forms.ToolStripMenuItem menuHelpAbout;
         private System.Windows.Forms.ToolStripMenuItem menuHelpProject;
+        private System.Windows.Forms.Panel panReportTop;
+        private System.Windows.Forms.Label lblModel;
+        private System.Windows.Forms.TextBox txtBrand;
+        private System.Windows.Forms.Label lblBrand;
+        private System.Windows.Forms.TextBox txtModel;
+        private System.Windows.Forms.Label lblReportHint;
+        private System.Windows.Forms.Button btnSaveProfile;
     }
 }
 

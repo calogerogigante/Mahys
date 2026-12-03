@@ -60,6 +60,9 @@
     <Compile Include="RangeRow.Designer.cs">
       <DependentUpon>RangeRow.cs</DependentUpon>
     </Compile>
+    <Compile Include="ReportGrid.cs">
+      <SubType>Component</SubType>
+    </Compile>
     <Compile Include="ResultGrid.cs">
       <SubType>Component</SubType>
     </Compile>

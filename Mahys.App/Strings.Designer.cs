@@ -79,6 +79,42 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Binary.
+        /// </summary>
+        internal static string Col_Binary {
+            get {
+                return ResourceManager.GetString("Col_Binary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Description.
+        /// </summary>
+        internal static string Col_Description {
+            get {
+                return ResourceManager.GetString("Col_Description", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Interpretation.
+        /// </summary>
+        internal static string Col_Interpretation {
+            get {
+                return ResourceManager.GetString("Col_Interpretation", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Keep.
+        /// </summary>
+        internal static string Col_Keep {
+            get {
+                return ResourceManager.GetString("Col_Keep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Baud rate.
         /// </summary>
         internal static string Comm_Baud {
@@ -435,6 +471,42 @@ namespace Mahys.App {
         internal static string Ranges_Title {
             get {
                 return ResourceManager.GetString("Ranges_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Brand.
+        /// </summary>
+        internal static string Report_Brand {
+            get {
+                return ResourceManager.GetString("Report_Brand", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Run a scan first, then tick the addresses to keep and choose how to read each of them..
+        /// </summary>
+        internal static string Report_Hint {
+            get {
+                return ResourceManager.GetString("Report_Hint", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Model.
+        /// </summary>
+        internal static string Report_Model {
+            get {
+                return ResourceManager.GetString("Report_Model", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save profile as XML....
+        /// </summary>
+        internal static string Report_Save {
+            get {
+                return ResourceManager.GetString("Report_Save", resourceCulture);
             }
         }
         

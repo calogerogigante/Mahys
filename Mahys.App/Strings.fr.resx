@@ -123,6 +123,18 @@
   <data name="About_License" xml:space="preserve">
     <value>Licence: MIT</value>
   </data>
+  <data name="Col_Binary" xml:space="preserve">
+    <value>Binaire</value>
+  </data>
+  <data name="Col_Description" xml:space="preserve">
+    <value>Description</value>
+  </data>
+  <data name="Col_Interpretation" xml:space="preserve">
+    <value>Interprétation</value>
+  </data>
+  <data name="Col_Keep" xml:space="preserve">
+    <value>Garder</value>
+  </data>
   <data name="Comm_Baud" xml:space="preserve">
     <value>Vitesse (bauds)</value>
   </data>
@@ -242,6 +254,18 @@
   </data>
   <data name="Range_To" xml:space="preserve">
     <value>à</value>
+  </data>
+  <data name="Report_Brand" xml:space="preserve">
+    <value>Marque</value>
+  </data>
+  <data name="Report_Hint" xml:space="preserve">
+    <value>Lancez d'abord un scan, puis cochez les adresses à garder et choisissez comment lire chacune.</value>
+  </data>
+  <data name="Report_Model" xml:space="preserve">
+    <value>Modèle</value>
+  </data>
+  <data name="Report_Save" xml:space="preserve">
+    <value>Enregistrer le profil en XML...</value>
   </data>
   <data name="Scan_LockNote" xml:space="preserve">
     <value>Les réglages et les autres onglets sont verrouillés pendant un scan.</value>

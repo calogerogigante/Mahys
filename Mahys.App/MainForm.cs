@@ -43,12 +43,15 @@ namespace Mahys.App
         private readonly Dictionary<ReadForm, ResultGrid> grids = new Dictionary<ReadForm, ResultGrid>();
         private const string ProjectUrl = "https://github.com/calogerogigante/Mahys";
 
+        private ReportGrid reportGrid;
+
         public MainForm()
         {
             InitializeComponent();
             InitLinkSettings();
             InitRanges();
             BuildFormTabs();
+            BuildReportTab();
 
             menuViewTableColor.Click += menuViewTableColor_Click;
             menuViewStripes.Click += menuViewStripes_Click;
@@ -139,6 +142,12 @@ namespace Mahys.App
             menuHelp.Text = Strings.Menu_Help;
             menuHelpAbout.Text = Strings.Menu_HelpAbout;
             menuHelpProject.Text = Strings.Menu_HelpProject;
+
+            lblBrand.Text = Strings.Report_Brand;
+            lblModel.Text = Strings.Report_Model;
+            btnSaveProfile.Text = Strings.Report_Save;
+            lblReportHint.Text = Strings.Report_Hint;
+            reportGrid.ApplyTexts();
         }
 
         private void ChangeLanguage(string cultureName)
@@ -466,6 +475,14 @@ namespace Mahys.App
                 tabForms.TabPages.Add(page);
             }
             ResetFormTabs();
+        }
+
+        private void BuildReportTab()
+        {
+            reportGrid = new ReportGrid();
+            tabReport.Controls.Add(reportGrid);
+            reportGrid.BringToFront();
+            btnSaveProfile.Enabled = false;
         }
 
         private void ResetFormTabs()
