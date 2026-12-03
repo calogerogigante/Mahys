@@ -89,14 +89,16 @@
             this.btnAddRange = new System.Windows.Forms.Button();
             this.panRanges = new System.Windows.Forms.Panel();
             this.tabReport = new System.Windows.Forms.TabPage();
-            this.tabRead = new System.Windows.Forms.TabPage();
             this.panReportTop = new System.Windows.Forms.Panel();
-            this.lblBrand = new System.Windows.Forms.Label();
-            this.txtBrand = new System.Windows.Forms.TextBox();
-            this.lblModel = new System.Windows.Forms.Label();
-            this.txtModel = new System.Windows.Forms.TextBox();
-            this.btnSaveProfile = new System.Windows.Forms.Button();
             this.lblReportHint = new System.Windows.Forms.Label();
+            this.btnSaveProfile = new System.Windows.Forms.Button();
+            this.txtModel = new System.Windows.Forms.TextBox();
+            this.lblModel = new System.Windows.Forms.Label();
+            this.txtBrand = new System.Windows.Forms.TextBox();
+            this.lblBrand = new System.Windows.Forms.Label();
+            this.tabRead = new System.Windows.Forms.TabPage();
+            this.btnCheckAll = new System.Windows.Forms.Button();
+            this.btnUncheckAll = new System.Windows.Forms.Button();
             this.mainMenu.SuspendLayout();
             this.panTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
@@ -728,18 +730,10 @@
             this.tabReport.Text = "Create a report";
             this.tabReport.UseVisualStyleBackColor = true;
             // 
-            // tabRead
-            // 
-            this.tabRead.Location = new System.Drawing.Point(4, 26);
-            this.tabRead.Name = "tabRead";
-            this.tabRead.Padding = new System.Windows.Forms.Padding(3);
-            this.tabRead.Size = new System.Drawing.Size(1266, 649);
-            this.tabRead.TabIndex = 2;
-            this.tabRead.Text = "Read a device";
-            this.tabRead.UseVisualStyleBackColor = true;
-            // 
             // panReportTop
             // 
+            this.panReportTop.Controls.Add(this.btnUncheckAll);
+            this.panReportTop.Controls.Add(this.btnCheckAll);
             this.panReportTop.Controls.Add(this.lblReportHint);
             this.panReportTop.Controls.Add(this.btnSaveProfile);
             this.panReportTop.Controls.Add(this.txtModel);
@@ -752,39 +746,13 @@
             this.panReportTop.Size = new System.Drawing.Size(1260, 70);
             this.panReportTop.TabIndex = 0;
             // 
-            // lblBrand
+            // lblReportHint
             // 
-            this.lblBrand.AutoSize = true;
-            this.lblBrand.Location = new System.Drawing.Point(12, 14);
-            this.lblBrand.Name = "lblBrand";
-            this.lblBrand.Size = new System.Drawing.Size(35, 13);
-            this.lblBrand.TabIndex = 0;
-            this.lblBrand.Text = "label1";
-            // 
-            // txtBrand
-            // 
-            this.txtBrand.Location = new System.Drawing.Point(80, 10);
-            this.txtBrand.MaxLength = 60;
-            this.txtBrand.Name = "txtBrand";
-            this.txtBrand.Size = new System.Drawing.Size(160, 20);
-            this.txtBrand.TabIndex = 1;
-            // 
-            // lblModel
-            // 
-            this.lblModel.AutoSize = true;
-            this.lblModel.Location = new System.Drawing.Point(260, 14);
-            this.lblModel.Name = "lblModel";
-            this.lblModel.Size = new System.Drawing.Size(35, 13);
-            this.lblModel.TabIndex = 2;
-            this.lblModel.Text = "label1";
-            // 
-            // txtModel
-            // 
-            this.txtModel.Location = new System.Drawing.Point(330, 10);
-            this.txtModel.MaxLength = 60;
-            this.txtModel.Name = "txtModel";
-            this.txtModel.Size = new System.Drawing.Size(160, 20);
-            this.txtModel.TabIndex = 3;
+            this.lblReportHint.Location = new System.Drawing.Point(12, 42);
+            this.lblReportHint.Name = "lblReportHint";
+            this.lblReportHint.Size = new System.Drawing.Size(960, 22);
+            this.lblReportHint.TabIndex = 5;
+            this.lblReportHint.Text = "label1";
             // 
             // btnSaveProfile
             // 
@@ -795,13 +763,67 @@
             this.btnSaveProfile.Text = "button1";
             this.btnSaveProfile.UseVisualStyleBackColor = true;
             // 
-            // lblReportHint
+            // txtModel
             // 
-            this.lblReportHint.Location = new System.Drawing.Point(12, 42);
-            this.lblReportHint.Name = "lblReportHint";
-            this.lblReportHint.Size = new System.Drawing.Size(960, 22);
-            this.lblReportHint.TabIndex = 5;
-            this.lblReportHint.Text = "label1";
+            this.txtModel.Location = new System.Drawing.Point(330, 10);
+            this.txtModel.MaxLength = 60;
+            this.txtModel.Name = "txtModel";
+            this.txtModel.Size = new System.Drawing.Size(160, 20);
+            this.txtModel.TabIndex = 3;
+            // 
+            // lblModel
+            // 
+            this.lblModel.AutoSize = true;
+            this.lblModel.Location = new System.Drawing.Point(260, 14);
+            this.lblModel.Name = "lblModel";
+            this.lblModel.Size = new System.Drawing.Size(35, 13);
+            this.lblModel.TabIndex = 2;
+            this.lblModel.Text = "label1";
+            // 
+            // txtBrand
+            // 
+            this.txtBrand.Location = new System.Drawing.Point(80, 10);
+            this.txtBrand.MaxLength = 60;
+            this.txtBrand.Name = "txtBrand";
+            this.txtBrand.Size = new System.Drawing.Size(160, 20);
+            this.txtBrand.TabIndex = 1;
+            // 
+            // lblBrand
+            // 
+            this.lblBrand.AutoSize = true;
+            this.lblBrand.Location = new System.Drawing.Point(12, 14);
+            this.lblBrand.Name = "lblBrand";
+            this.lblBrand.Size = new System.Drawing.Size(35, 13);
+            this.lblBrand.TabIndex = 0;
+            this.lblBrand.Text = "label1";
+            // 
+            // tabRead
+            // 
+            this.tabRead.Location = new System.Drawing.Point(4, 26);
+            this.tabRead.Name = "tabRead";
+            this.tabRead.Padding = new System.Windows.Forms.Padding(3);
+            this.tabRead.Size = new System.Drawing.Size(1266, 649);
+            this.tabRead.TabIndex = 2;
+            this.tabRead.Text = "Read a device";
+            this.tabRead.UseVisualStyleBackColor = true;
+            // 
+            // btnCheckAll
+            // 
+            this.btnCheckAll.Location = new System.Drawing.Point(786, 7);
+            this.btnCheckAll.Name = "btnCheckAll";
+            this.btnCheckAll.Size = new System.Drawing.Size(94, 23);
+            this.btnCheckAll.TabIndex = 6;
+            this.btnCheckAll.Text = "Tout cocher";
+            this.btnCheckAll.UseVisualStyleBackColor = true;
+            // 
+            // btnUncheckAll
+            // 
+            this.btnUncheckAll.Location = new System.Drawing.Point(886, 7);
+            this.btnUncheckAll.Name = "btnUncheckAll";
+            this.btnUncheckAll.Size = new System.Drawing.Size(94, 23);
+            this.btnUncheckAll.TabIndex = 7;
+            this.btnUncheckAll.Text = "Tout décocher";
+            this.btnUncheckAll.UseVisualStyleBackColor = true;
             // 
             // MainForm
             // 
@@ -913,6 +935,8 @@
         private System.Windows.Forms.TextBox txtModel;
         private System.Windows.Forms.Label lblReportHint;
         private System.Windows.Forms.Button btnSaveProfile;
+        private System.Windows.Forms.Button btnUncheckAll;
+        private System.Windows.Forms.Button btnCheckAll;
     }
 }
 

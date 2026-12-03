@@ -250,6 +250,33 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Binary.
+        /// </summary>
+        internal static string Kind_Binary {
+            get {
+                return ResourceManager.GetString("Kind_Binary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Signed.
+        /// </summary>
+        internal static string Kind_Signed {
+            get {
+                return ResourceManager.GetString("Kind_Signed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Unsigned.
+        /// </summary>
+        internal static string Kind_Unsigned {
+            get {
+                return ResourceManager.GetString("Kind_Unsigned", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Mahys - Modbus address scanner.
         /// </summary>
         internal static string MainForm_Title {
@@ -484,6 +511,24 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Check all.
+        /// </summary>
+        internal static string Report_CheckAll {
+            get {
+                return ResourceManager.GetString("Report_CheckAll", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Description of the value at address {0} ({1})..
+        /// </summary>
+        internal static string Report_DefaultDescription {
+            get {
+                return ResourceManager.GetString("Report_DefaultDescription", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Run a scan first, then tick the addresses to keep and choose how to read each of them..
         /// </summary>
         internal static string Report_Hint {
@@ -507,6 +552,15 @@ namespace Mahys.App {
         internal static string Report_Save {
             get {
                 return ResourceManager.GetString("Report_Save", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Uncheck all.
+        /// </summary>
+        internal static string Report_UncheckAll {
+            get {
+                return ResourceManager.GetString("Report_UncheckAll", resourceCulture);
             }
         }
         

@@ -13,9 +13,9 @@ namespace Mahys.App
     /// </summary>
     internal sealed class ResultGrid : DataGridView
     {
-        private const double TinyFloat = 1e-30;
-        private const double TinyDouble = 1e-100;
-        private const string Dash = "–";
+        //private const double TinyFloat = 1e-30;
+        //private const double TinyDouble = 1e-100;
+        //private const string Dash = "–";
 
         private readonly ReadForm form;
         private IReadOnlyList<ProbeResult> rows = new ProbeResult[0];
@@ -139,21 +139,7 @@ namespace Mahys.App
 
         private string FloatText(ushort[] words)
         {
-            bool isDouble = (words.Length == 4);
-            double value = isDouble
-                ? ValueInterpreter.ToDouble(words, wordOrder)
-                : ValueInterpreter.ToFloat(words, wordOrder);
-            double tiny = isDouble ? TinyDouble : TinyFloat;
-
-            if (double.IsNaN(value) || double.IsInfinity(value))
-            {
-                return Dash;
-            }
-            if (value != 0 && Math.Abs(value) < tiny)
-            {
-                return Dash;
-            }
-            return isDouble ? value.ToString("G15") : ((float)value).ToString("G7");
+            return ValueFormatter.FloatText(words, wordOrder);
         }
 
         /// <summary>Applique la couleur de fond, avec un texte noir ou blanc selon la luminosité.</summary>

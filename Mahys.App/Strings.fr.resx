@@ -180,6 +180,15 @@
   <data name="Grid_Value" xml:space="preserve">
     <value>Valeur</value>
   </data>
+  <data name="Kind_Binary" xml:space="preserve">
+    <value>Binaire</value>
+  </data>
+  <data name="Kind_Signed" xml:space="preserve">
+    <value>Signé</value>
+  </data>
+  <data name="Kind_Unsigned" xml:space="preserve">
+    <value>Non signé</value>
+  </data>
   <data name="MainForm_Title" xml:space="preserve">
     <value>Mahys - Scanner d'adresses Modbus</value>
   </data>
@@ -258,6 +267,12 @@
   <data name="Report_Brand" xml:space="preserve">
     <value>Marque</value>
   </data>
+  <data name="Report_CheckAll" xml:space="preserve">
+    <value>Tout cocher</value>
+  </data>
+  <data name="Report_DefaultDescription" xml:space="preserve">
+    <value>Description de la valeur à l'adresse {0} ({1}).</value>
+  </data>
   <data name="Report_Hint" xml:space="preserve">
     <value>Lancez d'abord un scan, puis cochez les adresses à garder et choisissez comment lire chacune.</value>
   </data>
@@ -266,6 +281,9 @@
   </data>
   <data name="Report_Save" xml:space="preserve">
     <value>Enregistrer le profil en XML...</value>
+  </data>
+  <data name="Report_UncheckAll" xml:space="preserve">
+    <value>Tout décocher</value>
   </data>
   <data name="Scan_LockNote" xml:space="preserve">
     <value>Les réglages et les autres onglets sont verrouillés pendant un scan.</value>

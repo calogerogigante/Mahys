@@ -183,6 +183,15 @@
   <data name="Grid_Value" xml:space="preserve">
     <value>Value</value>
   </data>
+  <data name="Kind_Binary" xml:space="preserve">
+    <value>Binary</value>
+  </data>
+  <data name="Kind_Signed" xml:space="preserve">
+    <value>Signed</value>
+  </data>
+  <data name="Kind_Unsigned" xml:space="preserve">
+    <value>Unsigned</value>
+  </data>
   <data name="MainForm_Title" xml:space="preserve">
     <value>Mahys - Modbus address scanner</value>
     <comment>Window title</comment>
@@ -263,6 +272,12 @@
   <data name="Report_Brand" xml:space="preserve">
     <value>Brand</value>
   </data>
+  <data name="Report_CheckAll" xml:space="preserve">
+    <value>Check all</value>
+  </data>
+  <data name="Report_DefaultDescription" xml:space="preserve">
+    <value>Description of the value at address {0} ({1}).</value>
+  </data>
   <data name="Report_Hint" xml:space="preserve">
     <value>Run a scan first, then tick the addresses to keep and choose how to read each of them.</value>
   </data>
@@ -271,6 +286,9 @@
   </data>
   <data name="Report_Save" xml:space="preserve">
     <value>Save profile as XML...</value>
+  </data>
+  <data name="Report_UncheckAll" xml:space="preserve">
+    <value>Uncheck all</value>
   </data>
   <data name="Scan_LockNote" xml:space="preserve">
     <value>The settings and the other tabs are locked while a scan runs.</value>

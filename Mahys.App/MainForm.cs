@@ -343,6 +343,8 @@ namespace Mahys.App
             lblScanStatus.Text = string.Empty;
             ResetFormTabs();
             FillGrids(null);
+            reportGrid.Clear();
+            UpdateReportButtons();
             lastReport = null;
             UpdateGridNote();
             SetScanning(true);
@@ -381,6 +383,8 @@ namespace Mahys.App
             UpdateFormTabs(report);
             FillGrids(report);
             UpdateGridNote();
+            reportGrid.Load(report, radHighWord.Checked ? WordOrder.HighWordFirst : WordOrder.LowWordFirst);
+            UpdateReportButtons();
             string format = stopped ? Strings.Status_Stopped : Strings.Status_Done;
             lblScanStatus.Text = string.Format(format, report.TotalFound);
             lblScanStatus.Visible = true;
@@ -448,7 +452,7 @@ namespace Mahys.App
             }
         }
 
-        private static string FormLabel(ReadForm form)
+        internal static string FormLabel(ReadForm form)
         {
             string text = "FC" + ((int)form.Function).ToString("D2");
             if (form.Count > 1)
@@ -483,6 +487,26 @@ namespace Mahys.App
             tabReport.Controls.Add(reportGrid);
             reportGrid.BringToFront();
             btnSaveProfile.Enabled = false;
+            btnCheckAll.Click += btnCheckAll_Click;
+            btnUncheckAll.Click += btnUncheckAll_Click;
+            UpdateReportButtons();
+        }
+
+        private void btnCheckAll_Click(object sender, EventArgs e)
+        {
+            reportGrid.SetAllKept(true);
+        }
+
+        private void btnUncheckAll_Click(object sender, EventArgs e)
+        {
+            reportGrid.SetAllKept(false);
+        }
+
+        private void UpdateReportButtons()
+        {
+            bool any = reportGrid.RowCount > 0;
+            btnCheckAll.Enabled = any;
+            btnUncheckAll.Enabled = any;
         }
 
         private void ResetFormTabs()
