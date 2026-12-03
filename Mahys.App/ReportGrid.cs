@@ -1,8 +1,9 @@
-﻿using System.Collections.Generic;
+﻿using Mahys.Core;
+using System;
+using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using Mahys.Core;
 
 namespace Mahys.App
 {
@@ -55,6 +56,9 @@ namespace Mahys.App
         private const int ColBinary = 5;
         private const int ColDescription = 6;
 
+        private WordOrder defaultOrder = WordOrder.HighWordFirst;
+        private bool updating;
+
         // Les deux choix de la liste « Ordre des mots », avec un texte toujours dans la langue courante.
         private sealed class WordChoice
         {
@@ -103,6 +107,7 @@ namespace Mahys.App
             binary.DefaultCellStyle.Font = new Font("Consolas", 9F);
             AddTextColumn("colDescription", 150, 100, false, false);
 
+            EditMode = DataGridViewEditMode.EditOnEnter;
             DataError += OnDataError;
         }
 
@@ -137,8 +142,9 @@ namespace Mahys.App
         /// Remplit le tableau à partir d'un rapport de scan : une ligne par adresse trouvée, pour chaque
         /// fonction, avec toutes les interprétations possibles (formes qui ont trouvé l'adresse x types permis).
         /// </summary>
-        public void Load(ScanReport report, WordOrder defaultOrder)
+        public void Load(ScanReport report, WordOrder defaultOrder_)
         {
+            defaultOrder = defaultOrder_;
             Rows.Clear();
             List<DataGridViewRow> newRows = new List<DataGridViewRow>();
 
@@ -166,17 +172,16 @@ namespace Mahys.App
 
                 foreach (KeyValuePair<ushort, List<ReportOption>> pair in byAddress)
                 {
-                    newRows.Add(CreateRow(pair.Key, pair.Value, defaultOrder));
+                    newRows.Add(CreateRow(pair.Key, pair.Value));
                 }
             }
 
             Rows.AddRange(newRows.ToArray());
         }
 
-        private DataGridViewRow CreateRow(ushort address, List<ReportOption> options, WordOrder order)
+        private DataGridViewRow CreateRow(ushort address, List<ReportOption> options)
         {
             ReportOption first = options[0];
-            ushort[] words = first.Result.Values.ToArray();
 
             DataGridViewRow row = new DataGridViewRow();
             row.CreateCells(this);
@@ -192,16 +197,127 @@ namespace Mahys.App
             DataGridViewComboBoxCell orderCell = (DataGridViewComboBoxCell)row.Cells[ColWordOrder];
             orderCell.Items.Add(WordChoice.High);
             orderCell.Items.Add(WordChoice.Low);
-            orderCell.Value = ValueKinds.NeedsWordOrder(first.Form) ? WordChoice.For(order) : null;
 
-            row.Cells[ColValue].Value = ValueFormatter.Format(first.Kind, words, order);
-            row.Cells[ColBinary].Value = (first.Kind == ValueKind.Bit)
-                ? ValueFormatter.Dash
-                : ValueInterpreter.ToBinary(words);
             row.Cells[ColDescription].Value = string.Format(Strings.Report_DefaultDescription,
                 address, "FC" + ((int)first.Form.Function).ToString("D2"));
 
+            RefreshRow(row);
             return row;
+        }
+
+        // Un choix dans une liste est pris en compte tout de suite, sans quitter la cellule.
+        protected override void OnCurrentCellDirtyStateChanged(EventArgs e)
+        {
+            base.OnCurrentCellDirtyStateChanged(e);
+            if (IsCurrentCellDirty
+                && (CurrentCell is DataGridViewComboBoxCell || CurrentCell is DataGridViewCheckBoxCell))
+            {
+                CommitEdit(DataGridViewDataErrorContexts.Commit);
+            }
+        }
+
+        protected override void OnCellValueChanged(DataGridViewCellEventArgs e)
+        {
+            base.OnCellValueChanged(e);
+            if (!updating && e.RowIndex >= 0
+                && (e.ColumnIndex == ColKind || e.ColumnIndex == ColWordOrder))
+            {
+                RefreshRow(Rows[e.RowIndex]);
+            }
+        }
+
+        // Une cellule de liste rend le TEXTE choisi, pas l'objet : on retrouve l'objet par son texte.
+        private static ReportOption FindOption(DataGridViewRow row, object value)
+        {
+            ReportOption option = value as ReportOption;
+            if (option != null)
+            {
+                return option;
+            }
+
+            string text = value as string;
+            List<ReportOption> options = row.Tag as List<ReportOption>;
+            if (text == null || options == null)
+            {
+                return null;
+            }
+            return options.FirstOrDefault(o => o.ToString() == text);
+        }
+
+        private static WordChoice FindChoice(object value)
+        {
+            WordChoice choice = value as WordChoice;
+            if (choice != null)
+            {
+                return choice;
+            }
+
+            string text = value as string;
+            if (text == WordChoice.High.ToString())
+            {
+                return WordChoice.High;
+            }
+            if (text == WordChoice.Low.ToString())
+            {
+                return WordChoice.Low;
+            }
+            return null;
+        }
+
+        /// <summary>
+        /// Remet une ligne d'aplomb après un changement d'interprétation ou d'ordre des mots :
+        /// ordre des mots actif (ou grisé), valeur et binaire recalculés.
+        /// </summary>
+        private void RefreshRow(DataGridViewRow row)
+        {
+            ReportOption option = FindOption(row, row.Cells[ColKind].Value);
+            if (option == null)
+            {
+                return;
+            }
+
+            updating = true;
+            try
+            {
+                // On remet l'objet dans la cellule (elle contient le texte après un choix).
+                if (!(row.Cells[ColKind].Value is ReportOption))
+                {
+                    row.Cells[ColKind].Value = option;
+                }
+
+                DataGridViewComboBoxCell orderCell = (DataGridViewComboBoxCell)row.Cells[ColWordOrder];
+                bool multi = ValueKinds.NeedsWordOrder(option.Form);
+                orderCell.ReadOnly = !multi;
+                orderCell.Style.BackColor = multi ? Color.Empty : Color.FromArgb(240, 240, 240);
+
+                WordChoice choice = FindChoice(orderCell.Value);
+                if (!multi)
+                {
+                    orderCell.Value = null;
+                    choice = null;
+                }
+                else if (choice == null)
+                {
+                    choice = WordChoice.For(defaultOrder);
+                    orderCell.Value = choice;
+                }
+                else if (!(orderCell.Value is WordChoice))
+                {
+                    orderCell.Value = choice;
+                }
+
+                WordOrder order = (choice != null) ? choice.Order : defaultOrder;
+                ushort[] words = option.Result.Values.ToArray();
+
+                row.Cells[ColValue].Value = ValueFormatter.Format(option.Kind, words, order);
+                row.Cells[ColBinary].Value = (option.Kind == ValueKind.Bit)
+                    ? ValueFormatter.Dash
+                    : ValueInterpreter.ToBinary(words);
+            }
+            finally
+            {
+                updating = false;
+            }
         }
 
         private void OnDataError(object sender, DataGridViewDataErrorEventArgs e)
