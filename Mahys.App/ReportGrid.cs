@@ -367,6 +367,59 @@ namespace Mahys.App
             }
         }
 
+        /// <summary>
+        /// Les points gardés, regroupés par forme de lecture (triées par fonction puis par nombre de points),
+        /// avec le type, l'ordre des mots et la description de chacun.
+        /// </summary>
+        public List<ProfileRead> GetKeptReads()
+        {
+            EndEdit();
+            Dictionary<ReadForm, ProfileRead> reads = new Dictionary<ReadForm, ProfileRead>();
+
+            foreach (DataGridViewRow row in Rows)
+            {
+                if ((row.Cells[ColKeep].Value as bool?) != true)
+                {
+                    continue;
+                }
+
+                ReportOption option = FindOption(row, row.Cells[ColKind].Value);
+                if (option == null)
+                {
+                    continue;
+                }
+
+                WordChoice choice = FindChoice(row.Cells[ColWordOrder].Value);
+
+                ProfilePoint point = new ProfilePoint();
+                point.Address = option.Result.Address;
+                point.Values = option.Result.Values.ToArray();
+                point.Kind = option.Kind;
+                point.WordOrder = (choice != null && ValueKinds.NeedsWordOrder(option.Form))
+                    ? choice.Order
+                    : WordOrder.HighWordFirst;
+                point.Description = Convert.ToString(row.Cells[ColDescription].Value) ?? "";
+
+                ProfileRead read;
+                if (!reads.TryGetValue(option.Form, out read))
+                {
+                    read = new ProfileRead(option.Form);
+                    reads[option.Form] = read;
+                }
+                read.Points.Add(point);
+            }
+
+            foreach (ProfileRead read in reads.Values)
+            {
+                read.Points.Sort((a, b) => a.Address.CompareTo(b.Address));
+            }
+
+            return reads.Values
+                .OrderBy(r => (int)r.Form.Function)
+                .ThenBy(r => r.Form.Count)
+                .ToList();
+        }
+
         private void RaiseKeptChanged()
         {
             EventHandler handler = KeptChanged;

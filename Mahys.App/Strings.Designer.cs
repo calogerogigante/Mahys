@@ -403,6 +403,24 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Profile saved: {0} point(s) written to {1}.
+        /// </summary>
+        internal static string Msg_Saved {
+            get {
+                return ResourceManager.GetString("Msg_Saved", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The profile could not be saved: {0}.
+        /// </summary>
+        internal static string Msg_SaveError {
+            get {
+                return ResourceManager.GetString("Msg_SaveError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to The scan failed: {0}.
         /// </summary>
         internal static string Msg_ScanError {
@@ -529,6 +547,15 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Mahys profile (*.xml)|*.xml|All files (*.*)|*.*.
+        /// </summary>
+        internal static string Report_FileFilter {
+            get {
+                return ResourceManager.GetString("Report_FileFilter", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Run a scan first, then tick the addresses to keep and choose how to read each of them..
         /// </summary>
         internal static string Report_Hint {
@@ -561,6 +588,15 @@ namespace Mahys.App {
         internal static string Report_Save {
             get {
                 return ResourceManager.GetString("Report_Save", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save the profile.
+        /// </summary>
+        internal static string Report_SaveTitle {
+            get {
+                return ResourceManager.GetString("Report_SaveTitle", resourceCulture);
             }
         }
         

@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.IO;
 using System.IO.Ports;
 using System.Globalization;
 using System.Threading;
@@ -44,6 +45,9 @@ namespace Mahys.App
         private const string ProjectUrl = "https://github.com/calogerogigante/Mahys";
 
         private ReportGrid reportGrid;
+        private DeviceInfo lastDevice;
+        private ScanRangeSet lastRanges;
+        private DateTime lastScanDate;
 
         public MainForm()
         {
@@ -382,6 +386,9 @@ namespace Mahys.App
             }
 
             lastReport = report;
+            lastDevice = device;
+            lastRanges = rangeSet;
+            lastScanDate = DateTime.Now;
             UpdateFormTabs(report);
             FillGrids(report);
             UpdateGridNote();
@@ -492,6 +499,7 @@ namespace Mahys.App
             btnCheckAll.Click += btnCheckAll_Click;
             btnUncheckAll.Click += btnUncheckAll_Click;
             reportGrid.KeptChanged += reportGrid_KeptChanged;
+            btnSaveProfile.Click += btnSaveProfile_Click;
             UpdateReportButtons();
         }
 
@@ -510,16 +518,78 @@ namespace Mahys.App
             bool any = reportGrid.RowCount > 0;
             btnCheckAll.Enabled = any;
             btnUncheckAll.Enabled = any;
+            btnSaveProfile.Enabled = (lastReport != null && reportGrid.KeptCount > 0);
         }
 
         private void reportGrid_KeptChanged(object sender, EventArgs e)
         {
             UpdateKeptLabel();
+            UpdateReportButtons();
         }
 
         private void UpdateKeptLabel()
         {
             lblReportKept.Text = string.Format(Strings.Report_Kept, reportGrid.KeptCount);
+        }
+
+        private void btnSaveProfile_Click(object sender, EventArgs e)
+        {
+            if (lastReport == null || reportGrid.KeptCount == 0)
+            {
+                return;
+            }
+
+            using (SaveFileDialog dialog = new SaveFileDialog())
+            {
+                dialog.Title = Strings.Report_SaveTitle;
+                dialog.Filter = Strings.Report_FileFilter;
+                dialog.DefaultExt = "xml";
+                dialog.AddExtension = true;
+                dialog.FileName = SuggestProfileName();
+
+                if (dialog.ShowDialog(this) != DialogResult.OK)
+                {
+                    return;
+                }
+
+                int count = reportGrid.KeptCount;
+                try
+                {
+                    lastDevice.Brand = txtBrand.Text.Trim();
+                    lastDevice.Model = txtModel.Text.Trim();
+
+                    // Les plages, la connexion et les anomalies viennent du scan ; les points, du rapport.
+                    ScanProfile profile = ScanProfile.FromReport(lastDevice, lastRanges, lastReport, lastScanDate);
+                    profile.Reads.Clear();
+                    profile.Reads.AddRange(reportGrid.GetKeptReads());
+
+                    ProfileXmlWriter.Save(dialog.FileName, profile);
+
+                    // Vérification : le lecteur strict doit pouvoir relire le fichier.
+                    ProfileXmlReader.Load(dialog.FileName);
+                }
+                catch (Exception ex)
+                {
+                    ShowMessage(string.Format(Strings.Msg_SaveError, ex.Message));
+                    return;
+                }
+
+                ShowMessage(string.Format(Strings.Msg_Saved, count, dialog.FileName));
+            }
+        }
+
+        private string SuggestProfileName()
+        {
+            string name = (txtBrand.Text.Trim() + "_" + txtModel.Text.Trim()).Trim('_').Replace(' ', '_');
+            foreach (char c in Path.GetInvalidFileNameChars())
+            {
+                name = name.Replace(c.ToString(), "");
+            }
+            if (name.Length == 0)
+            {
+                name = "mahys-profile";
+            }
+            return name + ".xml";
         }
 
         private void ResetFormTabs()

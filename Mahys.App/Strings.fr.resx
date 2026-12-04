@@ -231,6 +231,12 @@
   <data name="Msg_NoRange" xml:space="preserve">
     <value>Cochez au moins une plage d'adresses.</value>
   </data>
+  <data name="Msg_Saved" xml:space="preserve">
+    <value>Profil enregistré : {0} point(s) écrit(s) dans {1}</value>
+  </data>
+  <data name="Msg_SaveError" xml:space="preserve">
+    <value>Le profil n'a pas pu être enregistré : {0}</value>
+  </data>
   <data name="Msg_ScanError" xml:space="preserve">
     <value>Le scan a échoué : {0}</value>
   </data>
@@ -273,6 +279,9 @@
   <data name="Report_DefaultDescription" xml:space="preserve">
     <value>Description de la valeur à l'adresse {0} ({1}).</value>
   </data>
+  <data name="Report_FileFilter" xml:space="preserve">
+    <value>Profil Mahys (*.xml)|*.xml|Tous les fichiers (*.*)|*.*</value>
+  </data>
   <data name="Report_Hint" xml:space="preserve">
     <value>Lancez d'abord un scan, puis cochez les adresses à garder et choisissez comment lire chacune.</value>
   </data>
@@ -284,6 +293,9 @@
   </data>
   <data name="Report_Save" xml:space="preserve">
     <value>Enregistrer le profil en XML...</value>
+  </data>
+  <data name="Report_SaveTitle" xml:space="preserve">
+    <value>Enregistrer le profil</value>
   </data>
   <data name="Report_UncheckAll" xml:space="preserve">
     <value>Tout décocher</value>

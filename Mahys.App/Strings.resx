@@ -236,6 +236,12 @@
   <data name="Msg_NoRange" xml:space="preserve">
     <value>Tick at least one address range.</value>
   </data>
+  <data name="Msg_Saved" xml:space="preserve">
+    <value>Profile saved: {0} point(s) written to {1}</value>
+  </data>
+  <data name="Msg_SaveError" xml:space="preserve">
+    <value>The profile could not be saved: {0}</value>
+  </data>
   <data name="Msg_ScanError" xml:space="preserve">
     <value>The scan failed: {0}</value>
   </data>
@@ -278,6 +284,9 @@
   <data name="Report_DefaultDescription" xml:space="preserve">
     <value>Description of the value at address {0} ({1}).</value>
   </data>
+  <data name="Report_FileFilter" xml:space="preserve">
+    <value>Mahys profile (*.xml)|*.xml|All files (*.*)|*.*</value>
+  </data>
   <data name="Report_Hint" xml:space="preserve">
     <value>Run a scan first, then tick the addresses to keep and choose how to read each of them.</value>
   </data>
@@ -289,6 +298,9 @@
   </data>
   <data name="Report_Save" xml:space="preserve">
     <value>Save profile as XML...</value>
+  </data>
+  <data name="Report_SaveTitle" xml:space="preserve">
+    <value>Save the profile</value>
   </data>
   <data name="Report_UncheckAll" xml:space="preserve">
     <value>Uncheck all</value>
