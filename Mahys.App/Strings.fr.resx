@@ -123,17 +123,29 @@
   <data name="About_License" xml:space="preserve">
     <value>Licence: MIT</value>
   </data>
+  <data name="Col_AtScan" xml:space="preserve">
+    <value>Valeur dans le profil</value>
+  </data>
   <data name="Col_Binary" xml:space="preserve">
     <value>Binaire</value>
   </data>
   <data name="Col_Description" xml:space="preserve">
     <value>Description</value>
   </data>
+  <data name="Col_Form" xml:space="preserve">
+    <value>Forme de lecture</value>
+  </data>
   <data name="Col_Interpretation" xml:space="preserve">
     <value>Interprétation</value>
   </data>
   <data name="Col_Keep" xml:space="preserve">
     <value>Garder</value>
+  </data>
+  <data name="Col_Status" xml:space="preserve">
+    <value>État</value>
+  </data>
+  <data name="Col_Type" xml:space="preserve">
+    <value>Type</value>
   </data>
   <data name="Comm_Baud" xml:space="preserve">
     <value>Vitesse (bauds)</value>
@@ -222,6 +234,9 @@
   <data name="Menu_View" xml:space="preserve">
     <value>Affichage</value>
   </data>
+  <data name="Msg_BadProfile" xml:space="preserve">
+    <value>Ce fichier n'est pas un profil Mahys valide : {0}</value>
+  </data>
   <data name="Msg_NoForm" xml:space="preserve">
     <value>Cochez au moins une forme de lecture.</value>
   </data>
@@ -269,6 +284,21 @@
   </data>
   <data name="Range_To" xml:space="preserve">
     <value>à</value>
+  </data>
+  <data name="Read_Banner" xml:space="preserve">
+    <value>Réglages de communication repris du profil. Choisissez le port COM, vérifiez-les, puis lisez.</value>
+  </data>
+  <data name="Read_Info" xml:space="preserve">
+    <value>{0} · {1} point(s) · scan du {2}</value>
+  </data>
+  <data name="Read_NoProfile" xml:space="preserve">
+    <value>Aucun profil chargé. Ouvrez-en un pour lire un appareil.</value>
+  </data>
+  <data name="Read_Open" xml:space="preserve">
+    <value>Ouvrir un profil…</value>
+  </data>
+  <data name="Read_OpenTitle" xml:space="preserve">
+    <value>Ouvrir un profil</value>
   </data>
   <data name="Report_Brand" xml:space="preserve">
     <value>Marque</value>

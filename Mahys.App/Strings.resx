@@ -123,17 +123,29 @@
   <data name="About_License" xml:space="preserve">
     <value>License: MIT</value>
   </data>
+  <data name="Col_AtScan" xml:space="preserve">
+    <value>Value from profile</value>
+  </data>
   <data name="Col_Binary" xml:space="preserve">
     <value>Binary</value>
   </data>
   <data name="Col_Description" xml:space="preserve">
     <value>Description</value>
   </data>
+  <data name="Col_Form" xml:space="preserve">
+    <value>Read form</value>
+  </data>
   <data name="Col_Interpretation" xml:space="preserve">
     <value>Interpretation</value>
   </data>
   <data name="Col_Keep" xml:space="preserve">
     <value>Keep</value>
+  </data>
+  <data name="Col_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Col_Type" xml:space="preserve">
+    <value>Type</value>
   </data>
   <data name="Comm_Baud" xml:space="preserve">
     <value>Baud rate</value>
@@ -227,6 +239,9 @@
   <data name="Menu_View" xml:space="preserve">
     <value>View</value>
   </data>
+  <data name="Msg_BadProfile" xml:space="preserve">
+    <value>This file is not a valid Mahys profile: {0}</value>
+  </data>
   <data name="Msg_NoForm" xml:space="preserve">
     <value>Tick at least one read form.</value>
   </data>
@@ -274,6 +289,21 @@
   </data>
   <data name="Range_To" xml:space="preserve">
     <value>to</value>
+  </data>
+  <data name="Read_Banner" xml:space="preserve">
+    <value>Communication settings loaded from the profile. Choose the COM port, check the settings, then read.</value>
+  </data>
+  <data name="Read_Info" xml:space="preserve">
+    <value>{0} · {1} point(s) · scanned {2}</value>
+  </data>
+  <data name="Read_NoProfile" xml:space="preserve">
+    <value>No profile loaded. Open one to read a device.</value>
+  </data>
+  <data name="Read_Open" xml:space="preserve">
+    <value>Open a profile…</value>
+  </data>
+  <data name="Read_OpenTitle" xml:space="preserve">
+    <value>Open a profile</value>
   </data>
   <data name="Report_Brand" xml:space="preserve">
     <value>Brand</value>

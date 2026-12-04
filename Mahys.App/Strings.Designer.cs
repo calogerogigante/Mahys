@@ -79,6 +79,15 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Value from profile.
+        /// </summary>
+        internal static string Col_AtScan {
+            get {
+                return ResourceManager.GetString("Col_AtScan", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Binary.
         /// </summary>
         internal static string Col_Binary {
@@ -97,6 +106,15 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Read form.
+        /// </summary>
+        internal static string Col_Form {
+            get {
+                return ResourceManager.GetString("Col_Form", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Interpretation.
         /// </summary>
         internal static string Col_Interpretation {
@@ -111,6 +129,24 @@ namespace Mahys.App {
         internal static string Col_Keep {
             get {
                 return ResourceManager.GetString("Col_Keep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Status.
+        /// </summary>
+        internal static string Col_Status {
+            get {
+                return ResourceManager.GetString("Col_Status", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Type.
+        /// </summary>
+        internal static string Col_Type {
+            get {
+                return ResourceManager.GetString("Col_Type", resourceCulture);
             }
         }
         
@@ -376,6 +412,15 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to This file is not a valid Mahys profile: {0}.
+        /// </summary>
+        internal static string Msg_BadProfile {
+            get {
+                return ResourceManager.GetString("Msg_BadProfile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Tick at least one read form..
         /// </summary>
         internal static string Msg_NoForm {
@@ -516,6 +561,51 @@ namespace Mahys.App {
         internal static string Ranges_Title {
             get {
                 return ResourceManager.GetString("Ranges_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Communication settings loaded from the profile. Choose the COM port, check the settings, then read..
+        /// </summary>
+        internal static string Read_Banner {
+            get {
+                return ResourceManager.GetString("Read_Banner", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} · {1} point(s) · scanned {2}.
+        /// </summary>
+        internal static string Read_Info {
+            get {
+                return ResourceManager.GetString("Read_Info", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No profile loaded. Open one to read a device..
+        /// </summary>
+        internal static string Read_NoProfile {
+            get {
+                return ResourceManager.GetString("Read_NoProfile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open a profile….
+        /// </summary>
+        internal static string Read_Open {
+            get {
+                return ResourceManager.GetString("Read_Open", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open a profile.
+        /// </summary>
+        internal static string Read_OpenTitle {
+            get {
+                return ResourceManager.GetString("Read_OpenTitle", resourceCulture);
             }
         }
         

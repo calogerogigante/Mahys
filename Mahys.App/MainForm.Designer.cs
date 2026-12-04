@@ -90,6 +90,7 @@
             this.panRanges = new System.Windows.Forms.Panel();
             this.tabReport = new System.Windows.Forms.TabPage();
             this.panReportTop = new System.Windows.Forms.Panel();
+            this.lblReportKept = new System.Windows.Forms.Label();
             this.btnUncheckAll = new System.Windows.Forms.Button();
             this.btnCheckAll = new System.Windows.Forms.Button();
             this.lblReportHint = new System.Windows.Forms.Label();
@@ -99,7 +100,10 @@
             this.txtBrand = new System.Windows.Forms.TextBox();
             this.lblBrand = new System.Windows.Forms.Label();
             this.tabRead = new System.Windows.Forms.TabPage();
-            this.lblReportKept = new System.Windows.Forms.Label();
+            this.panReadTop = new System.Windows.Forms.Panel();
+            this.btnOpenProfile = new System.Windows.Forms.Button();
+            this.lblProfileInfo = new System.Windows.Forms.Label();
+            this.lblReadBanner = new System.Windows.Forms.Label();
             this.mainMenu.SuspendLayout();
             this.panTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
@@ -115,6 +119,8 @@
             this.grpRanges.SuspendLayout();
             this.tabReport.SuspendLayout();
             this.panReportTop.SuspendLayout();
+            this.tabRead.SuspendLayout();
+            this.panReadTop.SuspendLayout();
             this.SuspendLayout();
             // 
             // mainMenu
@@ -748,6 +754,15 @@
             this.panReportTop.Size = new System.Drawing.Size(1260, 70);
             this.panReportTop.TabIndex = 0;
             // 
+            // lblReportKept
+            // 
+            this.lblReportKept.AutoSize = true;
+            this.lblReportKept.Location = new System.Drawing.Point(790, 42);
+            this.lblReportKept.Name = "lblReportKept";
+            this.lblReportKept.Size = new System.Drawing.Size(35, 13);
+            this.lblReportKept.TabIndex = 8;
+            this.lblReportKept.Text = "label1";
+            // 
             // btnUncheckAll
             // 
             this.btnUncheckAll.Location = new System.Drawing.Point(886, 7);
@@ -819,6 +834,7 @@
             // 
             // tabRead
             // 
+            this.tabRead.Controls.Add(this.panReadTop);
             this.tabRead.Location = new System.Drawing.Point(4, 26);
             this.tabRead.Name = "tabRead";
             this.tabRead.Padding = new System.Windows.Forms.Padding(3);
@@ -827,14 +843,43 @@
             this.tabRead.Text = "Read a device";
             this.tabRead.UseVisualStyleBackColor = true;
             // 
-            // lblReportKept
+            // panReadTop
             // 
-            this.lblReportKept.AutoSize = true;
-            this.lblReportKept.Location = new System.Drawing.Point(790, 42);
-            this.lblReportKept.Name = "lblReportKept";
-            this.lblReportKept.Size = new System.Drawing.Size(35, 13);
-            this.lblReportKept.TabIndex = 8;
-            this.lblReportKept.Text = "label1";
+            this.panReadTop.Controls.Add(this.lblReadBanner);
+            this.panReadTop.Controls.Add(this.lblProfileInfo);
+            this.panReadTop.Controls.Add(this.btnOpenProfile);
+            this.panReadTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panReadTop.Location = new System.Drawing.Point(3, 3);
+            this.panReadTop.Name = "panReadTop";
+            this.panReadTop.Size = new System.Drawing.Size(1260, 72);
+            this.panReadTop.TabIndex = 0;
+            // 
+            // btnOpenProfile
+            // 
+            this.btnOpenProfile.Location = new System.Drawing.Point(12, 8);
+            this.btnOpenProfile.Name = "btnOpenProfile";
+            this.btnOpenProfile.Size = new System.Drawing.Size(190, 28);
+            this.btnOpenProfile.TabIndex = 0;
+            this.btnOpenProfile.Text = "Ouvrir un profil";
+            this.btnOpenProfile.UseVisualStyleBackColor = true;
+            // 
+            // lblProfileInfo
+            // 
+            this.lblProfileInfo.Location = new System.Drawing.Point(220, 14);
+            this.lblProfileInfo.Name = "lblProfileInfo";
+            this.lblProfileInfo.Size = new System.Drawing.Size(760, 20);
+            this.lblProfileInfo.TabIndex = 1;
+            this.lblProfileInfo.Text = "label1";
+            // 
+            // lblReadBanner
+            // 
+            this.lblReadBanner.Location = new System.Drawing.Point(12, 44);
+            this.lblReadBanner.Name = "lblReadBanner";
+            this.lblReadBanner.Size = new System.Drawing.Size(968, 22);
+            this.lblReadBanner.TabIndex = 2;
+            this.lblReadBanner.Text = "label1";
+            this.lblReadBanner.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblReadBanner.Visible = false;
             // 
             // MainForm
             // 
@@ -870,6 +915,8 @@
             this.tabReport.ResumeLayout(false);
             this.panReportTop.ResumeLayout(false);
             this.panReportTop.PerformLayout();
+            this.tabRead.ResumeLayout(false);
+            this.panReadTop.ResumeLayout(false);
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -949,6 +996,10 @@
         private System.Windows.Forms.Button btnUncheckAll;
         private System.Windows.Forms.Button btnCheckAll;
         private System.Windows.Forms.Label lblReportKept;
+        private System.Windows.Forms.Panel panReadTop;
+        private System.Windows.Forms.Button btnOpenProfile;
+        private System.Windows.Forms.Label lblProfileInfo;
+        private System.Windows.Forms.Label lblReadBanner;
     }
 }
 

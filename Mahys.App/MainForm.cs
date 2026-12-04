@@ -49,6 +49,10 @@ namespace Mahys.App
         private ScanRangeSet lastRanges;
         private DateTime lastScanDate;
 
+        private ReadGrid readGrid;
+        private ScanProfile readProfile;
+        private string readFileName;
+
         public MainForm()
         {
             InitializeComponent();
@@ -56,6 +60,7 @@ namespace Mahys.App
             InitRanges();
             BuildFormTabs();
             BuildReportTab();
+            BuildReadTab();
 
             menuViewTableColor.Click += menuViewTableColor_Click;
             menuViewStripes.Click += menuViewStripes_Click;
@@ -154,6 +159,11 @@ namespace Mahys.App
             reportGrid.ApplyTexts();
 
             UpdateKeptLabel();
+
+            btnOpenProfile.Text = Strings.Read_Open;
+            lblReadBanner.Text = Strings.Read_Banner;
+            readGrid.ApplyTexts();
+            UpdateReadInfo();
         }
 
         private void ChangeLanguage(string cultureName)
@@ -590,6 +600,84 @@ namespace Mahys.App
                 name = "mahys-profile";
             }
             return name + ".xml";
+        }
+
+        private void BuildReadTab()
+        {
+            readGrid = new ReadGrid();
+            tabRead.Controls.Add(readGrid);
+            readGrid.BringToFront();
+            lblReadBanner.BackColor = Color.LightYellow;
+            lblReadBanner.Visible = false;
+            btnOpenProfile.Click += btnOpenProfile_Click;
+        }
+
+        private void btnOpenProfile_Click(object sender, EventArgs e)
+        {
+            using (OpenFileDialog dialog = new OpenFileDialog())
+            {
+                dialog.Title = Strings.Read_OpenTitle;
+                dialog.Filter = Strings.Report_FileFilter;
+                if (dialog.ShowDialog(this) != DialogResult.OK)
+                {
+                    return;
+                }
+
+                ScanProfile profile;
+                try
+                {
+                    profile = ProfileXmlReader.Load(dialog.FileName);
+                }
+                catch (Exception ex)
+                {
+                    ShowMessage(string.Format(Strings.Msg_BadProfile, ex.Message));
+                    return;
+                }
+
+                readProfile = profile;
+                readFileName = dialog.FileName;
+                ApplyDeviceToCommunication(profile.Device);
+                readGrid.Load(profile);
+                lblReadBanner.Visible = true;
+                UpdateReadInfo();
+            }
+        }
+
+        // Remplit le cadre Communication avec les réglages du profil (le port COM reste au choix de l'utilisateur).
+        private void ApplyDeviceToCommunication(DeviceInfo device)
+        {
+            nudSlaveId.Value = device.SlaveId;
+            SelectOrAdd(cmbBaud, device.BaudRate.ToString());
+            cmbParity.SelectedIndex = (device.Parity == "Odd") ? 1 : (device.Parity == "Even") ? 2 : 0;
+            cmbDataBits.SelectedItem = device.DataBits.ToString();
+            cmbStopBits.SelectedItem = (device.StopBits == "Two") ? "2" : "1";
+        }
+
+        private static void SelectOrAdd(ComboBox box, string text)
+        {
+            int index = box.Items.IndexOf(text);
+            if (index < 0)
+            {
+                index = box.Items.Add(text);
+            }
+            box.SelectedIndex = index;
+        }
+
+        private void UpdateReadInfo()
+        {
+            if (readProfile == null)
+            {
+                lblProfileInfo.Text = Strings.Read_NoProfile;
+                return;
+            }
+
+            string name = (readProfile.Device.Brand + " " + readProfile.Device.Model).Trim();
+            if (name.Length == 0)
+            {
+                name = Path.GetFileName(readFileName);
+            }
+            int count = readProfile.Reads.Sum(r => r.Points.Count);
+            lblProfileInfo.Text = string.Format(Strings.Read_Info, name, count, readProfile.ScanDate);
         }
 
         private void ResetFormTabs()
