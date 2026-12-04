@@ -538,6 +538,15 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} point(s) kept.
+        /// </summary>
+        internal static string Report_Kept {
+            get {
+                return ResourceManager.GetString("Report_Kept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Model.
         /// </summary>
         internal static string Report_Model {

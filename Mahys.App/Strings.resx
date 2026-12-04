@@ -281,6 +281,9 @@
   <data name="Report_Hint" xml:space="preserve">
     <value>Run a scan first, then tick the addresses to keep and choose how to read each of them.</value>
   </data>
+  <data name="Report_Kept" xml:space="preserve">
+    <value>{0} point(s) kept</value>
+  </data>
   <data name="Report_Model" xml:space="preserve">
     <value>Model</value>
   </data>

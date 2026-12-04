@@ -148,6 +148,8 @@ namespace Mahys.App
             btnSaveProfile.Text = Strings.Report_Save;
             lblReportHint.Text = Strings.Report_Hint;
             reportGrid.ApplyTexts();
+
+            UpdateKeptLabel();
         }
 
         private void ChangeLanguage(string cultureName)
@@ -489,6 +491,7 @@ namespace Mahys.App
             btnSaveProfile.Enabled = false;
             btnCheckAll.Click += btnCheckAll_Click;
             btnUncheckAll.Click += btnUncheckAll_Click;
+            reportGrid.KeptChanged += reportGrid_KeptChanged;
             UpdateReportButtons();
         }
 
@@ -507,6 +510,16 @@ namespace Mahys.App
             bool any = reportGrid.RowCount > 0;
             btnCheckAll.Enabled = any;
             btnUncheckAll.Enabled = any;
+        }
+
+        private void reportGrid_KeptChanged(object sender, EventArgs e)
+        {
+            UpdateKeptLabel();
+        }
+
+        private void UpdateKeptLabel()
+        {
+            lblReportKept.Text = string.Format(Strings.Report_Kept, reportGrid.KeptCount);
         }
 
         private void ResetFormTabs()

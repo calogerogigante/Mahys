@@ -90,6 +90,8 @@
             this.panRanges = new System.Windows.Forms.Panel();
             this.tabReport = new System.Windows.Forms.TabPage();
             this.panReportTop = new System.Windows.Forms.Panel();
+            this.btnUncheckAll = new System.Windows.Forms.Button();
+            this.btnCheckAll = new System.Windows.Forms.Button();
             this.lblReportHint = new System.Windows.Forms.Label();
             this.btnSaveProfile = new System.Windows.Forms.Button();
             this.txtModel = new System.Windows.Forms.TextBox();
@@ -97,8 +99,7 @@
             this.txtBrand = new System.Windows.Forms.TextBox();
             this.lblBrand = new System.Windows.Forms.Label();
             this.tabRead = new System.Windows.Forms.TabPage();
-            this.btnCheckAll = new System.Windows.Forms.Button();
-            this.btnUncheckAll = new System.Windows.Forms.Button();
+            this.lblReportKept = new System.Windows.Forms.Label();
             this.mainMenu.SuspendLayout();
             this.panTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
@@ -732,6 +733,7 @@
             // 
             // panReportTop
             // 
+            this.panReportTop.Controls.Add(this.lblReportKept);
             this.panReportTop.Controls.Add(this.btnUncheckAll);
             this.panReportTop.Controls.Add(this.btnCheckAll);
             this.panReportTop.Controls.Add(this.lblReportHint);
@@ -745,6 +747,24 @@
             this.panReportTop.Name = "panReportTop";
             this.panReportTop.Size = new System.Drawing.Size(1260, 70);
             this.panReportTop.TabIndex = 0;
+            // 
+            // btnUncheckAll
+            // 
+            this.btnUncheckAll.Location = new System.Drawing.Point(886, 7);
+            this.btnUncheckAll.Name = "btnUncheckAll";
+            this.btnUncheckAll.Size = new System.Drawing.Size(94, 23);
+            this.btnUncheckAll.TabIndex = 7;
+            this.btnUncheckAll.Text = "Tout décocher";
+            this.btnUncheckAll.UseVisualStyleBackColor = true;
+            // 
+            // btnCheckAll
+            // 
+            this.btnCheckAll.Location = new System.Drawing.Point(786, 7);
+            this.btnCheckAll.Name = "btnCheckAll";
+            this.btnCheckAll.Size = new System.Drawing.Size(94, 23);
+            this.btnCheckAll.TabIndex = 6;
+            this.btnCheckAll.Text = "Tout cocher";
+            this.btnCheckAll.UseVisualStyleBackColor = true;
             // 
             // lblReportHint
             // 
@@ -807,23 +827,14 @@
             this.tabRead.Text = "Read a device";
             this.tabRead.UseVisualStyleBackColor = true;
             // 
-            // btnCheckAll
+            // lblReportKept
             // 
-            this.btnCheckAll.Location = new System.Drawing.Point(786, 7);
-            this.btnCheckAll.Name = "btnCheckAll";
-            this.btnCheckAll.Size = new System.Drawing.Size(94, 23);
-            this.btnCheckAll.TabIndex = 6;
-            this.btnCheckAll.Text = "Tout cocher";
-            this.btnCheckAll.UseVisualStyleBackColor = true;
-            // 
-            // btnUncheckAll
-            // 
-            this.btnUncheckAll.Location = new System.Drawing.Point(886, 7);
-            this.btnUncheckAll.Name = "btnUncheckAll";
-            this.btnUncheckAll.Size = new System.Drawing.Size(94, 23);
-            this.btnUncheckAll.TabIndex = 7;
-            this.btnUncheckAll.Text = "Tout décocher";
-            this.btnUncheckAll.UseVisualStyleBackColor = true;
+            this.lblReportKept.AutoSize = true;
+            this.lblReportKept.Location = new System.Drawing.Point(790, 42);
+            this.lblReportKept.Name = "lblReportKept";
+            this.lblReportKept.Size = new System.Drawing.Size(35, 13);
+            this.lblReportKept.TabIndex = 8;
+            this.lblReportKept.Text = "label1";
             // 
             // MainForm
             // 
@@ -937,6 +948,7 @@
         private System.Windows.Forms.Button btnSaveProfile;
         private System.Windows.Forms.Button btnUncheckAll;
         private System.Windows.Forms.Button btnCheckAll;
+        private System.Windows.Forms.Label lblReportKept;
     }
 }
 

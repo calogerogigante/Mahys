@@ -1,5 +1,6 @@
 ﻿using Mahys.Core;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
@@ -59,6 +60,12 @@ namespace Mahys.App
         private WordOrder defaultOrder = WordOrder.HighWordFirst;
         private bool updating;
 
+        private int sortState;      // 0 = regroupé par fonction, 1 = adresse croissante, 2 = adresse décroissante
+        private bool bulk;          // vrai pendant un « Tout cocher / Tout décocher »
+
+        /// <summary>Levé quand le nombre de points gardés a pu changer.</summary>
+        public event EventHandler KeptChanged;
+
         // Les deux choix de la liste « Ordre des mots », avec un texte toujours dans la langue courante.
         private sealed class WordChoice
         {
@@ -107,6 +114,8 @@ namespace Mahys.App
             binary.DefaultCellStyle.Font = new Font("Consolas", 9F);
             AddTextColumn("colDescription", 150, 100, false, false);
 
+            Columns[ColAddress].SortMode = DataGridViewColumnSortMode.Programmatic;
+
             EditMode = DataGridViewEditMode.EditOnEnter;
             DataError += OnDataError;
         }
@@ -125,17 +134,28 @@ namespace Mahys.App
 
         public void Clear()
         {
+            ResetSort();
             Rows.Clear();
+            RaiseKeptChanged();
         }
 
         /// <summary>Coche ou décoche la case Garder de toutes les lignes.</summary>
         public void SetAllKept(bool kept)
         {
             EndEdit();
-            foreach (DataGridViewRow row in Rows)
+            bulk = true;
+            try
             {
-                row.Cells[ColKeep].Value = kept;
+                foreach (DataGridViewRow row in Rows)
+                {
+                    row.Cells[ColKeep].Value = kept;
+                }
             }
+            finally
+            {
+                bulk = false;
+            }
+            RaiseKeptChanged();
         }
 
         /// <summary>
@@ -145,6 +165,7 @@ namespace Mahys.App
         public void Load(ScanReport report, WordOrder defaultOrder_)
         {
             defaultOrder = defaultOrder_;
+            ResetSort();
             Rows.Clear();
             List<DataGridViewRow> newRows = new List<DataGridViewRow>();
 
@@ -177,6 +198,7 @@ namespace Mahys.App
             }
 
             Rows.AddRange(newRows.ToArray());
+            RaiseKeptChanged();
         }
 
         private DataGridViewRow CreateRow(ushort address, List<ReportOption> options)
@@ -219,8 +241,16 @@ namespace Mahys.App
         protected override void OnCellValueChanged(DataGridViewCellEventArgs e)
         {
             base.OnCellValueChanged(e);
-            if (!updating && e.RowIndex >= 0
-                && (e.ColumnIndex == ColKind || e.ColumnIndex == ColWordOrder))
+            if (bulk || e.RowIndex < 0)
+            {
+                return;
+            }
+
+            if (e.ColumnIndex == ColKeep)
+            {
+                RaiseKeptChanged();
+            }
+            else if (!updating && (e.ColumnIndex == ColKind || e.ColumnIndex == ColWordOrder))
             {
                 RefreshRow(Rows[e.RowIndex]);
             }
@@ -317,6 +347,108 @@ namespace Mahys.App
             finally
             {
                 updating = false;
+            }
+        }
+
+        /// <summary>Le nombre de lignes dont la case Garder est cochée.</summary>
+        public int KeptCount
+        {
+            get
+            {
+                int count = 0;
+                foreach (DataGridViewRow row in Rows)
+                {
+                    if ((row.Cells[ColKeep].Value as bool?) == true)
+                    {
+                        count++;
+                    }
+                }
+                return count;
+            }
+        }
+
+        private void RaiseKeptChanged()
+        {
+            EventHandler handler = KeptChanged;
+            if (handler != null)
+            {
+                handler(this, EventArgs.Empty);
+            }
+        }
+
+        // Un clic sur « Adresse » : regroupé par fonction -> adresse croissante -> adresse décroissante -> ...
+        protected override void OnColumnHeaderMouseClick(DataGridViewCellMouseEventArgs e)
+        {
+            base.OnColumnHeaderMouseClick(e);
+            if (e.ColumnIndex != ColAddress || Rows.Count == 0)
+            {
+                return;
+            }
+
+            EndEdit();
+            sortState = (sortState + 1) % 3;
+            ApplySort();
+        }
+
+        private void ApplySort()
+        {
+            switch (sortState)
+            {
+                case 1:
+                    Sort(new RowComparer(true, true));
+                    Columns[ColAddress].HeaderCell.SortGlyphDirection = SortOrder.Ascending;
+                    break;
+                case 2:
+                    Sort(new RowComparer(true, false));
+                    Columns[ColAddress].HeaderCell.SortGlyphDirection = SortOrder.Descending;
+                    break;
+                default:
+                    Sort(new RowComparer(false, true));
+                    Columns[ColAddress].HeaderCell.SortGlyphDirection = SortOrder.None;
+                    break;
+            }
+        }
+
+        private void ResetSort()
+        {
+            sortState = 0;
+            Columns[ColAddress].HeaderCell.SortGlyphDirection = SortOrder.None;
+        }
+
+        private static int AddressOf(DataGridViewRow row)
+        {
+            return ((List<ReportOption>)row.Tag)[0].Result.Address;
+        }
+
+        private static int FunctionOf(DataGridViewRow row)
+        {
+            return (int)((List<ReportOption>)row.Tag)[0].Form.Function;
+        }
+
+        // Compare deux lignes : par adresse (puis fonction), ou par fonction (puis adresse) pour l'ordre d'origine.
+        private sealed class RowComparer : IComparer
+        {
+            private readonly bool byAddress;
+            private readonly int sign;
+
+            public RowComparer(bool byAddress, bool ascending)
+            {
+                this.byAddress = byAddress;
+                sign = ascending ? 1 : -1;
+            }
+
+            public int Compare(object x, object y)
+            {
+                DataGridViewRow a = (DataGridViewRow)x;
+                DataGridViewRow b = (DataGridViewRow)y;
+                int byAddr = AddressOf(a).CompareTo(AddressOf(b));
+                int byFunc = FunctionOf(a).CompareTo(FunctionOf(b));
+
+                if (byAddress)
+                {
+                    return sign * (byAddr != 0 ? byAddr : byFunc);
+                }
+                return byFunc != 0 ? byFunc : byAddr;
             }
         }
 
