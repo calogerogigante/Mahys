@@ -1,5 +1,6 @@
 ﻿using System.Collections.Generic;
 using System.Windows.Forms;
+using System.Linq;
 using Mahys.Core;
 
 namespace Mahys.App
@@ -89,7 +90,9 @@ namespace Mahys.App
                 }
             }
 
-            Rows.AddRange(newRows.ToArray());
+            //Rows.AddRange(newRows.ToArray());
+            // Adresses croissantes (tri stable : à adresse égale, l'ordre du profil est conservé).
+            Rows.AddRange(newRows.OrderBy(r => ((ProfilePoint)r.Tag).Address).ToArray());
         }
 
         private void AddColumn(string name, int width, float fillWeight, bool alignRight)
