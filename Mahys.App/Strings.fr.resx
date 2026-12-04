@@ -289,7 +289,7 @@
     <value>Réglages de communication repris du profil. Choisissez le port COM, vérifiez-les, puis lisez.</value>
   </data>
   <data name="Read_Info" xml:space="preserve">
-    <value>{0} · {1} point(s) · scan du {2}</value>
+    <value>{0} point(s) · scan du {1}</value>
   </data>
   <data name="Read_NoProfile" xml:space="preserve">
     <value>Aucun profil chargé. Ouvrez-en un pour lire un appareil.</value>

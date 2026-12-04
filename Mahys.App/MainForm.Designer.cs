@@ -101,9 +101,10 @@
             this.lblBrand = new System.Windows.Forms.Label();
             this.tabRead = new System.Windows.Forms.TabPage();
             this.panReadTop = new System.Windows.Forms.Panel();
-            this.btnOpenProfile = new System.Windows.Forms.Button();
-            this.lblProfileInfo = new System.Windows.Forms.Label();
             this.lblReadBanner = new System.Windows.Forms.Label();
+            this.lblProfileInfo = new System.Windows.Forms.Label();
+            this.btnOpenProfile = new System.Windows.Forms.Button();
+            this.lblProfileName = new System.Windows.Forms.Label();
             this.mainMenu.SuspendLayout();
             this.panTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
@@ -845,6 +846,7 @@
             // 
             // panReadTop
             // 
+            this.panReadTop.Controls.Add(this.lblProfileName);
             this.panReadTop.Controls.Add(this.lblReadBanner);
             this.panReadTop.Controls.Add(this.lblProfileInfo);
             this.panReadTop.Controls.Add(this.btnOpenProfile);
@@ -853,23 +855,6 @@
             this.panReadTop.Name = "panReadTop";
             this.panReadTop.Size = new System.Drawing.Size(1260, 72);
             this.panReadTop.TabIndex = 0;
-            // 
-            // btnOpenProfile
-            // 
-            this.btnOpenProfile.Location = new System.Drawing.Point(12, 8);
-            this.btnOpenProfile.Name = "btnOpenProfile";
-            this.btnOpenProfile.Size = new System.Drawing.Size(190, 28);
-            this.btnOpenProfile.TabIndex = 0;
-            this.btnOpenProfile.Text = "Ouvrir un profil";
-            this.btnOpenProfile.UseVisualStyleBackColor = true;
-            // 
-            // lblProfileInfo
-            // 
-            this.lblProfileInfo.Location = new System.Drawing.Point(220, 14);
-            this.lblProfileInfo.Name = "lblProfileInfo";
-            this.lblProfileInfo.Size = new System.Drawing.Size(760, 20);
-            this.lblProfileInfo.TabIndex = 1;
-            this.lblProfileInfo.Text = "label1";
             // 
             // lblReadBanner
             // 
@@ -880,6 +865,34 @@
             this.lblReadBanner.Text = "label1";
             this.lblReadBanner.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblReadBanner.Visible = false;
+            // 
+            // lblProfileInfo
+            // 
+            this.lblProfileInfo.Location = new System.Drawing.Point(220, 14);
+            this.lblProfileInfo.Name = "lblProfileInfo";
+            this.lblProfileInfo.Size = new System.Drawing.Size(560, 20);
+            this.lblProfileInfo.TabIndex = 1;
+            this.lblProfileInfo.Text = "label1";
+            // 
+            // btnOpenProfile
+            // 
+            this.btnOpenProfile.Location = new System.Drawing.Point(12, 8);
+            this.btnOpenProfile.Name = "btnOpenProfile";
+            this.btnOpenProfile.Size = new System.Drawing.Size(190, 28);
+            this.btnOpenProfile.TabIndex = 0;
+            this.btnOpenProfile.Text = "Ouvrir un profil";
+            this.btnOpenProfile.UseVisualStyleBackColor = true;
+            // 
+            // lblProfileName
+            // 
+            this.lblProfileName.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblProfileName.AutoEllipsis = true;
+            this.lblProfileName.Location = new System.Drawing.Point(850, 14);
+            this.lblProfileName.Name = "lblProfileName";
+            this.lblProfileName.Size = new System.Drawing.Size(400, 24);
+            this.lblProfileName.TabIndex = 3;
+            this.lblProfileName.Text = "label1";
+            this.lblProfileName.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // MainForm
             // 
@@ -1000,6 +1013,7 @@
         private System.Windows.Forms.Button btnOpenProfile;
         private System.Windows.Forms.Label lblProfileInfo;
         private System.Windows.Forms.Label lblReadBanner;
+        private System.Windows.Forms.Label lblProfileName;
     }
 }
 

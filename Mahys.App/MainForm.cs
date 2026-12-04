@@ -610,6 +610,8 @@ namespace Mahys.App
             lblReadBanner.BackColor = Color.LightYellow;
             lblReadBanner.Visible = false;
             btnOpenProfile.Click += btnOpenProfile_Click;
+
+            lblProfileName.Font = new Font(lblProfileName.Font.FontFamily, lblProfileName.Font.Size + 1, FontStyle.Bold);
         }
 
         private void btnOpenProfile_Click(object sender, EventArgs e)
@@ -667,6 +669,7 @@ namespace Mahys.App
         {
             if (readProfile == null)
             {
+                lblProfileName.Text = "";
                 lblProfileInfo.Text = Strings.Read_NoProfile;
                 return;
             }
@@ -677,7 +680,9 @@ namespace Mahys.App
                 name = Path.GetFileName(readFileName);
             }
             int count = readProfile.Reads.Sum(r => r.Points.Count);
-            lblProfileInfo.Text = string.Format(Strings.Read_Info, name, count, readProfile.ScanDate);
+
+            lblProfileName.Text = name;
+            lblProfileInfo.Text = string.Format(Strings.Read_Info, count, readProfile.ScanDate);
         }
 
         private void ResetFormTabs()

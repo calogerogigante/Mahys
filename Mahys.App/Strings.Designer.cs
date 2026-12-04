@@ -574,7 +574,7 @@ namespace Mahys.App {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to {0} · {1} point(s) · scanned {2}.
+        ///   Looks up a localized string similar to {0} point(s) · scanned {1}.
         /// </summary>
         internal static string Read_Info {
             get {
