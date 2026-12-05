@@ -222,6 +222,9 @@
   <data name="Menu_Language" xml:space="preserve">
     <value>Langue</value>
   </data>
+  <data name="Menu_ReadColor" xml:space="preserve">
+    <value>Couleur du tableau de lecture...</value>
+  </data>
   <data name="Menu_ResetColors" xml:space="preserve">
     <value>Réinitialiser les couleurs des tableaux</value>
   </data>
@@ -229,7 +232,7 @@
     <value>Lignes alternées</value>
   </data>
   <data name="Menu_TableColor" xml:space="preserve">
-    <value>Couleur de fond des tableaux...</value>
+    <value>Couleur du tableau de scan...</value>
   </data>
   <data name="Menu_View" xml:space="preserve">
     <value>Affichage</value>

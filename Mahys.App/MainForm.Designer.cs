@@ -36,6 +36,7 @@
             this.menuLanguageFrench = new System.Windows.Forms.ToolStripMenuItem();
             this.menuView = new System.Windows.Forms.ToolStripMenuItem();
             this.menuViewTableColor = new System.Windows.Forms.ToolStripMenuItem();
+            this.menuViewReadColor = new System.Windows.Forms.ToolStripMenuItem();
             this.menuViewStripes = new System.Windows.Forms.ToolStripMenuItem();
             this.menuViewResetColors = new System.Windows.Forms.ToolStripMenuItem();
             this.menuHelp = new System.Windows.Forms.ToolStripMenuItem();
@@ -101,15 +102,15 @@
             this.lblBrand = new System.Windows.Forms.Label();
             this.tabRead = new System.Windows.Forms.TabPage();
             this.panReadTop = new System.Windows.Forms.Panel();
+            this.lblSeconds = new System.Windows.Forms.Label();
+            this.nudInterval = new System.Windows.Forms.NumericUpDown();
+            this.chkAutoRefresh = new System.Windows.Forms.CheckBox();
             this.btnReadStop = new System.Windows.Forms.Button();
             this.btnReadNow = new System.Windows.Forms.Button();
             this.lblProfileName = new System.Windows.Forms.Label();
             this.lblReadBanner = new System.Windows.Forms.Label();
             this.lblProfileInfo = new System.Windows.Forms.Label();
             this.btnOpenProfile = new System.Windows.Forms.Button();
-            this.chkAutoRefresh = new System.Windows.Forms.CheckBox();
-            this.nudInterval = new System.Windows.Forms.NumericUpDown();
-            this.lblSeconds = new System.Windows.Forms.Label();
             this.mainMenu.SuspendLayout();
             this.panTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
@@ -184,6 +185,7 @@
             // 
             this.menuView.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.menuViewTableColor,
+            this.menuViewReadColor,
             this.menuViewStripes,
             this.menuViewResetColors});
             this.menuView.Name = "menuView";
@@ -195,6 +197,12 @@
             this.menuViewTableColor.Name = "menuViewTableColor";
             this.menuViewTableColor.Size = new System.Drawing.Size(200, 22);
             this.menuViewTableColor.Text = "Table Background Color";
+            // 
+            // menuViewReadColor
+            // 
+            this.menuViewReadColor.Name = "menuViewReadColor";
+            this.menuViewReadColor.Size = new System.Drawing.Size(200, 22);
+            this.menuViewReadColor.Text = "Read Table Color";
             // 
             // menuViewStripes
             // 
@@ -867,6 +875,31 @@
             this.panReadTop.Size = new System.Drawing.Size(1260, 80);
             this.panReadTop.TabIndex = 0;
             // 
+            // lblSeconds
+            // 
+            this.lblSeconds.AutoSize = true;
+            this.lblSeconds.Location = new System.Drawing.Point(947, 49);
+            this.lblSeconds.Name = "lblSeconds";
+            this.lblSeconds.Size = new System.Drawing.Size(24, 13);
+            this.lblSeconds.TabIndex = 8;
+            this.lblSeconds.Text = "sec";
+            // 
+            // nudInterval
+            // 
+            this.nudInterval.Location = new System.Drawing.Point(882, 47);
+            this.nudInterval.Name = "nudInterval";
+            this.nudInterval.Size = new System.Drawing.Size(59, 20);
+            this.nudInterval.TabIndex = 7;
+            // 
+            // chkAutoRefresh
+            // 
+            this.chkAutoRefresh.Location = new System.Drawing.Point(726, 48);
+            this.chkAutoRefresh.Name = "chkAutoRefresh";
+            this.chkAutoRefresh.Size = new System.Drawing.Size(150, 17);
+            this.chkAutoRefresh.TabIndex = 6;
+            this.chkAutoRefresh.Text = "Rafraîchir toutes les";
+            this.chkAutoRefresh.UseVisualStyleBackColor = true;
+            // 
             // btnReadStop
             // 
             this.btnReadStop.Location = new System.Drawing.Point(1149, 41);
@@ -925,31 +958,6 @@
             this.btnOpenProfile.Text = "Ouvrir un profil";
             this.btnOpenProfile.UseVisualStyleBackColor = true;
             // 
-            // chkAutoRefresh
-            // 
-            this.chkAutoRefresh.Location = new System.Drawing.Point(726, 48);
-            this.chkAutoRefresh.Name = "chkAutoRefresh";
-            this.chkAutoRefresh.Size = new System.Drawing.Size(150, 17);
-            this.chkAutoRefresh.TabIndex = 6;
-            this.chkAutoRefresh.Text = "Rafraîchir toutes les";
-            this.chkAutoRefresh.UseVisualStyleBackColor = true;
-            // 
-            // nudInterval
-            // 
-            this.nudInterval.Location = new System.Drawing.Point(882, 47);
-            this.nudInterval.Name = "nudInterval";
-            this.nudInterval.Size = new System.Drawing.Size(59, 20);
-            this.nudInterval.TabIndex = 7;
-            // 
-            // lblSeconds
-            // 
-            this.lblSeconds.AutoSize = true;
-            this.lblSeconds.Location = new System.Drawing.Point(947, 49);
-            this.lblSeconds.Name = "lblSeconds";
-            this.lblSeconds.Size = new System.Drawing.Size(24, 13);
-            this.lblSeconds.TabIndex = 8;
-            this.lblSeconds.Text = "sec";
-            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -959,6 +967,7 @@
             this.Controls.Add(this.panTop);
             this.Controls.Add(this.mainMenu);
             this.MainMenuStrip = this.mainMenu;
+            this.MinimumSize = new System.Drawing.Size(1290, 850);
             this.Name = "MainForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Mahys - Modbus Adresses Hyper Scanner";
@@ -1077,6 +1086,7 @@
         private System.Windows.Forms.NumericUpDown nudInterval;
         private System.Windows.Forms.CheckBox chkAutoRefresh;
         private System.Windows.Forms.Label lblSeconds;
+        private System.Windows.Forms.ToolStripMenuItem menuViewReadColor;
     }
 }
 

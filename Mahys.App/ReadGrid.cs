@@ -64,6 +64,10 @@ namespace Mahys.App
             }
             Invalidate();
         }
+        public void ApplyColors(Color back, bool stripes)
+        {
+            TableColors.Apply(this, back, stripes);
+        }
 
         public void Clear()
         {

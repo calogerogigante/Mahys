@@ -58,5 +58,17 @@ namespace Mahys.App.Properties {
                 this["TableStripes"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string ReadTableBackColor {
+            get {
+                return ((string)(this["ReadTableBackColor"]));
+            }
+            set {
+                this["ReadTableBackColor"] = value;
+            }
+        }
     }
 }

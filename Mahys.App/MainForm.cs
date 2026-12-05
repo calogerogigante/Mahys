@@ -91,6 +91,7 @@ namespace Mahys.App
             menuFileExit.Click += menuFileExit_Click;
             menuHelpAbout.Click += menuHelpAbout_Click;
             menuHelpProject.Click += menuHelpProject_Click;
+            menuViewReadColor.Click += menuViewReadColor_Click;
             ApplyTableColors();
 
             radHighWord.CheckedChanged += radWordOrder_CheckedChanged;
@@ -167,6 +168,7 @@ namespace Mahys.App
 
             menuView.Text = Strings.Menu_View;
             menuViewTableColor.Text = Strings.Menu_TableColor;
+            menuViewReadColor.Text = Strings.Menu_ReadColor;
             menuViewStripes.Text = Strings.Menu_Stripes;
             menuViewResetColors.Text = Strings.Menu_ResetColors;
 
@@ -778,6 +780,7 @@ namespace Mahys.App
             await StartRead(false);
         }
 
+        //################################################################################################
         private async void chkAutoRefresh_CheckedChanged(object sender, EventArgs e)
         {
             if (settingAuto)
@@ -796,11 +799,13 @@ namespace Mahys.App
             }
         }
 
+        //################################################################################################
         private void nudInterval_ValueChanged(object sender, EventArgs e)
         {
             autoIntervalMs = (int)nudInterval.Value * 1000;
         }
 
+        //################################################################################################
         // Coche ou décoche la case sans déclencher son événement.
         private void SetAutoChecked(bool value)
         {
@@ -809,6 +814,7 @@ namespace Mahys.App
             settingAuto = false;
         }
 
+        //################################################################################################
         // Lit les points du profil : une fois, ou en boucle toutes les N secondes si repeat est vrai.
         private async Task StartRead(bool repeat)
         {
@@ -913,6 +919,7 @@ namespace Mahys.App
             lblScanStatus.Visible = true;
         }
 
+        //################################################################################################
         // Une salve de lecture est terminée : on met le tableau à jour (sur place, sans le vider).
         private void OnReadCycle(List<PointCheck> checks)
         {
@@ -1012,12 +1019,12 @@ namespace Mahys.App
         }
 
         //################################################################################################
-        private Color GetTableBackColor()
+        // Une couleur enregistrée au format "#RRGGBB", ou le défaut du programme si rien n'est enregistré.
+        private static Color ParseColor(string saved, Color fallback)
         {
-            string saved = Properties.Settings.Default.TableBackColor;
             if (string.IsNullOrEmpty(saved))
             {
-                return SystemColors.Window;
+                return fallback;
             }
             try
             {
@@ -1025,36 +1032,67 @@ namespace Mahys.App
             }
             catch (Exception)
             {
-                return SystemColors.Window;
+                return fallback;
             }
         }
 
         //################################################################################################
         private void ApplyTableColors()
         {
-            Color back = GetTableBackColor();
+            Color scanBack = ParseColor(Properties.Settings.Default.TableBackColor, TableColors.DefaultScanBack);
+            Color readBack = ParseColor(Properties.Settings.Default.ReadTableBackColor, TableColors.DefaultReadBack);
             bool stripes = Properties.Settings.Default.TableStripes;
+
             foreach (ResultGrid grid in grids.Values)
             {
-                grid.ApplyColors(back, stripes);
+                grid.ApplyColors(scanBack, stripes);
             }
+            readGrid.ApplyColors(readBack, stripes);
             menuViewStripes.Checked = stripes;
+        }
+
+        //################################################################################################
+        // Ouvre le sélecteur de couleur ; retourne null si l'utilisateur annule.
+        private Color? AskColor(Color current)
+        {
+            using (ColorDialog dialog = new ColorDialog())
+            {
+                dialog.Color = current;
+                dialog.FullOpen = true;
+                if (dialog.ShowDialog(this) == DialogResult.OK)
+                {
+                    return dialog.Color;
+                }
+            }
+            return null;
         }
 
         //################################################################################################
         private void menuViewTableColor_Click(object sender, EventArgs e)
         {
-            using (ColorDialog dialog = new ColorDialog())
+            Color current = ParseColor(Properties.Settings.Default.TableBackColor, TableColors.DefaultScanBack);
+            Color? chosen = AskColor(current);
+            if (chosen == null)
             {
-                dialog.Color = GetTableBackColor();
-                dialog.FullOpen = true;
-                if (dialog.ShowDialog(this) == DialogResult.OK)
-                {
-                    Properties.Settings.Default.TableBackColor = ColorTranslator.ToHtml(dialog.Color);
-                    Properties.Settings.Default.Save();
-                    ApplyTableColors();
-                }
+                return;
             }
+            Properties.Settings.Default.TableBackColor = ColorTranslator.ToHtml(chosen.Value);
+            Properties.Settings.Default.Save();
+            ApplyTableColors();
+        }
+
+        //################################################################################################
+        private void menuViewReadColor_Click(object sender, EventArgs e)
+        {
+            Color current = ParseColor(Properties.Settings.Default.ReadTableBackColor, TableColors.DefaultReadBack);
+            Color? chosen = AskColor(current);
+            if (chosen == null)
+            {
+                return;
+            }
+            Properties.Settings.Default.ReadTableBackColor = ColorTranslator.ToHtml(chosen.Value);
+            Properties.Settings.Default.Save();
+            ApplyTableColors();
         }
 
         //################################################################################################
@@ -1069,6 +1107,7 @@ namespace Mahys.App
         private void menuViewResetColors_Click(object sender, EventArgs e)
         {
             Properties.Settings.Default.TableBackColor = string.Empty;
+            Properties.Settings.Default.ReadTableBackColor = string.Empty;
             Properties.Settings.Default.TableStripes = false;
             Properties.Settings.Default.Save();
             ApplyTableColors();

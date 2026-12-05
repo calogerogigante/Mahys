@@ -227,6 +227,9 @@
     <value>Language</value>
     <comment>Language menu</comment>
   </data>
+  <data name="Menu_ReadColor" xml:space="preserve">
+    <value>Read table color...</value>
+  </data>
   <data name="Menu_ResetColors" xml:space="preserve">
     <value>Reset table colors</value>
   </data>
@@ -234,7 +237,7 @@
     <value>Alternate row shading</value>
   </data>
   <data name="Menu_TableColor" xml:space="preserve">
-    <value>Table background color...</value>
+    <value>Scan Table color...</value>
   </data>
   <data name="Menu_View" xml:space="preserve">
     <value>View</value>

@@ -376,6 +376,15 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Read table color....
+        /// </summary>
+        internal static string Menu_ReadColor {
+            get {
+                return ResourceManager.GetString("Menu_ReadColor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Reset table colors.
         /// </summary>
         internal static string Menu_ResetColors {
@@ -394,7 +403,7 @@ namespace Mahys.App {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Table background color....
+        ///   Looks up a localized string similar to Scan Table color....
         /// </summary>
         internal static string Menu_TableColor {
             get {
