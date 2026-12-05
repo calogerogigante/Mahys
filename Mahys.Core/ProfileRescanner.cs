@@ -11,7 +11,8 @@ namespace Mahys.Core
     /// </summary>
     public sealed class ProfileRescanner
     {
-        private const int ProgressEvery = 50;
+        //private const int ProgressEvery = 50;
+        private const int ProgressEvery = 1;
 
         private readonly ModbusProbe _probe;
 

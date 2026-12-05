@@ -12,6 +12,7 @@ using System.Globalization;
 using System.Threading;
 using System.Windows.Forms;
 using Mahys.Core;
+using System.Runtime.InteropServices;
 
 namespace Mahys.App
 {
@@ -53,6 +54,21 @@ namespace Mahys.App
         private ScanProfile readProfile;
         private string readFileName;
         private TabPage busyTab;
+
+        // La ProgressBar de Windows n'accepte que 3 couleurs : vert, rouge, jaune.
+        private const int PBM_SETSTATE = 0x0410;
+        private const int PBST_NORMAL = 1;
+        private const int PBST_PAUSED = 3;
+
+        [DllImport("user32.dll", CharSet = CharSet.Auto)]
+        private static extern IntPtr SendMessage(IntPtr hWnd, int msg, IntPtr wParam, IntPtr lParam);
+
+        // Vert pour un scan, jaune pour une lecture.
+        private void SetProgressColor(bool forRead)
+        {
+            SendMessage(progScan.Handle, PBM_SETSTATE,
+                        (IntPtr)(forRead ? PBST_PAUSED : PBST_NORMAL), IntPtr.Zero);
+        }
 
         //################################################################################################
         public MainForm()
@@ -386,6 +402,7 @@ namespace Mahys.App
             lastReport = null;
             UpdateGridNote();
 
+            SetProgressColor(false);
             busyTab = tabScan;
             SetScanning(true);
 
@@ -767,6 +784,7 @@ namespace Mahys.App
             progScan.Value = 0;
             lblScanStatus.Text = string.Empty;
             readGrid.ResetChecks();
+            SetProgressColor(true);
             busyTab = tabRead;
             SetScanning(true);
 
@@ -1027,7 +1045,14 @@ namespace Mahys.App
             grpForms.Enabled = !value;
             btnStart.Enabled = !value;
             btnStop.Enabled = value;
+            if (!value)
+            {
+                // Remise à zéro pendant que la barre est cachée : Windows anime les changements
+                // de valeur, et on ne veut pas voir la barre pleine redescendre au prochain départ.
+                progScan.Value = 0;
+            }
             progScan.Visible = value;
+
             lblScanStatus.Visible = value;
             UpdateReadButtons();
         }
