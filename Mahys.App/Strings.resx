@@ -302,6 +302,9 @@
   <data name="Range_To" xml:space="preserve">
     <value>to</value>
   </data>
+  <data name="Read_Auto" xml:space="preserve">
+    <value>Refresh every</value>
+  </data>
   <data name="Read_Banner" xml:space="preserve">
     <value>Communication settings loaded from the profile. Choose the COM port, check the settings, then read.</value>
   </data>
@@ -319,6 +322,9 @@
   </data>
   <data name="Read_OpenTitle" xml:space="preserve">
     <value>Open a profile</value>
+  </data>
+  <data name="Read_Seconds" xml:space="preserve">
+    <value>sec.</value>
   </data>
   <data name="Read_Stop" xml:space="preserve">
     <value>Stop</value>
@@ -364,6 +370,12 @@
   </data>
   <data name="Scan_Title" xml:space="preserve">
     <value>Scan</value>
+  </data>
+  <data name="Status_AutoDone" xml:space="preserve">
+    <value>Auto-refresh · last read at {0} · {1} responding, {2} missing, {3} anomaly(ies)</value>
+  </data>
+  <data name="Status_AutoStopped" xml:space="preserve">
+    <value>Auto-refresh stopped.</value>
   </data>
   <data name="Status_Done" xml:space="preserve">
     <value>Scan finished: {0} found.</value>

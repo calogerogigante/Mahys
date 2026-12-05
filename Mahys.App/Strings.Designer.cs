@@ -601,6 +601,15 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Refresh every.
+        /// </summary>
+        internal static string Read_Auto {
+            get {
+                return ResourceManager.GetString("Read_Auto", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Communication settings loaded from the profile. Choose the COM port, check the settings, then read..
         /// </summary>
         internal static string Read_Banner {
@@ -651,6 +660,15 @@ namespace Mahys.App {
         internal static string Read_OpenTitle {
             get {
                 return ResourceManager.GetString("Read_OpenTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to sec..
+        /// </summary>
+        internal static string Read_Seconds {
+            get {
+                return ResourceManager.GetString("Read_Seconds", resourceCulture);
             }
         }
         
@@ -786,6 +804,24 @@ namespace Mahys.App {
         internal static string Scan_Title {
             get {
                 return ResourceManager.GetString("Scan_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auto-refresh · last read at {0} · {1} responding, {2} missing, {3} anomaly(ies).
+        /// </summary>
+        internal static string Status_AutoDone {
+            get {
+                return ResourceManager.GetString("Status_AutoDone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Auto-refresh stopped..
+        /// </summary>
+        internal static string Status_AutoStopped {
+            get {
+                return ResourceManager.GetString("Status_AutoStopped", resourceCulture);
             }
         }
         

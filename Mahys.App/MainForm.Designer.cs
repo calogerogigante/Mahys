@@ -101,12 +101,15 @@
             this.lblBrand = new System.Windows.Forms.Label();
             this.tabRead = new System.Windows.Forms.TabPage();
             this.panReadTop = new System.Windows.Forms.Panel();
+            this.btnReadStop = new System.Windows.Forms.Button();
+            this.btnReadNow = new System.Windows.Forms.Button();
             this.lblProfileName = new System.Windows.Forms.Label();
             this.lblReadBanner = new System.Windows.Forms.Label();
             this.lblProfileInfo = new System.Windows.Forms.Label();
             this.btnOpenProfile = new System.Windows.Forms.Button();
-            this.btnReadNow = new System.Windows.Forms.Button();
-            this.btnReadStop = new System.Windows.Forms.Button();
+            this.chkAutoRefresh = new System.Windows.Forms.CheckBox();
+            this.nudInterval = new System.Windows.Forms.NumericUpDown();
+            this.lblSeconds = new System.Windows.Forms.Label();
             this.mainMenu.SuspendLayout();
             this.panTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
@@ -124,6 +127,7 @@
             this.panReportTop.SuspendLayout();
             this.tabRead.SuspendLayout();
             this.panReadTop.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudInterval)).BeginInit();
             this.SuspendLayout();
             // 
             // mainMenu
@@ -848,6 +852,9 @@
             // 
             // panReadTop
             // 
+            this.panReadTop.Controls.Add(this.lblSeconds);
+            this.panReadTop.Controls.Add(this.nudInterval);
+            this.panReadTop.Controls.Add(this.chkAutoRefresh);
             this.panReadTop.Controls.Add(this.btnReadStop);
             this.panReadTop.Controls.Add(this.btnReadNow);
             this.panReadTop.Controls.Add(this.lblProfileName);
@@ -857,8 +864,26 @@
             this.panReadTop.Dock = System.Windows.Forms.DockStyle.Top;
             this.panReadTop.Location = new System.Drawing.Point(3, 3);
             this.panReadTop.Name = "panReadTop";
-            this.panReadTop.Size = new System.Drawing.Size(1260, 72);
+            this.panReadTop.Size = new System.Drawing.Size(1260, 80);
             this.panReadTop.TabIndex = 0;
+            // 
+            // btnReadStop
+            // 
+            this.btnReadStop.Location = new System.Drawing.Point(1149, 41);
+            this.btnReadStop.Name = "btnReadStop";
+            this.btnReadStop.Size = new System.Drawing.Size(101, 23);
+            this.btnReadStop.TabIndex = 5;
+            this.btnReadStop.Text = "Arrêter";
+            this.btnReadStop.UseVisualStyleBackColor = true;
+            // 
+            // btnReadNow
+            // 
+            this.btnReadNow.Location = new System.Drawing.Point(1042, 41);
+            this.btnReadNow.Name = "btnReadNow";
+            this.btnReadNow.Size = new System.Drawing.Size(101, 23);
+            this.btnReadNow.TabIndex = 4;
+            this.btnReadNow.Text = "Lire maintenant";
+            this.btnReadNow.UseVisualStyleBackColor = true;
             // 
             // lblProfileName
             // 
@@ -870,12 +895,14 @@
             this.lblProfileName.TabIndex = 3;
             this.lblProfileName.Text = "label1";
             this.lblProfileName.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lblProfileName.Click += new System.EventHandler(this.lblProfileName_Click);
             // 
             // lblReadBanner
             // 
+            this.lblReadBanner.BackColor = System.Drawing.Color.Transparent;
             this.lblReadBanner.Location = new System.Drawing.Point(12, 44);
             this.lblReadBanner.Name = "lblReadBanner";
-            this.lblReadBanner.Size = new System.Drawing.Size(968, 22);
+            this.lblReadBanner.Size = new System.Drawing.Size(703, 22);
             this.lblReadBanner.TabIndex = 2;
             this.lblReadBanner.Text = "label1";
             this.lblReadBanner.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -898,23 +925,30 @@
             this.btnOpenProfile.Text = "Ouvrir un profil";
             this.btnOpenProfile.UseVisualStyleBackColor = true;
             // 
-            // btnReadNow
+            // chkAutoRefresh
             // 
-            this.btnReadNow.Location = new System.Drawing.Point(995, 41);
-            this.btnReadNow.Name = "btnReadNow";
-            this.btnReadNow.Size = new System.Drawing.Size(101, 23);
-            this.btnReadNow.TabIndex = 4;
-            this.btnReadNow.Text = "Lire maintenant";
-            this.btnReadNow.UseVisualStyleBackColor = true;
+            this.chkAutoRefresh.Location = new System.Drawing.Point(726, 48);
+            this.chkAutoRefresh.Name = "chkAutoRefresh";
+            this.chkAutoRefresh.Size = new System.Drawing.Size(150, 17);
+            this.chkAutoRefresh.TabIndex = 6;
+            this.chkAutoRefresh.Text = "Rafraîchir toutes les";
+            this.chkAutoRefresh.UseVisualStyleBackColor = true;
             // 
-            // btnReadStop
+            // nudInterval
             // 
-            this.btnReadStop.Location = new System.Drawing.Point(1102, 41);
-            this.btnReadStop.Name = "btnReadStop";
-            this.btnReadStop.Size = new System.Drawing.Size(101, 23);
-            this.btnReadStop.TabIndex = 5;
-            this.btnReadStop.Text = "Arrêter";
-            this.btnReadStop.UseVisualStyleBackColor = true;
+            this.nudInterval.Location = new System.Drawing.Point(882, 47);
+            this.nudInterval.Name = "nudInterval";
+            this.nudInterval.Size = new System.Drawing.Size(59, 20);
+            this.nudInterval.TabIndex = 7;
+            // 
+            // lblSeconds
+            // 
+            this.lblSeconds.AutoSize = true;
+            this.lblSeconds.Location = new System.Drawing.Point(947, 49);
+            this.lblSeconds.Name = "lblSeconds";
+            this.lblSeconds.Size = new System.Drawing.Size(24, 13);
+            this.lblSeconds.TabIndex = 8;
+            this.lblSeconds.Text = "sec";
             // 
             // MainForm
             // 
@@ -952,6 +986,8 @@
             this.panReportTop.PerformLayout();
             this.tabRead.ResumeLayout(false);
             this.panReadTop.ResumeLayout(false);
+            this.panReadTop.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudInterval)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1038,6 +1074,9 @@
         private System.Windows.Forms.Label lblProfileName;
         private System.Windows.Forms.Button btnReadStop;
         private System.Windows.Forms.Button btnReadNow;
+        private System.Windows.Forms.NumericUpDown nudInterval;
+        private System.Windows.Forms.CheckBox chkAutoRefresh;
+        private System.Windows.Forms.Label lblSeconds;
     }
 }
 

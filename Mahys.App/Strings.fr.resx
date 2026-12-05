@@ -297,6 +297,9 @@
   <data name="Range_To" xml:space="preserve">
     <value>à</value>
   </data>
+  <data name="Read_Auto" xml:space="preserve">
+    <value>Rafraîchir toutes les</value>
+  </data>
   <data name="Read_Banner" xml:space="preserve">
     <value>Réglages de communication repris du profil. Choisissez le port COM, vérifiez-les, puis lisez.</value>
   </data>
@@ -314,6 +317,9 @@
   </data>
   <data name="Read_OpenTitle" xml:space="preserve">
     <value>Ouvrir un profil</value>
+  </data>
+  <data name="Read_Seconds" xml:space="preserve">
+    <value>sec.</value>
   </data>
   <data name="Read_Stop" xml:space="preserve">
     <value>Arrêter</value>
@@ -359,6 +365,12 @@
   </data>
   <data name="Scan_Title" xml:space="preserve">
     <value>Scan</value>
+  </data>
+  <data name="Status_AutoDone" xml:space="preserve">
+    <value>Rafraîchissement auto · dernière lecture à {0} · {1} répondent, {2} absents, {3} anomalie(s)</value>
+  </data>
+  <data name="Status_AutoStopped" xml:space="preserve">
+    <value>Rafraîchissement automatique arrêté.</value>
   </data>
   <data name="Status_Done" xml:space="preserve">
     <value>Scan terminé : {0} trouvées.</value>

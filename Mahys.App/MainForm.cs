@@ -13,6 +13,7 @@ using System.Threading;
 using System.Windows.Forms;
 using Mahys.Core;
 using System.Runtime.InteropServices;
+using System.Diagnostics;
 
 namespace Mahys.App
 {
@@ -54,6 +55,10 @@ namespace Mahys.App
         private ScanProfile readProfile;
         private string readFileName;
         private TabPage busyTab;
+
+        private volatile int autoIntervalMs = 5000;
+        private bool autoRunning;
+        private bool settingAuto;
 
         // La ProgressBar de Windows n'accepte que 3 couleurs : vert, rouge, jaune.
         private const int PBM_SETSTATE = 0x0410;
@@ -181,6 +186,8 @@ namespace Mahys.App
 
             btnOpenProfile.Text = Strings.Read_Open;
             lblReadBanner.Text = Strings.Read_Banner;
+            chkAutoRefresh.Text = Strings.Read_Auto;
+            lblSeconds.Text = Strings.Read_Seconds;
             readGrid.ApplyTexts();
             btnReadNow.Text = Strings.Read_Now;
             btnReadStop.Text = Strings.Read_Stop;
@@ -671,6 +678,13 @@ namespace Mahys.App
             lblProfileName.Font = new Font(lblProfileName.Font.FontFamily, lblProfileName.Font.Size + 1, FontStyle.Bold);
             btnReadNow.Click += btnReadNow_Click;
             btnReadStop.Click += btnStop_Click;
+
+            nudInterval.Minimum = 1;
+            nudInterval.Maximum = 3600;
+            nudInterval.Value = 5;
+            autoIntervalMs = 5000;
+            nudInterval.ValueChanged += nudInterval_ValueChanged;
+            chkAutoRefresh.CheckedChanged += chkAutoRefresh_CheckedChanged;
         }
 
         //################################################################################################
@@ -755,19 +769,59 @@ namespace Mahys.App
             btnOpenProfile.Enabled = !scanning;
             btnReadNow.Enabled = !scanning && readProfile != null;
             btnReadStop.Enabled = scanning && busyTab == tabRead;
+            chkAutoRefresh.Enabled = readProfile != null && (!scanning || autoRunning);
         }
 
         //################################################################################################
         private async void btnReadNow_Click(object sender, EventArgs e)
         {
+            await StartRead(false);
+        }
+
+        private async void chkAutoRefresh_CheckedChanged(object sender, EventArgs e)
+        {
+            if (settingAuto)
+            {
+                return;
+            }
+
+            if (chkAutoRefresh.Checked)
+            {
+                await StartRead(true);
+            }
+            else if (scanCts != null)
+            {
+                // Décocher = arrêter (la lecture s'interrompt entre deux points).
+                scanCts.Cancel();
+            }
+        }
+
+        private void nudInterval_ValueChanged(object sender, EventArgs e)
+        {
+            autoIntervalMs = (int)nudInterval.Value * 1000;
+        }
+
+        // Coche ou décoche la case sans déclencher son événement.
+        private void SetAutoChecked(bool value)
+        {
+            settingAuto = true;
+            chkAutoRefresh.Checked = value;
+            settingAuto = false;
+        }
+
+        // Lit les points du profil : une fois, ou en boucle toutes les N secondes si repeat est vrai.
+        private async Task StartRead(bool repeat)
+        {
             if (readProfile == null)
             {
+                SetAutoChecked(false);
                 return;
             }
 
             string portName = cmbPort.Text;
             if (string.IsNullOrEmpty(portName))
             {
+                SetAutoChecked(false);
                 ShowMessage(Strings.Msg_NoPort);
                 return;
             }
@@ -779,6 +833,8 @@ namespace Mahys.App
             scanCts = new CancellationTokenSource();
             CancellationToken token = scanCts.Token;
             Progress<ScanProgress> progress = new Progress<ScanProgress>(OnReadProgress);
+            //Progress<List<PointCheck>> cycle = new Progress<List<PointCheck>>(OnReadCycle);
+            IProgress<List<PointCheck>> cycle = new Progress<List<PointCheck>>(OnReadCycle);
 
             progScan.Maximum = 1000;
             progScan.Value = 0;
@@ -786,6 +842,7 @@ namespace Mahys.App
             readGrid.ResetChecks();
             SetProgressColor(true);
             busyTab = tabRead;
+            autoRunning = repeat;
             SetScanning(true);
 
             List<PointCheck> checks = null;
@@ -798,7 +855,25 @@ namespace Mahys.App
                         SerialModbusConnection.Open(portName, device, ScanTimeoutMs))
                     {
                         ProfileRescanner rescanner = new ProfileRescanner(connection.CreateProbe(device.SlaveId));
-                        return rescanner.Rescan(profile, progress, token);
+
+                        while (true)
+                        {
+                            Stopwatch watch = Stopwatch.StartNew();
+                            List<PointCheck> last = rescanner.Rescan(profile, progress, token);
+                            cycle.Report(last);
+
+                            if (!repeat || token.IsCancellationRequested)
+                            {
+                                return last;
+                            }
+
+                            // On attend le reste de l'intervalle ; l'attente s'interrompt si on arrête.
+                            int wait = autoIntervalMs - (int)watch.ElapsedMilliseconds;
+                            if (wait > 0 && token.WaitHandle.WaitOne(wait))
+                            {
+                                return last;
+                            }
+                        }
                     }
                 });
             }
@@ -810,6 +885,8 @@ namespace Mahys.App
             bool stopped = token.IsCancellationRequested;
             scanCts.Dispose();
             scanCts = null;
+            autoRunning = false;
+            SetAutoChecked(false);
             SetScanning(false);
 
             if (error != null)
@@ -818,9 +895,11 @@ namespace Mahys.App
                 return;
             }
 
-            readGrid.ShowChecks(checks);
-
-            if (stopped)
+            if (repeat)
+            {
+                lblScanStatus.Text = Strings.Status_AutoStopped;
+            }
+            else if (stopped)
             {
                 lblScanStatus.Text = string.Format(Strings.Status_ReadStopped, checks.Count, total);
             }
@@ -832,6 +911,22 @@ namespace Mahys.App
                     checks.Count(c => c.Status == PointStatus.Anomaly));
             }
             lblScanStatus.Visible = true;
+        }
+
+        // Une salve de lecture est terminée : on met le tableau à jour (sur place, sans le vider).
+        private void OnReadCycle(List<PointCheck> checks)
+        {
+            readGrid.ShowChecks(checks);
+
+            if (autoRunning)
+            {
+                progScan.Value = 0;
+                lblScanStatus.Text = string.Format(Strings.Status_AutoDone,
+                    DateTime.Now.ToLongTimeString(),
+                    checks.Count(c => c.Status == PointStatus.Responds),
+                    checks.Count(c => c.Status == PointStatus.Missing),
+                    checks.Count(c => c.Status == PointStatus.Anomaly));
+            }
         }
 
         //################################################################################################
@@ -1055,6 +1150,12 @@ namespace Mahys.App
 
             lblScanStatus.Visible = value;
             UpdateReadButtons();
+        }
+
+        //################################################################################################
+        private void lblProfileName_Click(object sender, EventArgs e)
+        {
+
         }
         //################################################################################################
     }
