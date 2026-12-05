@@ -840,7 +840,7 @@ namespace Mahys.App
             progScan.Value = 0;
             lblScanStatus.Text = string.Empty;
             readGrid.ResetChecks();
-            SetProgressColor(true);
+            SetProgressColor(false);  // remise à false
             busyTab = tabRead;
             autoRunning = repeat;
             SetScanning(true);
