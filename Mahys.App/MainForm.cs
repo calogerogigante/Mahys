@@ -52,7 +52,9 @@ namespace Mahys.App
         private ReadGrid readGrid;
         private ScanProfile readProfile;
         private string readFileName;
+        private TabPage busyTab;
 
+        //################################################################################################
         public MainForm()
         {
             InitializeComponent();
@@ -93,6 +95,7 @@ namespace Mahys.App
             SetScanning(false);
         }
 
+        //################################################################################################
         private void ApplyTexts()
         {
             Text = Strings.MainForm_Title;
@@ -163,9 +166,12 @@ namespace Mahys.App
             btnOpenProfile.Text = Strings.Read_Open;
             lblReadBanner.Text = Strings.Read_Banner;
             readGrid.ApplyTexts();
+            btnReadNow.Text = Strings.Read_Now;
+            btnReadStop.Text = Strings.Read_Stop;
             UpdateReadInfo();
         }
 
+        //################################################################################################
         private void ChangeLanguage(string cultureName)
         {
             Thread.CurrentThread.CurrentUICulture = new CultureInfo(cultureName);
@@ -175,11 +181,14 @@ namespace Mahys.App
 
             ApplyTexts();
         }
+
+        //################################################################################################
         private void btnRefreshPorts_Click(object sender, EventArgs e)
         {
             RefreshPorts();
         }
 
+        //################################################################################################
         private void RefreshPorts()
         {
             string previous = cmbPort.Text;
@@ -211,6 +220,7 @@ namespace Mahys.App
             }
         }
 
+        //################################################################################################
         private void InitLinkSettings()
         {
             nudSlaveId.Minimum = 1;
@@ -227,6 +237,7 @@ namespace Mahys.App
             cmbStopBits.SelectedItem = "1";
         }
 
+        //################################################################################################
         private void FillParity()
         {
             int index = cmbParity.SelectedIndex;
@@ -239,16 +250,19 @@ namespace Mahys.App
             cmbParity.SelectedIndex = index;
         }
 
+        //################################################################################################
         private void InitRanges()
         {
             AddRangeRow();
         }
 
+        //################################################################################################
         private void btnAddRange_Click(object sender, EventArgs e)
         {
             AddRangeRow();
         }
 
+        //################################################################################################
         private void AddRangeRow()
         {
             if (rangeRows.Count >= MaxRanges)
@@ -264,6 +278,7 @@ namespace Mahys.App
             panRanges.ScrollControlIntoView(row);
         }
 
+        //################################################################################################
         private void RangeRow_RemoveClicked(object sender, EventArgs e)
         {
             RangeRow row = (RangeRow)sender;
@@ -273,6 +288,7 @@ namespace Mahys.App
             UpdateRangesLayout();
         }
 
+        //################################################################################################
         private void UpdateRangesLayout()
         {
             panRanges.AutoScrollPosition = new Point(0, 0);
@@ -284,6 +300,7 @@ namespace Mahys.App
             btnAddRange.Enabled = (rangeRows.Count < MaxRanges);
         }
 
+        //################################################################################################
         // "COM12" donne 12, pour trier COM2 avant COM10.
         private static int PortNumber(string name)
         {
@@ -295,26 +312,31 @@ namespace Mahys.App
             return int.MaxValue;
         }
 
+        //################################################################################################
         private void menuLanguageEnglish_Click(object sender, EventArgs e)
         {
             ChangeLanguage("en");
         }
 
+        //################################################################################################
         private void menuLanguageFrench_Click(object sender, EventArgs e)
         {
             ChangeLanguage("fr");
         }
 
+        //################################################################################################
         private void MainForm_Load(object sender, EventArgs e)
         {
 
         }
 
+        //################################################################################################
         private void grpCommunication_Enter(object sender, EventArgs e)
         {
 
         }
 
+        //################################################################################################
         private async void btnStart_Click(object sender, EventArgs e)
         {
             string portName = cmbPort.Text;
@@ -363,6 +385,8 @@ namespace Mahys.App
             UpdateReportButtons();
             lastReport = null;
             UpdateGridNote();
+
+            busyTab = tabScan;
             SetScanning(true);
 
             ScanReport report = null;
@@ -409,6 +433,7 @@ namespace Mahys.App
             lblScanStatus.Visible = true;
         }
 
+        //################################################################################################
         private void btnStop_Click(object sender, EventArgs e)
         {
             if (scanCts != null)
@@ -418,6 +443,7 @@ namespace Mahys.App
             }
         }
 
+        //################################################################################################
         private void OnScanProgress(ScanProgress p)
         {
             if (!scanning)
@@ -436,6 +462,7 @@ namespace Mahys.App
                 foundByForm.Values.Sum());
         }
 
+        //################################################################################################
         private DeviceInfo GetDeviceInfo()
         {
             DeviceInfo device = new DeviceInfo();
@@ -448,6 +475,7 @@ namespace Mahys.App
             return device;
         }
 
+        //################################################################################################
         private List<ReadForm> GetSelectedForms()
         {
             List<ReadForm> forms = new List<ReadForm>();
@@ -462,6 +490,7 @@ namespace Mahys.App
             return forms;
         }
 
+        //################################################################################################
         private static void AddFormIfChecked(List<ReadForm> forms, CheckBox box,
                                              ModbusFunction function, int count)
         {
@@ -471,6 +500,7 @@ namespace Mahys.App
             }
         }
 
+        //################################################################################################
         internal static string FormLabel(ReadForm form)
         {
             string text = "FC" + ((int)form.Function).ToString("D2");
@@ -481,6 +511,7 @@ namespace Mahys.App
             return text;
         }
 
+        //################################################################################################
         private void BuildFormTabs()
         {
             // Les titres des onglets sont en gras (police du TabControl),
@@ -500,6 +531,7 @@ namespace Mahys.App
             ResetFormTabs();
         }
 
+        //################################################################################################
         private void BuildReportTab()
         {
             reportGrid = new ReportGrid();
@@ -513,16 +545,19 @@ namespace Mahys.App
             UpdateReportButtons();
         }
 
+        //################################################################################################
         private void btnCheckAll_Click(object sender, EventArgs e)
         {
             reportGrid.SetAllKept(true);
         }
 
+        //################################################################################################
         private void btnUncheckAll_Click(object sender, EventArgs e)
         {
             reportGrid.SetAllKept(false);
         }
 
+        //################################################################################################
         private void UpdateReportButtons()
         {
             bool any = reportGrid.RowCount > 0;
@@ -531,17 +566,20 @@ namespace Mahys.App
             btnSaveProfile.Enabled = (lastReport != null && reportGrid.KeptCount > 0);
         }
 
+        //################################################################################################
         private void reportGrid_KeptChanged(object sender, EventArgs e)
         {
             UpdateKeptLabel();
             UpdateReportButtons();
         }
 
+        //################################################################################################
         private void UpdateKeptLabel()
         {
             lblReportKept.Text = string.Format(Strings.Report_Kept, reportGrid.KeptCount);
         }
 
+        //################################################################################################
         private void btnSaveProfile_Click(object sender, EventArgs e)
         {
             if (lastReport == null || reportGrid.KeptCount == 0)
@@ -588,6 +626,7 @@ namespace Mahys.App
             }
         }
 
+        //################################################################################################
         private string SuggestProfileName()
         {
             string name = (txtBrand.Text.Trim() + "_" + txtModel.Text.Trim()).Trim('_').Replace(' ', '_');
@@ -602,6 +641,7 @@ namespace Mahys.App
             return name + ".xml";
         }
 
+        //################################################################################################
         private void BuildReadTab()
         {
             readGrid = new ReadGrid();
@@ -612,8 +652,11 @@ namespace Mahys.App
             btnOpenProfile.Click += btnOpenProfile_Click;
 
             lblProfileName.Font = new Font(lblProfileName.Font.FontFamily, lblProfileName.Font.Size + 1, FontStyle.Bold);
+            btnReadNow.Click += btnReadNow_Click;
+            btnReadStop.Click += btnStop_Click;
         }
 
+        //################################################################################################
         private void btnOpenProfile_Click(object sender, EventArgs e)
         {
             using (OpenFileDialog dialog = new OpenFileDialog())
@@ -640,11 +683,13 @@ namespace Mahys.App
                 readFileName = dialog.FileName;
                 ApplyDeviceToCommunication(profile.Device);
                 readGrid.Load(profile);
+                UpdateReadButtons();
                 lblReadBanner.Visible = true;
                 UpdateReadInfo();
             }
         }
 
+        //################################################################################################
         // Remplit le cadre Communication avec les réglages du profil (le port COM reste au choix de l'utilisateur).
         private void ApplyDeviceToCommunication(DeviceInfo device)
         {
@@ -655,6 +700,7 @@ namespace Mahys.App
             cmbStopBits.SelectedItem = (device.StopBits == "Two") ? "2" : "1";
         }
 
+        //################################################################################################
         private static void SelectOrAdd(ComboBox box, string text)
         {
             int index = box.Items.IndexOf(text);
@@ -665,6 +711,7 @@ namespace Mahys.App
             box.SelectedIndex = index;
         }
 
+        //################################################################################################
         private void UpdateReadInfo()
         {
             if (readProfile == null)
@@ -685,6 +732,103 @@ namespace Mahys.App
             lblProfileInfo.Text = string.Format(Strings.Read_Info, count, readProfile.ScanDate);
         }
 
+        //################################################################################################
+        private void UpdateReadButtons()
+        {
+            btnOpenProfile.Enabled = !scanning;
+            btnReadNow.Enabled = !scanning && readProfile != null;
+            btnReadStop.Enabled = scanning && busyTab == tabRead;
+        }
+
+        //################################################################################################
+        private async void btnReadNow_Click(object sender, EventArgs e)
+        {
+            if (readProfile == null)
+            {
+                return;
+            }
+
+            string portName = cmbPort.Text;
+            if (string.IsNullOrEmpty(portName))
+            {
+                ShowMessage(Strings.Msg_NoPort);
+                return;
+            }
+
+            ScanProfile profile = readProfile;
+            DeviceInfo device = GetDeviceInfo();
+            int total = profile.Reads.Sum(r => r.Points.Count);
+
+            scanCts = new CancellationTokenSource();
+            CancellationToken token = scanCts.Token;
+            Progress<ScanProgress> progress = new Progress<ScanProgress>(OnReadProgress);
+
+            progScan.Maximum = 1000;
+            progScan.Value = 0;
+            lblScanStatus.Text = string.Empty;
+            readGrid.ResetChecks();
+            busyTab = tabRead;
+            SetScanning(true);
+
+            List<PointCheck> checks = null;
+            string error = null;
+            try
+            {
+                checks = await Task.Run(() =>
+                {
+                    using (SerialModbusConnection connection =
+                        SerialModbusConnection.Open(portName, device, ScanTimeoutMs))
+                    {
+                        ProfileRescanner rescanner = new ProfileRescanner(connection.CreateProbe(device.SlaveId));
+                        return rescanner.Rescan(profile, progress, token);
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                error = ex.Message;
+            }
+
+            bool stopped = token.IsCancellationRequested;
+            scanCts.Dispose();
+            scanCts = null;
+            SetScanning(false);
+
+            if (error != null)
+            {
+                ShowMessage(string.Format(Strings.Msg_ReadError, error));
+                return;
+            }
+
+            readGrid.ShowChecks(checks);
+
+            if (stopped)
+            {
+                lblScanStatus.Text = string.Format(Strings.Status_ReadStopped, checks.Count, total);
+            }
+            else
+            {
+                lblScanStatus.Text = string.Format(Strings.Status_ReadDone,
+                    checks.Count(c => c.Status == PointStatus.Responds),
+                    checks.Count(c => c.Status == PointStatus.Missing),
+                    checks.Count(c => c.Status == PointStatus.Anomaly));
+            }
+            lblScanStatus.Visible = true;
+        }
+
+        //################################################################################################
+        private void OnReadProgress(ScanProgress p)
+        {
+            if (!scanning)
+            {
+                return;
+            }
+
+            progScan.Value = Math.Min(progScan.Maximum, p.Done * progScan.Maximum / Math.Max(1, p.Total));
+            lblScanStatus.Text = string.Format(Strings.Status_ReadProgress, p.Done, p.Total, p.Found);
+        }
+
+        //################################################################################################
         private void ResetFormTabs()
         {
             for (int i = 0; i < AllForms.Length; i++)
@@ -693,6 +837,7 @@ namespace Mahys.App
             }
         }
 
+        //################################################################################################
         private void UpdateFormTabs(ScanReport report)
         {
             for (int i = 0; i < AllForms.Length; i++)
@@ -703,6 +848,7 @@ namespace Mahys.App
             }
         }
 
+        //################################################################################################
         private void FillGrids(ScanReport report)
         {
             foreach (ReadForm form in AllForms)
@@ -718,6 +864,7 @@ namespace Mahys.App
             }
         }
 
+        //################################################################################################
         private void radWordOrder_CheckedChanged(object sender, EventArgs e)
         {
             WordOrder order = radHighWord.Checked ? WordOrder.HighWordFirst : WordOrder.LowWordFirst;
@@ -727,11 +874,13 @@ namespace Mahys.App
             }
         }
 
+        //################################################################################################
         private void tabForms_SelectedIndexChanged(object sender, EventArgs e)
         {
             UpdateGridNote();
         }
 
+        //################################################################################################
         private void UpdateGridNote()
         {
             if (lastReport == null || tabForms.SelectedIndex < 0)
@@ -749,6 +898,7 @@ namespace Mahys.App
             lblGridNote.Text = text;
         }
 
+        //################################################################################################
         private Color GetTableBackColor()
         {
             string saved = Properties.Settings.Default.TableBackColor;
@@ -766,6 +916,7 @@ namespace Mahys.App
             }
         }
 
+        //################################################################################################
         private void ApplyTableColors()
         {
             Color back = GetTableBackColor();
@@ -777,6 +928,7 @@ namespace Mahys.App
             menuViewStripes.Checked = stripes;
         }
 
+        //################################################################################################
         private void menuViewTableColor_Click(object sender, EventArgs e)
         {
             using (ColorDialog dialog = new ColorDialog())
@@ -792,6 +944,7 @@ namespace Mahys.App
             }
         }
 
+        //################################################################################################
         private void menuViewStripes_Click(object sender, EventArgs e)
         {
             Properties.Settings.Default.TableStripes = !Properties.Settings.Default.TableStripes;
@@ -799,6 +952,7 @@ namespace Mahys.App
             ApplyTableColors();
         }
 
+        //################################################################################################
         private void menuViewResetColors_Click(object sender, EventArgs e)
         {
             Properties.Settings.Default.TableBackColor = string.Empty;
@@ -807,11 +961,13 @@ namespace Mahys.App
             ApplyTableColors();
         }
 
+        //################################################################################################
         private void menuFileExit_Click(object sender, EventArgs e)
         {
             Close();
         }
 
+        //################################################################################################
         private void menuHelpAbout_Click(object sender, EventArgs e)
         {
             string text = "Mahys " + Application.ProductVersion + Environment.NewLine
@@ -822,6 +978,7 @@ namespace Mahys.App
             ShowMessage(text);
         }
 
+        //################################################################################################
         private void menuHelpProject_Click(object sender, EventArgs e)
         {
             try
@@ -834,11 +991,13 @@ namespace Mahys.App
             }
         }
 
+        //################################################################################################
         private void ShowMessage(string text)
         {
             MessageBox.Show(this, text, Strings.MainForm_Title, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
+        //################################################################################################
         protected override void OnFormClosing(FormClosingEventArgs e)
         {
             if (scanning)
@@ -850,14 +1009,16 @@ namespace Mahys.App
             base.OnFormClosing(e);
         }
 
+        //################################################################################################
         private void tabMain_Selecting(object sender, TabControlCancelEventArgs e)
         {
-            if (scanning && e.TabPage != tabScan)
+            if (scanning && e.TabPage != busyTab)
             {
                 e.Cancel = true;
             }
         }
 
+        //################################################################################################
         private void SetScanning(bool value)
         {
             scanning = value;
@@ -868,6 +1029,8 @@ namespace Mahys.App
             btnStop.Enabled = value;
             progScan.Visible = value;
             lblScanStatus.Visible = value;
+            UpdateReadButtons();
         }
+        //################################################################################################
     }
 }

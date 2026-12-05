@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
-using System.Windows.Forms;
+using System.Drawing;
 using System.Linq;
+using System.Windows.Forms;
 using Mahys.Core;
 
 namespace Mahys.App
@@ -18,9 +19,13 @@ namespace Mahys.App
         private const int ColAtScan = 5;
         private const int ColDescription = 6;
 
-        // Retrouver la ligne d'un point du profil (utile quand on affichera les lectures).
+        // Retrouver la ligne d'un point du profil.
         private readonly Dictionary<ProfilePoint, DataGridViewRow> rowsByPoint
             = new Dictionary<ProfilePoint, DataGridViewRow>();
+
+        // Le dernier contrôle fait sur chaque point (vide tant qu'on n'a pas lu).
+        private readonly Dictionary<ProfilePoint, PointCheck> checksByPoint
+            = new Dictionary<ProfilePoint, PointCheck>();
 
         public ReadGrid()
         {
@@ -31,7 +36,7 @@ namespace Mahys.App
             AllowUserToResizeRows = false;
             RowHeadersVisible = false;
             SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            BackgroundColor = System.Drawing.SystemColors.Window;
+            BackgroundColor = SystemColors.Window;
             BorderStyle = BorderStyle.None;
 
             AddColumn("colStatus", 110, 0, false);
@@ -52,6 +57,11 @@ namespace Mahys.App
             Columns["colValue"].HeaderText = Strings.Grid_Value;
             Columns["colAtScan"].HeaderText = Strings.Col_AtScan;
             Columns["colDescription"].HeaderText = Strings.Col_Description;
+
+            foreach (DataGridViewRow row in Rows)
+            {
+                RefreshRow(row);
+            }
             Invalidate();
         }
 
@@ -59,9 +69,10 @@ namespace Mahys.App
         {
             Rows.Clear();
             rowsByPoint.Clear();
+            checksByPoint.Clear();
         }
 
-        /// <summary>Remplit le tableau avec les points d'un profil (sans lecture : valeur vide).</summary>
+        /// <summary>Remplit le tableau avec les points d'un profil (sans lecture : état et valeur vides).</summary>
         public void Load(ScanProfile profile)
         {
             Clear();
@@ -75,11 +86,8 @@ namespace Mahys.App
                     row.CreateCells(this);
                     row.Tag = point;
 
-                    row.Cells[ColStatus].Value = ValueFormatter.Dash;
                     row.Cells[ColAddress].Value = point.Address.ToString();
                     row.Cells[ColForm].Value = MainForm.FormLabel(read.Form);
-                    row.Cells[ColKind].Value = ReportOption.KindText(point.Kind);
-                    row.Cells[ColValue].Value = "";
                     row.Cells[ColAtScan].Value = (point.Values.Length == 0)
                         ? ValueFormatter.Dash
                         : ValueFormatter.Format(point.Kind, point.Values, point.WordOrder);
@@ -90,9 +98,76 @@ namespace Mahys.App
                 }
             }
 
-            //Rows.AddRange(newRows.ToArray());
             // Adresses croissantes (tri stable : à adresse égale, l'ordre du profil est conservé).
             Rows.AddRange(newRows.OrderBy(r => ((ProfilePoint)r.Tag).Address).ToArray());
+
+            foreach (DataGridViewRow row in Rows)
+            {
+                RefreshRow(row);
+            }
+        }
+
+        /// <summary>Efface les résultats de lecture (les points du profil restent affichés).</summary>
+        public void ResetChecks()
+        {
+            checksByPoint.Clear();
+            foreach (DataGridViewRow row in Rows)
+            {
+                RefreshRow(row);
+            }
+        }
+
+        /// <summary>Affiche les contrôles faits par la lecture.</summary>
+        public void ShowChecks(IEnumerable<PointCheck> checks)
+        {
+            foreach (PointCheck check in checks)
+            {
+                checksByPoint[check.Expected] = check;
+
+                DataGridViewRow row;
+                if (rowsByPoint.TryGetValue(check.Expected, out row))
+                {
+                    RefreshRow(row);
+                }
+            }
+        }
+
+        // Recalcule les cellules qui dépendent de la langue ou de la lecture : type, état, valeur.
+        private void RefreshRow(DataGridViewRow row)
+        {
+            ProfilePoint point = (ProfilePoint)row.Tag;
+            row.Cells[ColKind].Value = ReportOption.KindText(point.Kind);
+
+            PointCheck check;
+            if (!checksByPoint.TryGetValue(point, out check))
+            {
+                row.Cells[ColStatus].Value = ValueFormatter.Dash;
+                row.Cells[ColStatus].Style.ForeColor = Color.Empty;
+                row.Cells[ColValue].Value = "";
+                return;
+            }
+
+            switch (check.Status)
+            {
+                case PointStatus.Responds:
+                    row.Cells[ColStatus].Value = Strings.Point_Responds;
+                    row.Cells[ColStatus].Style.ForeColor = Color.Empty;
+                    row.Cells[ColValue].Value = ValueFormatter.Format(
+                        point.Kind, check.Result.Values.ToArray(), point.WordOrder);
+                    break;
+
+                case PointStatus.Missing:
+                    row.Cells[ColStatus].Value = Strings.Point_Missing;
+                    row.Cells[ColStatus].Style.ForeColor = Color.Gray;
+                    row.Cells[ColValue].Value = ValueFormatter.Dash;
+                    break;
+
+                default:
+                    row.Cells[ColStatus].Value = Strings.Point_Anomaly;
+                    row.Cells[ColStatus].Style.ForeColor = Color.Firebrick;
+                    row.Cells[ColValue].Value = ValueFormatter.Dash;
+                    break;
+            }
         }
 
         private void AddColumn(string name, int width, float fillWeight, bool alignRight)

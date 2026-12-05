@@ -246,6 +246,9 @@
   <data name="Msg_NoRange" xml:space="preserve">
     <value>Cochez au moins une plage d'adresses.</value>
   </data>
+  <data name="Msg_ReadError" xml:space="preserve">
+    <value>Erreur pendant la lecture : {0}</value>
+  </data>
   <data name="Msg_Saved" xml:space="preserve">
     <value>Profil enregistré : {0} point(s) écrit(s) dans {1}</value>
   </data>
@@ -273,6 +276,15 @@
   <data name="Parity_Odd" xml:space="preserve">
     <value>Impaire</value>
   </data>
+  <data name="Point_Anomaly" xml:space="preserve">
+    <value>Anomalie</value>
+  </data>
+  <data name="Point_Missing" xml:space="preserve">
+    <value>Absent</value>
+  </data>
+  <data name="Point_Responds" xml:space="preserve">
+    <value>Répond</value>
+  </data>
   <data name="Ranges_Title" xml:space="preserve">
     <value>Plages d'adresses</value>
   </data>
@@ -294,11 +306,17 @@
   <data name="Read_NoProfile" xml:space="preserve">
     <value>Aucun profil chargé. Ouvrez-en un pour lire un appareil.</value>
   </data>
+  <data name="Read_Now" xml:space="preserve">
+    <value>Lire maintenant</value>
+  </data>
   <data name="Read_Open" xml:space="preserve">
     <value>Ouvrir un profil…</value>
   </data>
   <data name="Read_OpenTitle" xml:space="preserve">
     <value>Ouvrir un profil</value>
+  </data>
+  <data name="Read_Stop" xml:space="preserve">
+    <value>Arrêter</value>
   </data>
   <data name="Report_Brand" xml:space="preserve">
     <value>Marque</value>
@@ -347,6 +365,15 @@
   </data>
   <data name="Status_Progress" xml:space="preserve">
     <value>Forme {0} sur {1} · {2} · {3:N0} / {4:N0} adresses · {5} trouvées</value>
+  </data>
+  <data name="Status_ReadDone" xml:space="preserve">
+    <value>Lecture terminée : {0} répondent, {1} absents, {2} anomalie(s)</value>
+  </data>
+  <data name="Status_ReadProgress" xml:space="preserve">
+    <value>Lecture… {0} / {1} point(s) · {2} répondent</value>
+  </data>
+  <data name="Status_ReadStopped" xml:space="preserve">
+    <value>Lecture arrêtée : {0} point(s) lus sur {1}</value>
   </data>
   <data name="Status_Stopped" xml:space="preserve">
     <value>Scan arrêté : {0} trouvées jusque-là.</value>

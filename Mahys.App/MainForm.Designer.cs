@@ -101,10 +101,12 @@
             this.lblBrand = new System.Windows.Forms.Label();
             this.tabRead = new System.Windows.Forms.TabPage();
             this.panReadTop = new System.Windows.Forms.Panel();
+            this.lblProfileName = new System.Windows.Forms.Label();
             this.lblReadBanner = new System.Windows.Forms.Label();
             this.lblProfileInfo = new System.Windows.Forms.Label();
             this.btnOpenProfile = new System.Windows.Forms.Button();
-            this.lblProfileName = new System.Windows.Forms.Label();
+            this.btnReadNow = new System.Windows.Forms.Button();
+            this.btnReadStop = new System.Windows.Forms.Button();
             this.mainMenu.SuspendLayout();
             this.panTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
@@ -846,6 +848,8 @@
             // 
             // panReadTop
             // 
+            this.panReadTop.Controls.Add(this.btnReadStop);
+            this.panReadTop.Controls.Add(this.btnReadNow);
             this.panReadTop.Controls.Add(this.lblProfileName);
             this.panReadTop.Controls.Add(this.lblReadBanner);
             this.panReadTop.Controls.Add(this.lblProfileInfo);
@@ -855,6 +859,17 @@
             this.panReadTop.Name = "panReadTop";
             this.panReadTop.Size = new System.Drawing.Size(1260, 72);
             this.panReadTop.TabIndex = 0;
+            // 
+            // lblProfileName
+            // 
+            this.lblProfileName.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblProfileName.AutoEllipsis = true;
+            this.lblProfileName.Location = new System.Drawing.Point(850, 14);
+            this.lblProfileName.Name = "lblProfileName";
+            this.lblProfileName.Size = new System.Drawing.Size(400, 24);
+            this.lblProfileName.TabIndex = 3;
+            this.lblProfileName.Text = "label1";
+            this.lblProfileName.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
             // 
             // lblReadBanner
             // 
@@ -883,16 +898,23 @@
             this.btnOpenProfile.Text = "Ouvrir un profil";
             this.btnOpenProfile.UseVisualStyleBackColor = true;
             // 
-            // lblProfileName
+            // btnReadNow
             // 
-            this.lblProfileName.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.lblProfileName.AutoEllipsis = true;
-            this.lblProfileName.Location = new System.Drawing.Point(850, 14);
-            this.lblProfileName.Name = "lblProfileName";
-            this.lblProfileName.Size = new System.Drawing.Size(400, 24);
-            this.lblProfileName.TabIndex = 3;
-            this.lblProfileName.Text = "label1";
-            this.lblProfileName.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.btnReadNow.Location = new System.Drawing.Point(995, 41);
+            this.btnReadNow.Name = "btnReadNow";
+            this.btnReadNow.Size = new System.Drawing.Size(101, 23);
+            this.btnReadNow.TabIndex = 4;
+            this.btnReadNow.Text = "Lire maintenant";
+            this.btnReadNow.UseVisualStyleBackColor = true;
+            // 
+            // btnReadStop
+            // 
+            this.btnReadStop.Location = new System.Drawing.Point(1102, 41);
+            this.btnReadStop.Name = "btnReadStop";
+            this.btnReadStop.Size = new System.Drawing.Size(101, 23);
+            this.btnReadStop.TabIndex = 5;
+            this.btnReadStop.Text = "Arrêter";
+            this.btnReadStop.UseVisualStyleBackColor = true;
             // 
             // MainForm
             // 
@@ -1014,6 +1036,8 @@
         private System.Windows.Forms.Label lblProfileInfo;
         private System.Windows.Forms.Label lblReadBanner;
         private System.Windows.Forms.Label lblProfileName;
+        private System.Windows.Forms.Button btnReadStop;
+        private System.Windows.Forms.Button btnReadNow;
     }
 }
 

@@ -448,6 +448,15 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Read error: {0}.
+        /// </summary>
+        internal static string Msg_ReadError {
+            get {
+                return ResourceManager.GetString("Msg_ReadError", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Profile saved: {0} point(s) written to {1}.
         /// </summary>
         internal static string Msg_Saved {
@@ -529,6 +538,33 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Anomaly.
+        /// </summary>
+        internal static string Point_Anomaly {
+            get {
+                return ResourceManager.GetString("Point_Anomaly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Missing.
+        /// </summary>
+        internal static string Point_Missing {
+            get {
+                return ResourceManager.GetString("Point_Missing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Responds.
+        /// </summary>
+        internal static string Point_Responds {
+            get {
+                return ResourceManager.GetString("Point_Responds", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Add range.
         /// </summary>
         internal static string Range_Add {
@@ -592,6 +628,15 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Read now.
+        /// </summary>
+        internal static string Read_Now {
+            get {
+                return ResourceManager.GetString("Read_Now", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Open a profile….
         /// </summary>
         internal static string Read_Open {
@@ -606,6 +651,15 @@ namespace Mahys.App {
         internal static string Read_OpenTitle {
             get {
                 return ResourceManager.GetString("Read_OpenTitle", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Stop.
+        /// </summary>
+        internal static string Read_Stop {
+            get {
+                return ResourceManager.GetString("Read_Stop", resourceCulture);
             }
         }
         
@@ -750,6 +804,33 @@ namespace Mahys.App {
         internal static string Status_Progress {
             get {
                 return ResourceManager.GetString("Status_Progress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Read finished: {0} responding, {1} missing, {2} anomaly(ies).
+        /// </summary>
+        internal static string Status_ReadDone {
+            get {
+                return ResourceManager.GetString("Status_ReadDone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Reading… {0} / {1} point(s) · {2} responding.
+        /// </summary>
+        internal static string Status_ReadProgress {
+            get {
+                return ResourceManager.GetString("Status_ReadProgress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Read stopped: {0} of {1} point(s) read.
+        /// </summary>
+        internal static string Status_ReadStopped {
+            get {
+                return ResourceManager.GetString("Status_ReadStopped", resourceCulture);
             }
         }
         

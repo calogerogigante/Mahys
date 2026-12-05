@@ -251,6 +251,9 @@
   <data name="Msg_NoRange" xml:space="preserve">
     <value>Tick at least one address range.</value>
   </data>
+  <data name="Msg_ReadError" xml:space="preserve">
+    <value>Read error: {0}</value>
+  </data>
   <data name="Msg_Saved" xml:space="preserve">
     <value>Profile saved: {0} point(s) written to {1}</value>
   </data>
@@ -278,6 +281,15 @@
   <data name="Parity_Odd" xml:space="preserve">
     <value>Odd</value>
   </data>
+  <data name="Point_Anomaly" xml:space="preserve">
+    <value>Anomaly</value>
+  </data>
+  <data name="Point_Missing" xml:space="preserve">
+    <value>Missing</value>
+  </data>
+  <data name="Point_Responds" xml:space="preserve">
+    <value>Responds</value>
+  </data>
   <data name="Ranges_Title" xml:space="preserve">
     <value>Address ranges</value>
   </data>
@@ -299,11 +311,17 @@
   <data name="Read_NoProfile" xml:space="preserve">
     <value>No profile loaded. Open one to read a device.</value>
   </data>
+  <data name="Read_Now" xml:space="preserve">
+    <value>Read now</value>
+  </data>
   <data name="Read_Open" xml:space="preserve">
     <value>Open a profile…</value>
   </data>
   <data name="Read_OpenTitle" xml:space="preserve">
     <value>Open a profile</value>
+  </data>
+  <data name="Read_Stop" xml:space="preserve">
+    <value>Stop</value>
   </data>
   <data name="Report_Brand" xml:space="preserve">
     <value>Brand</value>
@@ -352,6 +370,15 @@
   </data>
   <data name="Status_Progress" xml:space="preserve">
     <value>Form {0} of {1} · {2} · {3:N0} / {4:N0} addresses · {5} found</value>
+  </data>
+  <data name="Status_ReadDone" xml:space="preserve">
+    <value>Read finished: {0} responding, {1} missing, {2} anomaly(ies)</value>
+  </data>
+  <data name="Status_ReadProgress" xml:space="preserve">
+    <value>Reading… {0} / {1} point(s) · {2} responding</value>
+  </data>
+  <data name="Status_ReadStopped" xml:space="preserve">
+    <value>Read stopped: {0} of {1} point(s) read</value>
   </data>
   <data name="Status_Stopped" xml:space="preserve">
     <value>Scan stopped: {0} found so far.</value>
