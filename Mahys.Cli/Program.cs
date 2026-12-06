@@ -786,6 +786,8 @@ namespace Mahys.Cli
                     VerifierProfilDeScan(sonde);
                     VerifierRescan(sonde);
 
+                    VerifierEcriture(sonde, connexion.CreateWriter(1), connexion.CreateWriter(2));
+
                     // Silence : on interroge l'esclave n°2, qui n'existe pas.
                     // Attendu : pas de réponse, après UN SEUL délai de 500 ms
                     // (pas de réessais, sinon ce serait bien plus long).
@@ -1383,6 +1385,101 @@ namespace Mahys.Cli
             Verifier("profil vide : " + vide.Count + " contrôle(s), " + suiviVide.Rapports.Count
                      + " annonce(s)  (attendu : rien du tout)",
                      vide.Count == 0 && suiviVide.Rapports.Count == 0);
+        }
+
+        // ------------------------------------------------------------------
+        //  Écriture contre Mahys.FakeSlave (chaque valeur modifiée est remise à l'origine)
+        // ------------------------------------------------------------------
+        private static void VerifierEcriture(ModbusProbe sonde, ModbusWriter ecrivain, ModbusWriter mauvaisEsclave)
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== Écriture contre Mahys.FakeSlave ===");
+
+            // FC05 : un coil
+            WriteResult r = ecrivain.WriteCoil(11, true);
+            Verifier(r.ToString() + "  (attendu : acceptée)", r.Succeeded);
+            ProbeResult relu = sonde.Probe(ModbusFunction.ReadCoils, 11);
+            Verifier("relecture du coil 11 : " + relu.Value + "  (attendu : 1)", relu.Exists && relu.Value == 1);
+            ecrivain.WriteCoil(11, false);
+
+            // FC06 : un registre
+            r = ecrivain.WriteRegisters(100, new ushort[] { 4242 });
+            Verifier(r.ToString() + "  (attendu : FC06 acceptée)", r.Succeeded && r.FunctionCode == 6);
+            relu = sonde.Probe(ModbusFunction.ReadHoldingRegisters, 100);
+            Verifier("relecture du registre 100 : " + relu.Value + "  (attendu : 4242)", relu.Exists && relu.Value == 4242);
+            ecrivain.WriteRegisters(100, new ushort[] { 1000 });
+
+            // FC16 : deux registres d'un coup (un float 1.5 : 0x3FC0 0x0000, poids fort d'abord)
+            r = ecrivain.WriteRegisters(200, new ushort[] { 0x3FC0, 0x0000 });
+            Verifier(r.ToString() + "  (attendu : FC16 acceptée)", r.Succeeded && r.FunctionCode == 16);
+            relu = sonde.Probe(ModbusFunction.ReadHoldingRegisters, 200, 2);
+            float lu = relu.Exists ? ValueInterpreter.ToFloat(relu.Values.ToArray(), WordOrder.HighWordFirst) : float.NaN;
+            Verifier("relecture du float en 200 : " + lu + "  (attendu : 1,5)", lu == 1.5f);
+            ecrivain.WriteRegisters(200, new ushort[] { 17142, 59769 });   // 123.456 d'origine
+
+            // Une adresse inexistante : refusée, et elle n'a pas été créée par l'écriture
+            r = ecrivain.WriteRegisters(110, new ushort[] { 7 });
+            Verifier(r.ToString() + "  (attendu : exception 02)", r.Outcome == ProbeOutcome.IllegalAddress);
+            relu = sonde.Probe(ModbusFunction.ReadHoldingRegisters, 110);
+            Verifier("registre 110 après l'écriture refusée : " + relu.Outcome + "  (attendu : toujours inexistant)",
+                     relu.Outcome == ProbeOutcome.IllegalAddress);
+
+            // Un groupe lisible d'un bloc (400-401) ne s'écrit que d'un bloc
+            r = ecrivain.WriteRegisters(400, new ushort[] { 1 });
+            Verifier(r.ToString() + "  (attendu : exception 02, il faut écrire les 2 registres)",
+                     r.Outcome == ProbeOutcome.IllegalAddress);
+            r = ecrivain.WriteRegisters(400, new ushort[] { 11, 12 });
+            Verifier(r.ToString() + "  (attendu : acceptée)", r.Succeeded);
+            relu = sonde.Probe(ModbusFunction.ReadHoldingRegisters, 400, 2);
+            Verifier("relecture du bloc 400 x2 : " + string.Join(" ", relu.Values) + "  (attendu : 11 12)",
+                     relu.Exists && relu.Values.SequenceEqual(new ushort[] { 11, 12 }));
+            ecrivain.WriteRegisters(400, new ushort[] { 4000, 4001 });
+
+            // Quatre registres d'un coup
+            r = ecrivain.WriteRegisters(500, new ushort[] { 1, 2, 3, 4 });
+            Verifier(r.ToString() + "  (attendu : acceptée)", r.Succeeded);
+            relu = sonde.Probe(ModbusFunction.ReadHoldingRegisters, 500, 4);
+            Verifier("relecture du bloc 500 x4 : " + string.Join(" ", relu.Values) + "  (attendu : 1 2 3 4)",
+                     relu.Exists && relu.Values.SequenceEqual(new ushort[] { 1, 2, 3, 4 }));
+            ecrivain.WriteRegisters(500, new ushort[] { 5000, 5001, 5002, 5003 });
+
+            // FC15 : plusieurs coils d'un coup (10 et 11 existent tous les deux)
+            r = ecrivain.WriteCoils(10, new bool[] { false, true });
+            Verifier(r.ToString() + "  (attendu : FC15 acceptée)", r.Succeeded && r.FunctionCode == 15);
+            ProbeResult coil10 = sonde.Probe(ModbusFunction.ReadCoils, 10);
+            ProbeResult coil11 = sonde.Probe(ModbusFunction.ReadCoils, 11);
+            Verifier("relecture des coils 10 et 11 : " + coil10.Value + " " + coil11.Value + "  (attendu : 0 1)",
+                     coil10.Exists && coil11.Exists && coil10.Value == 0 && coil11.Value == 1);
+            ecrivain.WriteCoils(10, new bool[] { true, false });   // valeurs d'origine
+
+            // FC15 sur plusieurs coils dont un n'existe pas (12) : tout est refusé, rien ne change
+            r = ecrivain.WriteCoils(11, new bool[] { true, true });
+            Verifier(r.ToString() + "  (attendu : exception 02)", r.Outcome == ProbeOutcome.IllegalAddress);
+            coil11 = sonde.Probe(ModbusFunction.ReadCoils, 11);
+            Verifier("coil 11 après l'écriture refusée : " + coil11.Value + "  (attendu : 0, inchangé)",
+                     coil11.Exists && coil11.Value == 0);
+
+            // Un seul point avec les fonctions « multiples » (appareils qui refusent FC05 et FC06)
+            r = ecrivain.WriteCoil(11, true, true);
+            Verifier(r.ToString() + "  (attendu : FC15 acceptée)", r.Succeeded && r.FunctionCode == 15);
+            ecrivain.WriteCoil(11, false);
+
+            r = ecrivain.WriteRegisters(100, new ushort[] { 4243 }, true);
+            Verifier(r.ToString() + "  (attendu : FC16 acceptée)", r.Succeeded && r.FunctionCode == 16);
+            ecrivain.WriteRegisters(100, new ushort[] { 1000 });
+
+            Verifier("0 coil refusé", LeveArgumentException(() => ecrivain.WriteCoils(10, new bool[0])));
+            Verifier("1969 coils refusés", LeveArgumentException(() => ecrivain.WriteCoils(10, new bool[1969])));
+
+            // Le Core refuse une écriture absurde avant même d'envoyer quoi que ce soit
+            Verifier("0 registre refusé", LeveArgumentException(() => ecrivain.WriteRegisters(100, new ushort[0])));
+            Verifier("124 registres refusés", LeveArgumentException(() => ecrivain.WriteRegisters(100, new ushort[124])));
+            Verifier("dépassement de l'adresse 65535 refusé",
+                     LeveArgumentException(() => ecrivain.WriteRegisters(65535, new ushort[2])));
+
+            // Silence : l'esclave n°2 n'existe pas
+            r = mauvaisEsclave.WriteRegisters(100, new ushort[] { 1 });
+            Verifier(r.ToString() + "  (attendu : pas de réponse)", r.Outcome == ProbeOutcome.NoResponse);
         }
 
         private static void VerifierFonctionDuRapport(ScanReport rapport, ModbusFunction fonction,

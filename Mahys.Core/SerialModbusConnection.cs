@@ -88,6 +88,12 @@ namespace Mahys.Core
             return new ModbusProbe(_master, slaveId);
         }
 
+        /// <summary>Crée un écrivain pour envoyer des valeurs à l'esclave dont on donne l'adresse.</summary>
+        public ModbusWriter CreateWriter(byte slaveId)
+        {
+            return new ModbusWriter(_master, slaveId);
+        }
+
         public void Dispose()
         {
             _master.Dispose();

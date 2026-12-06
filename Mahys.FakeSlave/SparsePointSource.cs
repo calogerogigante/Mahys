@@ -87,10 +87,34 @@ namespace Mahys.FakeSlave
 
         public void WritePoints(ushort startAddress, T[] points)
         {
+            // Tout ou rien : on vérifie d'abord que toutes les adresses existent
+            // et respectent leur groupe, avant de modifier quoi que ce soit.
+            for (int i = 0; i < points.Length; i++)
+            {
+                int address = startAddress + i;
+
+                if (!_points.ContainsKey(address))
+                {
+                    Journal("écriture @" + startAddress + " x" + points.Length + " -> exception 02");
+                    throw new InvalidModbusRequestException(SlaveExceptionCodes.IllegalDataAddress);
+                }
+
+                Groupe groupe;
+                if (_groupes.TryGetValue(address, out groupe)
+                    && (startAddress != groupe.Debut || points.Length != groupe.Longueur))
+                {
+                    Journal("écriture @" + startAddress + " x" + points.Length
+                            + " -> exception 02 (groupe @" + groupe.Debut + " x" + groupe.Longueur + " écrit d'un bloc seulement)");
+                    throw new InvalidModbusRequestException(SlaveExceptionCodes.IllegalDataAddress);
+                }
+            }
+
             for (int i = 0; i < points.Length; i++)
             {
                 _points[startAddress + i] = points[i];
             }
+
+            Journal("écriture @" + startAddress + " x" + points.Length + " -> ok");
         }
 
         private void Journal(string message)

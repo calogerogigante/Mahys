@@ -51,6 +51,7 @@
     <Compile Include="ModbusFunction.cs" />
     <Compile Include="ModbusProbe.cs" />
     <Compile Include="ModbusScanner.cs" />
+    <Compile Include="ModbusWriter.cs" />
     <Compile Include="PointCheck.cs" />
     <Compile Include="ProbeOutcome.cs" />
     <Compile Include="ProbeResult.cs" />
@@ -68,6 +69,7 @@
     <Compile Include="ValueInterpreter.cs" />
     <Compile Include="ValueKind.cs" />
     <Compile Include="WordOrder.cs" />
+    <Compile Include="WriteResult.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
