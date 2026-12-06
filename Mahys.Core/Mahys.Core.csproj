@@ -66,6 +66,7 @@
     <Compile Include="ScanRangeSet.cs" />
     <Compile Include="ScanReport.cs" />
     <Compile Include="SerialModbusConnection.cs" />
+    <Compile Include="ValueEncoder.cs" />
     <Compile Include="ValueInterpreter.cs" />
     <Compile Include="ValueKind.cs" />
     <Compile Include="WordOrder.cs" />

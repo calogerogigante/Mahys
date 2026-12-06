@@ -68,6 +68,18 @@ namespace Mahys.Core
             return ReadsRegisters(form) && form.Count > 1;
         }
 
+        /// <summary>
+        /// Vrai si Modbus permet d'écrire ce genre de point : les coils (FC01) et les registres
+        /// de maintien (FC03). Les entrées discrètes (FC02) et les registres d'entrée (FC04)
+        /// sont en lecture seule.
+        /// </summary>
+        public static bool IsWritable(ReadForm form)
+        {
+            return form.Function == ModbusFunction.ReadCoils
+                   || form.Function == ModbusFunction.ReadHoldingRegisters;
+        }
+
+
         private static bool ReadsRegisters(ReadForm form)
         {
             return form.Function == ModbusFunction.ReadHoldingRegisters

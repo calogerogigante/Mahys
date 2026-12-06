@@ -7,6 +7,7 @@ using System.Linq;
 using System.Threading;
 using System.Xml.Linq;
 using Mahys.Core;
+using System.Globalization;
 
 namespace Mahys.Cli
 {
@@ -23,6 +24,7 @@ namespace Mahys.Cli
             VerifierProfilPlusieursPlages();
             VerifierProfilV3();
             VerifierInterpretation();
+            VerifierEncodage();
             VerifierOuvertureConnexion();
             VerifierEnsembleDePlages();
             VerifierSondeContreFauxEsclave();
@@ -582,6 +584,136 @@ namespace Mahys.Cli
                           && LeveArgumentException(() => ValueInterpreter.ToUnsigned(new ushort[5], WordOrder.HighWordFirst));
             Verifier("float sur 1 registre, entier sur 0 ou 5 registres : tous refusés = " + refuse + "  (attendu : True)",
                      refuse);
+        }
+
+        // ------------------------------------------------------------------
+        //  Encodage d'une valeur saisie en registres (sans matériel)
+        // ------------------------------------------------------------------
+        private static void VerifierMots(string description, EncodeResult resultat, string attendu)
+        {
+            string obtenu = resultat.Succeeded
+                            ? string.Join(" ", resultat.Words)
+                            : "refusé : " + resultat.Error;
+            Verifier(description + " : " + obtenu + "  (attendu : " + attendu + ")", obtenu == attendu);
+        }
+
+        private static void VerifierEncodage()
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== Encodage des valeurs à écrire ===");
+
+            CultureInfo inv = CultureInfo.InvariantCulture;
+            ReadForm coil = new ReadForm(ModbusFunction.ReadCoils);
+            ReadForm x1 = new ReadForm(ModbusFunction.ReadHoldingRegisters);
+            ReadForm x2 = new ReadForm(ModbusFunction.ReadHoldingRegisters, 2);
+            ReadForm x3 = new ReadForm(ModbusFunction.ReadHoldingRegisters, 3);
+            ReadForm x4 = new ReadForm(ModbusFunction.ReadHoldingRegisters, 4);
+            WordOrder haut = WordOrder.HighWordFirst;
+            WordOrder bas = WordOrder.LowWordFirst;
+
+            // Qui est inscriptible
+            Verifier("FC01 et FC03 inscriptibles, FC02 et FC04 non",
+                     ValueKinds.IsWritable(coil) && ValueKinds.IsWritable(x1)
+                     && !ValueKinds.IsWritable(new ReadForm(ModbusFunction.ReadDiscreteInputs))
+                     && !ValueKinds.IsWritable(new ReadForm(ModbusFunction.ReadInputRegisters)));
+
+            // Bit
+            VerifierMots("Bit « 1 »", ValueEncoder.Encode(coil, ValueKind.Bit, haut, "1", inv), "1");
+            VerifierMots("Bit « 0 »", ValueEncoder.Encode(coil, ValueKind.Bit, haut, "0", inv), "0");
+            VerifierMots("Bit « 2 »", ValueEncoder.Encode(coil, ValueKind.Bit, haut, "2", inv), "refusé : NotABit");
+            VerifierMots("Bit « true »", ValueEncoder.Encode(coil, ValueKind.Bit, haut, "true", inv), "refusé : NotABit");
+            VerifierMots("Bit vide", ValueEncoder.Encode(coil, ValueKind.Bit, haut, "  ", inv), "refusé : Empty");
+
+            // Non signé
+            VerifierMots("Non signé x1 « 1000 »", ValueEncoder.Encode(x1, ValueKind.Unsigned, haut, "1000", inv), "1000");
+            VerifierMots("Non signé x1 « 65535 »", ValueEncoder.Encode(x1, ValueKind.Unsigned, haut, "65535", inv), "65535");
+            VerifierMots("Non signé x1 « 65536 »", ValueEncoder.Encode(x1, ValueKind.Unsigned, haut, "65536", inv), "refusé : OutOfRange");
+            VerifierMots("Non signé x1 « -1 »", ValueEncoder.Encode(x1, ValueKind.Unsigned, haut, "-1", inv), "refusé : OutOfRange");
+            VerifierMots("Non signé x1 « 12.5 »", ValueEncoder.Encode(x1, ValueKind.Unsigned, haut, "12.5", inv), "refusé : NotAnInteger");
+            VerifierMots("Non signé x1 « abc »", ValueEncoder.Encode(x1, ValueKind.Unsigned, haut, "abc", inv), "refusé : NotAnInteger");
+
+            EncodeResult trop = ValueEncoder.Encode(x1, ValueKind.Unsigned, haut, "65536", inv);
+            Verifier("bornes d'un non signé sur 1 registre : " + trop.Minimum + " .. " + trop.Maximum + "  (attendu : 0 .. 65535)",
+                     trop.Minimum == "0" && trop.Maximum == "65535");
+
+            VerifierMots("Non signé x2 « 65537001 », poids fort d'abord",
+                         ValueEncoder.Encode(x2, ValueKind.Unsigned, haut, "65537001", inv), "1000 1001");
+            VerifierMots("Non signé x2 « 65537001 », poids faible d'abord",
+                         ValueEncoder.Encode(x2, ValueKind.Unsigned, bas, "65537001", inv), "1001 1000");
+            VerifierMots("Non signé x2 « 65,537,001 » (milliers)",
+                         ValueEncoder.Encode(x2, ValueKind.Unsigned, haut, "65,537,001", inv), "1000 1001");
+            VerifierMots("Non signé x2 « 4294967295 »",
+                         ValueEncoder.Encode(x2, ValueKind.Unsigned, haut, "4294967295", inv), "65535 65535");
+            VerifierMots("Non signé x2 « 4294967296 »",
+                         ValueEncoder.Encode(x2, ValueKind.Unsigned, haut, "4294967296", inv), "refusé : OutOfRange");
+            VerifierMots("Non signé x4 « 18446744073709551615 »",
+                         ValueEncoder.Encode(x4, ValueKind.Unsigned, haut, "18446744073709551615", inv), "65535 65535 65535 65535");
+            VerifierMots("Non signé x4 « 18446744073709551616 »",
+                         ValueEncoder.Encode(x4, ValueKind.Unsigned, haut, "18446744073709551616", inv), "refusé : OutOfRange");
+
+            // Signé
+            VerifierMots("Signé x1 « -1 »", ValueEncoder.Encode(x1, ValueKind.Signed, haut, "-1", inv), "65535");
+            VerifierMots("Signé x1 « 32767 »", ValueEncoder.Encode(x1, ValueKind.Signed, haut, "32767", inv), "32767");
+            VerifierMots("Signé x1 « -32768 »", ValueEncoder.Encode(x1, ValueKind.Signed, haut, "-32768", inv), "32768");
+            VerifierMots("Signé x1 « 32768 »", ValueEncoder.Encode(x1, ValueKind.Signed, haut, "32768", inv), "refusé : OutOfRange");
+            VerifierMots("Signé x1 « -32769 »", ValueEncoder.Encode(x1, ValueKind.Signed, haut, "-32769", inv), "refusé : OutOfRange");
+            VerifierMots("Signé x2 « -2 »", ValueEncoder.Encode(x2, ValueKind.Signed, haut, "-2", inv), "65535 65534");
+            VerifierMots("Signé x3 « -2 » (48 bits)", ValueEncoder.Encode(x3, ValueKind.Signed, haut, "-2", inv), "65535 65535 65534");
+            VerifierMots("Signé x4 « -1 »", ValueEncoder.Encode(x4, ValueKind.Signed, haut, "-1", inv), "65535 65535 65535 65535");
+            VerifierMots("Signé x4, plus petit entier 64 bits",
+                         ValueEncoder.Encode(x4, ValueKind.Signed, haut, "-9223372036854775808", inv), "32768 0 0 0");
+            VerifierMots("Signé x4, plus grand entier 64 bits",
+                         ValueEncoder.Encode(x4, ValueKind.Signed, haut, "9223372036854775807", inv), "32767 65535 65535 65535");
+            VerifierMots("Signé x4 « 9223372036854775808 »",
+                         ValueEncoder.Encode(x4, ValueKind.Signed, haut, "9223372036854775808", inv), "refusé : OutOfRange");
+
+            // Float 32 (123,456 = registres 17142 et 59769 : ce sont ceux du faux esclave)
+            VerifierMots("Float32 « 123.456 », poids fort d'abord",
+                         ValueEncoder.Encode(x2, ValueKind.Float32, haut, "123.456", inv), "17142 59769");
+            VerifierMots("Float32 « 123.456 », poids faible d'abord",
+                         ValueEncoder.Encode(x2, ValueKind.Float32, bas, "123.456", inv), "59769 17142");
+            VerifierMots("Float32 « 1.5 »", ValueEncoder.Encode(x2, ValueKind.Float32, haut, "1.5", inv), "16320 0");
+            VerifierMots("Float32 « 1,5 » (virgule française)",
+                         ValueEncoder.Encode(x2, ValueKind.Float32, haut, "1,5", new CultureInfo("fr-FR")), "16320 0");
+            VerifierMots("Float32 « abc »", ValueEncoder.Encode(x2, ValueKind.Float32, haut, "abc", inv), "refusé : NotANumber");
+            VerifierMots("Float32 « NaN »", ValueEncoder.Encode(x2, ValueKind.Float32, haut, "NaN", inv), "refusé : NotFinite");
+            VerifierMots("Float32 « Infinity »", ValueEncoder.Encode(x2, ValueKind.Float32, haut, "Infinity", inv), "refusé : NotFinite");
+            VerifierMots("Float32 « 1e39 »", ValueEncoder.Encode(x2, ValueKind.Float32, haut, "1e39", inv), "refusé : OutOfRange");
+
+            EncodeResult aller = ValueEncoder.Encode(x2, ValueKind.Float32, bas, "123.456", inv);
+            float retour = ValueInterpreter.ToFloat(aller.Words, bas);
+            Verifier("aller-retour Float32 poids faible d'abord : " + retour + "  (attendu : 123,456)",
+                     Math.Abs(retour - 123.456f) < 0.0001f);
+
+            // Float 64
+            VerifierMots("Float64 « 1.5 »", ValueEncoder.Encode(x4, ValueKind.Float64, haut, "1.5", inv), "16376 0 0 0");
+            EncodeResult aller64 = ValueEncoder.Encode(x4, ValueKind.Float64, bas, "-2.25", inv);
+            double retour64 = ValueInterpreter.ToDouble(aller64.Words, bas);
+            Verifier("aller-retour Float64 poids faible d'abord : " + retour64 + "  (attendu : -2,25)", retour64 == -2.25);
+
+            // Binaire
+            VerifierMots("Binaire x1 « 0000001111101111 »",
+                         ValueEncoder.Encode(x1, ValueKind.Binary, haut, "0000001111101111", inv), "1007");
+            VerifierMots("Binaire x2 avec espace",
+                         ValueEncoder.Encode(x2, ValueKind.Binary, haut, "0000000000000001 1000000000000000", inv), "1 32768");
+            VerifierMots("Binaire x2 sans espace",
+                         ValueEncoder.Encode(x2, ValueKind.Binary, haut, "00000000000000011000000000000000", inv), "1 32768");
+            VerifierMots("Binaire x1 « 101 »",
+                         ValueEncoder.Encode(x1, ValueKind.Binary, haut, "101", inv), "refusé : WrongBinaryLength");
+            VerifierMots("Binaire x2 avec 16 chiffres seulement",
+                         ValueEncoder.Encode(x2, ValueKind.Binary, haut, "0000000000000001", inv), "refusé : WrongBinaryLength");
+            VerifierMots("Binaire x1 avec un « 2 »",
+                         ValueEncoder.Encode(x1, ValueKind.Binary, haut, "0000001111101112", inv), "refusé : NotBinary");
+
+            EncodeResult court = ValueEncoder.Encode(x2, ValueKind.Binary, haut, "1", inv);
+            Verifier("chiffres attendus pour un binaire sur 2 registres : " + court.ExpectedBits + "  (attendu : 32)",
+                     court.ExpectedBits == 32);
+
+            // Un type qui n'est pas permis pour la forme : erreur de programmation, pas de saisie
+            Verifier("Float32 sur 1 registre : refusé",
+                     LeveArgumentException(() => ValueEncoder.Encode(x1, ValueKind.Float32, haut, "1", inv)));
+            Verifier("Non signé sur un coil : refusé",
+                     LeveArgumentException(() => ValueEncoder.Encode(coil, ValueKind.Unsigned, haut, "1", inv)));
         }
 
         /// <summary>Dit si l'action lève bien une ArgumentException (ou une de ses sous-classes).</summary>
