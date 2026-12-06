@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Drawing;
+using System.Globalization;
 using System.Linq;
 using System.Windows.Forms;
 using Mahys.Core;
@@ -23,8 +25,22 @@ namespace Mahys.App
         }
     }
 
+    /// <summary>Une valeur saisie a été refusée par l'encodeur.</summary>
+    internal sealed class ValueRejectedEventArgs : EventArgs
+    {
+        public WriteTarget Target { get; private set; }
+        public EncodeResult Result { get; private set; }
+
+        public ValueRejectedEventArgs(WriteTarget target, EncodeResult result)
+        {
+            Target = target;
+            Result = result;
+        }
+    }
+
     /// <summary>
     /// Le tableau de l'onglet « Écrire dans un appareil » : un point du profil par ligne.
+    /// On y saisit la nouvelle valeur ; elle est vérifiée avec le type du point.
     /// </summary>
     internal sealed class WriteGrid : DataGridView
     {
@@ -34,15 +50,20 @@ namespace Mahys.App
         private const int ColAccess = 3;
         private const int ColAtScan = 4;
         private const int ColNewValue = 5;
-        private const int ColDescription = 6;
+        private const int ColToSend = 6;
+        private const int ColDescription = 7;
 
         /// <summary>Combien de points du profil peuvent être écrits (FC01 et FC03).</summary>
         public int WritableCount { get; private set; }
 
+        /// <summary>Une valeur saisie est refusée : c'est à la fenêtre d'en dire la raison.</summary>
+        public event EventHandler<ValueRejectedEventArgs> ValueRejected;
+
         public WriteGrid()
         {
             Dock = DockStyle.Fill;
-            ReadOnly = true;
+            ReadOnly = false;
+            EditMode = DataGridViewEditMode.EditOnEnter;
             AllowUserToAddRows = false;
             AllowUserToDeleteRows = false;
             AllowUserToResizeRows = false;
@@ -57,7 +78,13 @@ namespace Mahys.App
             AddColumn("colAccess", 130, 0, false);
             AddColumn("colAtScan", 140, 100, true);
             AddColumn("colNewValue", 140, 100, true);
+            AddColumn("colToSend", 140, 100, true);
             AddColumn("colDescription", 200, 160, false);
+
+            // Seule la colonne « Nouvelle valeur » s'édite (et pas pour les points en lecture seule).
+            Columns[ColNewValue].ReadOnly = false;
+
+            CellEndEdit += OnCellEndEdit;
         }
 
         public void ApplyTexts()
@@ -68,6 +95,7 @@ namespace Mahys.App
             Columns["colAccess"].HeaderText = Strings.Col_Access;
             Columns["colAtScan"].HeaderText = Strings.Col_AtScan;
             Columns["colNewValue"].HeaderText = Strings.Col_NewValue;
+            Columns["colToSend"].HeaderText = Strings.Col_ToSend;
             Columns["colDescription"].HeaderText = Strings.Col_Description;
 
             foreach (DataGridViewRow row in Rows)
@@ -114,11 +142,13 @@ namespace Mahys.App
                         ? ValueFormatter.Dash
                         : ValueFormatter.Format(point.Kind, point.Values, point.WordOrder);
                     row.Cells[ColNewValue].Value = "";
+                    row.Cells[ColToSend].Value = "";
                     row.Cells[ColDescription].Value = point.Description;
 
                     if (!target.Writable)
                     {
                         row.DefaultCellStyle.ForeColor = SystemColors.GrayText;
+                        row.Cells[ColNewValue].ReadOnly = true;
                     }
 
                     newRows.Add(row);
@@ -142,10 +172,64 @@ namespace Mahys.App
             row.Cells[ColAccess].Value = target.Writable ? Strings.Access_ReadWrite : Strings.Access_ReadOnly;
         }
 
+        // La saisie d'une cellule « Nouvelle valeur » est terminée : on la vérifie.
+        private void OnCellEndEdit(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.ColumnIndex != ColNewValue || e.RowIndex < 0)
+            {
+                return;
+            }
+
+            DataGridViewRow row = Rows[e.RowIndex];
+            WriteTarget target = (WriteTarget)row.Tag;
+            string text = Convert.ToString(row.Cells[ColNewValue].Value, CultureInfo.CurrentCulture);
+            text = (text ?? "").Trim();
+
+            if (text.Length == 0)
+            {
+                ClearEntry(row);
+                return;
+            }
+
+            // Les nombres suivent les réglages régionaux de Windows, comme l'affichage des lectures.
+            EncodeResult result = ValueEncoder.Encode(target.Form, target.Point.Kind,
+                                                      target.Point.WordOrder, text, CultureInfo.CurrentCulture);
+            if (!result.Succeeded)
+            {
+                ClearEntry(row);
+
+                // Le message est affiché après la fin de l'édition, pour ne pas gêner le tableau.
+                BeginInvoke(new Action(() => OnValueRejected(new ValueRejectedEventArgs(target, result))));
+                return;
+            }
+
+            // La cellule reprend la forme normalisée (comme à la lecture), sauf si elle s'afficherait
+            // en tiret (float minuscule) : on garde alors le texte saisi.
+            string shown = ValueFormatter.Format(target.Point.Kind, result.Words, target.Point.WordOrder);
+            row.Cells[ColNewValue].Value = (shown == ValueFormatter.Dash) ? text : shown;
+            row.Cells[ColToSend].Value = string.Join(" ", result.Words);
+        }
+
+        private void ClearEntry(DataGridViewRow row)
+        {
+            row.Cells[ColNewValue].Value = "";
+            row.Cells[ColToSend].Value = "";
+        }
+
+        private void OnValueRejected(ValueRejectedEventArgs e)
+        {
+            EventHandler<ValueRejectedEventArgs> handler = ValueRejected;
+            if (handler != null)
+            {
+                handler(this, e);
+            }
+        }
+
         private void AddColumn(string name, int width, float fillWeight, bool alignRight)
         {
             DataGridViewTextBoxColumn column = new DataGridViewTextBoxColumn();
             column.Name = name;
+            column.ReadOnly = true;
             column.SortMode = DataGridViewColumnSortMode.NotSortable;
             if (fillWeight > 0)
             {

@@ -178,6 +178,15 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to To send.
+        /// </summary>
+        internal static string Col_ToSend {
+            get {
+                return ResourceManager.GetString("Col_ToSend", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Type.
         /// </summary>
         internal static string Col_Type {
@@ -255,6 +264,69 @@ namespace Mahys.App {
         internal static string Comm_Title {
             get {
                 return ResourceManager.GetString("Comm_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A bit accepts only 0 or 1..
+        /// </summary>
+        internal static string Enc_NotABit {
+            get {
+                return ResourceManager.GetString("Enc_NotABit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to An integer is expected (no decimals, no letters)..
+        /// </summary>
+        internal static string Enc_NotAnInteger {
+            get {
+                return ResourceManager.GetString("Enc_NotAnInteger", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A number is expected..
+        /// </summary>
+        internal static string Enc_NotANumber {
+            get {
+                return ResourceManager.GetString("Enc_NotANumber", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to A binary value contains only the digits 0 and 1 (spaces between groups are allowed)..
+        /// </summary>
+        internal static string Enc_NotBinary {
+            get {
+                return ResourceManager.GetString("Enc_NotBinary", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to NaN and infinity cannot be written..
+        /// </summary>
+        internal static string Enc_NotFinite {
+            get {
+                return ResourceManager.GetString("Enc_NotFinite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The value must be between {0} and {1}..
+        /// </summary>
+        internal static string Enc_OutOfRange {
+            get {
+                return ResourceManager.GetString("Enc_OutOfRange", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to This binary value needs exactly {0} digits..
+        /// </summary>
+        internal static string Enc_WrongBinaryLength {
+            get {
+                return ResourceManager.GetString("Enc_WrongBinaryLength", resourceCulture);
             }
         }
         
@@ -349,7 +421,7 @@ namespace Mahys.App {
         }
         
         /// <summary>
-        ///   Looks up a localized string similar to Mahys - Modbus address scanner.
+        ///   Looks up a localized string similar to MAHYS - Modbus Address HYper Scanner.
         /// </summary>
         internal static string MainForm_Title {
             get {
@@ -1002,6 +1074,15 @@ namespace Mahys.App {
         internal static string Word_Title {
             get {
                 return ResourceManager.GetString("Word_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Address {0} ({1}): value refused..
+        /// </summary>
+        internal static string Write_BadValue {
+            get {
+                return ResourceManager.GetString("Write_BadValue", resourceCulture);
             }
         }
         

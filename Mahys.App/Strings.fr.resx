@@ -156,6 +156,9 @@
   <data name="Col_Status" xml:space="preserve">
     <value>État</value>
   </data>
+  <data name="Col_ToSend" xml:space="preserve">
+    <value>À envoyer</value>
+  </data>
   <data name="Col_Type" xml:space="preserve">
     <value>Type</value>
   </data>
@@ -182,6 +185,27 @@
   </data>
   <data name="Comm_Title" xml:space="preserve">
     <value>Communication</value>
+  </data>
+  <data name="Enc_NotABit" xml:space="preserve">
+    <value>Un bit n'accepte que 0 ou 1.</value>
+  </data>
+  <data name="Enc_NotAnInteger" xml:space="preserve">
+    <value>Un nombre entier est attendu (sans décimales ni lettres).</value>
+  </data>
+  <data name="Enc_NotANumber" xml:space="preserve">
+    <value>Un nombre est attendu.</value>
+  </data>
+  <data name="Enc_NotBinary" xml:space="preserve">
+    <value>Une valeur binaire ne contient que des 0 et des 1 (les espaces entre les groupes sont permis).</value>
+  </data>
+  <data name="Enc_NotFinite" xml:space="preserve">
+    <value>NaN et l'infini ne peuvent pas être écrits.</value>
+  </data>
+  <data name="Enc_OutOfRange" xml:space="preserve">
+    <value>La valeur doit être comprise entre {0} et {1}.</value>
+  </data>
+  <data name="Enc_WrongBinaryLength" xml:space="preserve">
+    <value>Cette valeur binaire demande exactement {0} chiffres.</value>
   </data>
   <data name="Forms_Help" xml:space="preserve">
     <value>Une forme lit 1, 2 ou 4 registres (FC01 et FC02 lisent des bits). Chaque forme est scannée séparément.</value>
@@ -214,7 +238,7 @@
     <value>Non signé</value>
   </data>
   <data name="MainForm_Title" xml:space="preserve">
-    <value>Mahys - Scanner d'adresses Modbus</value>
+    <value>MAHYS - HYper Scanneur d'Adresses Modbus</value>
   </data>
   <data name="Menu_File" xml:space="preserve">
     <value>Fichier</value>
@@ -431,6 +455,9 @@
   </data>
   <data name="Word_Title" xml:space="preserve">
     <value>Ordre des mots</value>
+  </data>
+  <data name="Write_BadValue" xml:space="preserve">
+    <value>Adresse {0} ({1}) : valeur refusée.</value>
   </data>
   <data name="Write_Confirm" xml:space="preserve">
     <value>Demander une confirmation avant chaque écriture</value>

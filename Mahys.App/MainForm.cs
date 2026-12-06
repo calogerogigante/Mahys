@@ -802,6 +802,44 @@ namespace Mahys.App
             writeGrid.BringToFront();
             lblWriteNotice.BackColor = Color.MistyRose;
             chkConfirmWrite.Checked = true;
+            writeGrid.ValueRejected += writeGrid_ValueRejected;
+        }
+
+        //################################################################################################
+        private void writeGrid_ValueRejected(object sender, ValueRejectedEventArgs e)
+        {
+            string reason;
+            switch (e.Result.Error)
+            {
+                case EncodeError.NotABit:
+                    reason = Strings.Enc_NotABit;
+                    break;
+                case EncodeError.NotBinary:
+                    reason = Strings.Enc_NotBinary;
+                    break;
+                case EncodeError.WrongBinaryLength:
+                    reason = string.Format(Strings.Enc_WrongBinaryLength, e.Result.ExpectedBits);
+                    break;
+                case EncodeError.NotAnInteger:
+                    reason = Strings.Enc_NotAnInteger;
+                    break;
+                case EncodeError.NotANumber:
+                    reason = Strings.Enc_NotANumber;
+                    break;
+                case EncodeError.NotFinite:
+                    reason = Strings.Enc_NotFinite;
+                    break;
+                case EncodeError.OutOfRange:
+                    reason = string.Format(Strings.Enc_OutOfRange, e.Result.Minimum, e.Result.Maximum);
+                    break;
+                default:
+                    reason = e.Result.Error.ToString();
+                    break;
+            }
+
+            string title = string.Format(Strings.Write_BadValue,
+                                         e.Target.Point.Address, ReportOption.KindText(e.Target.Point.Kind));
+            ShowMessage(title + Environment.NewLine + Environment.NewLine + reason);
         }
 
         //################################################################################################
