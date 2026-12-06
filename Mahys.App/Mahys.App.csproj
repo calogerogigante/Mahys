@@ -79,6 +79,7 @@
     </Compile>
     <Compile Include="TableColors.cs" />
     <Compile Include="ValueFormatter.cs" />
+    <Compile Include="WriteGrid.cs" />
     <EmbeddedResource Include="MainForm.resx">
       <DependentUpon>MainForm.cs</DependentUpon>
     </EmbeddedResource>

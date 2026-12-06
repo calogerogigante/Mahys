@@ -52,6 +52,7 @@ namespace Mahys.App
         private DateTime lastScanDate;
 
         private ReadGrid readGrid;
+        private WriteGrid writeGrid;
         private ScanProfile readProfile;
         private string readFileName;
         private TabPage busyTab;
@@ -84,6 +85,7 @@ namespace Mahys.App
             BuildFormTabs();
             BuildReportTab();
             BuildReadTab();
+            BuildWriteTab();
 
             menuViewTableColor.Click += menuViewTableColor_Click;
             menuViewStripes.Click += menuViewStripes_Click;
@@ -133,6 +135,7 @@ namespace Mahys.App
             tabScan.Text = Strings.Tab_Scan;
             tabReport.Text = Strings.Tab_Report;
             tabRead.Text = Strings.Tab_Read;
+            tabWrite.Text = Strings.Tab_Write;
 
             lblSlaveId.Text = Strings.Comm_SlaveId;
             lblBaud.Text = Strings.Comm_Baud;
@@ -194,6 +197,12 @@ namespace Mahys.App
             btnReadNow.Text = Strings.Read_Now;
             btnReadStop.Text = Strings.Read_Stop;
             UpdateReadInfo();
+
+            lblWriteNotice.Text = Strings.Write_Notice;
+            chkConfirmWrite.Text = Strings.Write_Confirm;
+            chkUseMultiple.Text = Strings.Write_UseMultiple;
+            writeGrid.ApplyTexts();
+            UpdateWriteInfo();
         }
 
         //################################################################################################
@@ -716,6 +725,8 @@ namespace Mahys.App
                 readFileName = dialog.FileName;
                 ApplyDeviceToCommunication(profile.Device);
                 readGrid.Load(profile);
+                writeGrid.Load(profile);
+                UpdateWriteInfo();
                 UpdateReadButtons();
                 lblReadBanner.Visible = true;
                 UpdateReadInfo();
@@ -745,6 +756,17 @@ namespace Mahys.App
         }
 
         //################################################################################################
+        private string GetProfileName()
+        {
+            string name = (readProfile.Device.Brand + " " + readProfile.Device.Model).Trim();
+            if (name.Length == 0)
+            {
+                name = Path.GetFileName(readFileName);
+            }
+            return name;
+        }
+
+        //################################################################################################
         private void UpdateReadInfo()
         {
             if (readProfile == null)
@@ -754,15 +776,32 @@ namespace Mahys.App
                 return;
             }
 
-            string name = (readProfile.Device.Brand + " " + readProfile.Device.Model).Trim();
-            if (name.Length == 0)
-            {
-                name = Path.GetFileName(readFileName);
-            }
             int count = readProfile.Reads.Sum(r => r.Points.Count);
-
-            lblProfileName.Text = name;
+            lblProfileName.Text = GetProfileName();
             lblProfileInfo.Text = string.Format(Strings.Read_Info, count, readProfile.ScanDate);
+        }
+
+        //################################################################################################
+        private void UpdateWriteInfo()
+        {
+            if (readProfile == null)
+            {
+                lblWriteInfo.Text = string.Empty;
+                return;
+            }
+
+            int count = readProfile.Reads.Sum(r => r.Points.Count);
+            lblWriteInfo.Text = string.Format(Strings.Write_Info, GetProfileName(), count, writeGrid.WritableCount);
+        }
+
+        //################################################################################################
+        private void BuildWriteTab()
+        {
+            writeGrid = new WriteGrid();
+            tabWrite.Controls.Add(writeGrid);
+            writeGrid.BringToFront();
+            lblWriteNotice.BackColor = Color.MistyRose;
+            chkConfirmWrite.Checked = true;
         }
 
         //################################################################################################
@@ -1049,6 +1088,7 @@ namespace Mahys.App
             }
             readGrid.ApplyColors(readBack, stripes);
             menuViewStripes.Checked = stripes;
+            writeGrid.ApplyColors(readBack, stripes);
         }
 
         //################################################################################################
@@ -1167,6 +1207,14 @@ namespace Mahys.App
             if (scanning && e.TabPage != busyTab)
             {
                 e.Cancel = true;
+                return;
+            }
+
+            // L'onglet d'écriture ne s'ouvre qu'avec un profil chargé.
+            if (e.TabPage == tabWrite && readProfile == null)
+            {
+                e.Cancel = true;
+                ShowMessage(Strings.Msg_WriteNeedsProfile);
             }
         }
 

@@ -123,6 +123,15 @@
   <data name="About_License" xml:space="preserve">
     <value>Licence: MIT</value>
   </data>
+  <data name="Access_ReadOnly" xml:space="preserve">
+    <value>Lecture seule</value>
+  </data>
+  <data name="Access_ReadWrite" xml:space="preserve">
+    <value>Lecture/écriture</value>
+  </data>
+  <data name="Col_Access" xml:space="preserve">
+    <value>Accès</value>
+  </data>
   <data name="Col_AtScan" xml:space="preserve">
     <value>Valeur dans le profil</value>
   </data>
@@ -140,6 +149,9 @@
   </data>
   <data name="Col_Keep" xml:space="preserve">
     <value>Garder</value>
+  </data>
+  <data name="Col_NewValue" xml:space="preserve">
+    <value>Nouvelle valeur</value>
   </data>
   <data name="Col_Status" xml:space="preserve">
     <value>État</value>
@@ -263,6 +275,9 @@
   </data>
   <data name="Msg_ScanRunning" xml:space="preserve">
     <value>Un scan est en cours. Arrêtez-le avant de fermer la fenêtre.</value>
+  </data>
+  <data name="Msg_WriteNeedsProfile" xml:space="preserve">
+    <value>Ouvrez d'abord un profil dans l'onglet " Lire un appareil ".</value>
   </data>
   <data name="Note_Dash" xml:space="preserve">
     <value>Un tiret signifie que la valeur ne peut pas être lue dans ce type (pas un nombre, ou trop minuscule pour avoir un sens).</value>
@@ -402,6 +417,9 @@
   <data name="Tab_Scan" xml:space="preserve">
     <value>  Scanner un appareil  </value>
   </data>
+  <data name="Tab_Write" xml:space="preserve">
+    <value>  Écrire dans un appareil  </value>
+  </data>
   <data name="Word_High" xml:space="preserve">
     <value>Mot de poids fort en premier</value>
   </data>
@@ -413,5 +431,17 @@
   </data>
   <data name="Word_Title" xml:space="preserve">
     <value>Ordre des mots</value>
+  </data>
+  <data name="Write_Confirm" xml:space="preserve">
+    <value>Demander une confirmation avant chaque écriture</value>
+  </data>
+  <data name="Write_Info" xml:space="preserve">
+    <value>{0} · {1} point(s), dont {2} inscriptible(s)</value>
+  </data>
+  <data name="Write_Notice" xml:space="preserve">
+    <value>Écrire dans un appareil en production peut avoir de vraies conséquences (sorties, consignes, alarmes…). Mahys est un outil de test : n'écrivez que ce que vous voulez vraiment.</value>
+  </data>
+  <data name="Write_UseMultiple" xml:space="preserve">
+    <value>Utiliser FC15/FC16 même pour un seul point (appareils qui refusent FC05/FC06)</value>
   </data>
 </root>

@@ -79,6 +79,33 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Read only.
+        /// </summary>
+        internal static string Access_ReadOnly {
+            get {
+                return ResourceManager.GetString("Access_ReadOnly", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Read/write.
+        /// </summary>
+        internal static string Access_ReadWrite {
+            get {
+                return ResourceManager.GetString("Access_ReadWrite", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Access.
+        /// </summary>
+        internal static string Col_Access {
+            get {
+                return ResourceManager.GetString("Col_Access", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Value from profile.
         /// </summary>
         internal static string Col_AtScan {
@@ -129,6 +156,15 @@ namespace Mahys.App {
         internal static string Col_Keep {
             get {
                 return ResourceManager.GetString("Col_Keep", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to New value.
+        /// </summary>
+        internal static string Col_NewValue {
+            get {
+                return ResourceManager.GetString("Col_NewValue", resourceCulture);
             }
         }
         
@@ -498,6 +534,15 @@ namespace Mahys.App {
         internal static string Msg_ScanRunning {
             get {
                 return ResourceManager.GetString("Msg_ScanRunning", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Open a profile in the &quot;Read a device&quot; tab first..
+        /// </summary>
+        internal static string Msg_WriteNeedsProfile {
+            get {
+                return ResourceManager.GetString("Msg_WriteNeedsProfile", resourceCulture);
             }
         }
         
@@ -916,6 +961,15 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to   Write to a device  .
+        /// </summary>
+        internal static string Tab_Write {
+            get {
+                return ResourceManager.GetString("Tab_Write", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to High word first.
         /// </summary>
         internal static string Word_High {
@@ -948,6 +1002,42 @@ namespace Mahys.App {
         internal static string Word_Title {
             get {
                 return ResourceManager.GetString("Word_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Ask for confirmation before each write.
+        /// </summary>
+        internal static string Write_Confirm {
+            get {
+                return ResourceManager.GetString("Write_Confirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} · {1} point(s), {2} writable.
+        /// </summary>
+        internal static string Write_Info {
+            get {
+                return ResourceManager.GetString("Write_Info", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Writing to a device in production can have real consequences (outputs, set-points, alarms…). Mahys is a test tool: only write what you really intend to..
+        /// </summary>
+        internal static string Write_Notice {
+            get {
+                return ResourceManager.GetString("Write_Notice", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Use FC15/FC16 even for a single point (devices that refuse FC05/FC06).
+        /// </summary>
+        internal static string Write_UseMultiple {
+            get {
+                return ResourceManager.GetString("Write_UseMultiple", resourceCulture);
             }
         }
     }

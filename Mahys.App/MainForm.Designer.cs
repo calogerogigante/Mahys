@@ -111,6 +111,12 @@
             this.lblReadBanner = new System.Windows.Forms.Label();
             this.lblProfileInfo = new System.Windows.Forms.Label();
             this.btnOpenProfile = new System.Windows.Forms.Button();
+            this.tabWrite = new System.Windows.Forms.TabPage();
+            this.panWriteTop = new System.Windows.Forms.Panel();
+            this.lblWriteNotice = new System.Windows.Forms.Label();
+            this.lblWriteInfo = new System.Windows.Forms.Label();
+            this.chkConfirmWrite = new System.Windows.Forms.CheckBox();
+            this.chkUseMultiple = new System.Windows.Forms.CheckBox();
             this.mainMenu.SuspendLayout();
             this.panTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
@@ -129,6 +135,8 @@
             this.tabRead.SuspendLayout();
             this.panReadTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudInterval)).BeginInit();
+            this.tabWrite.SuspendLayout();
+            this.panWriteTop.SuspendLayout();
             this.SuspendLayout();
             // 
             // mainMenu
@@ -422,6 +430,7 @@
             this.tabMain.Controls.Add(this.tabScan);
             this.tabMain.Controls.Add(this.tabReport);
             this.tabMain.Controls.Add(this.tabRead);
+            this.tabMain.Controls.Add(this.tabWrite);
             this.tabMain.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tabMain.Location = new System.Drawing.Point(0, 132);
             this.tabMain.Name = "tabMain";
@@ -958,6 +967,69 @@
             this.btnOpenProfile.Text = "Ouvrir un profil";
             this.btnOpenProfile.UseVisualStyleBackColor = true;
             // 
+            // tabWrite
+            // 
+            this.tabWrite.Controls.Add(this.panWriteTop);
+            this.tabWrite.Location = new System.Drawing.Point(4, 26);
+            this.tabWrite.Name = "tabWrite";
+            this.tabWrite.Padding = new System.Windows.Forms.Padding(3);
+            this.tabWrite.Size = new System.Drawing.Size(1266, 649);
+            this.tabWrite.TabIndex = 3;
+            this.tabWrite.Text = "Write a device";
+            this.tabWrite.UseVisualStyleBackColor = true;
+            // 
+            // panWriteTop
+            // 
+            this.panWriteTop.Controls.Add(this.chkUseMultiple);
+            this.panWriteTop.Controls.Add(this.chkConfirmWrite);
+            this.panWriteTop.Controls.Add(this.lblWriteInfo);
+            this.panWriteTop.Controls.Add(this.lblWriteNotice);
+            this.panWriteTop.Dock = System.Windows.Forms.DockStyle.Top;
+            this.panWriteTop.Location = new System.Drawing.Point(3, 3);
+            this.panWriteTop.Name = "panWriteTop";
+            this.panWriteTop.Size = new System.Drawing.Size(1260, 130);
+            this.panWriteTop.TabIndex = 0;
+            // 
+            // lblWriteNotice
+            // 
+            this.lblWriteNotice.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblWriteNotice.Location = new System.Drawing.Point(8, 8);
+            this.lblWriteNotice.Name = "lblWriteNotice";
+            this.lblWriteNotice.Padding = new System.Windows.Forms.Padding(6, 0, 6, 0);
+            this.lblWriteNotice.Size = new System.Drawing.Size(1000, 40);
+            this.lblWriteNotice.TabIndex = 0;
+            this.lblWriteNotice.Text = "label1";
+            this.lblWriteNotice.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            // 
+            // lblWriteInfo
+            // 
+            this.lblWriteInfo.Location = new System.Drawing.Point(8, 58);
+            this.lblWriteInfo.Name = "lblWriteInfo";
+            this.lblWriteInfo.Size = new System.Drawing.Size(800, 20);
+            this.lblWriteInfo.TabIndex = 1;
+            this.lblWriteInfo.Text = "label1";
+            // 
+            // chkConfirmWrite
+            // 
+            this.chkConfirmWrite.AutoSize = true;
+            this.chkConfirmWrite.Location = new System.Drawing.Point(8, 82);
+            this.chkConfirmWrite.Name = "chkConfirmWrite";
+            this.chkConfirmWrite.Size = new System.Drawing.Size(80, 17);
+            this.chkConfirmWrite.TabIndex = 2;
+            this.chkConfirmWrite.Text = "checkBox1";
+            this.chkConfirmWrite.UseVisualStyleBackColor = true;
+            // 
+            // chkUseMultiple
+            // 
+            this.chkUseMultiple.AutoSize = true;
+            this.chkUseMultiple.Location = new System.Drawing.Point(8, 104);
+            this.chkUseMultiple.Name = "chkUseMultiple";
+            this.chkUseMultiple.Size = new System.Drawing.Size(80, 17);
+            this.chkUseMultiple.TabIndex = 3;
+            this.chkUseMultiple.Text = "checkBox1";
+            this.chkUseMultiple.UseVisualStyleBackColor = true;
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -997,6 +1069,9 @@
             this.panReadTop.ResumeLayout(false);
             this.panReadTop.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudInterval)).EndInit();
+            this.tabWrite.ResumeLayout(false);
+            this.panWriteTop.ResumeLayout(false);
+            this.panWriteTop.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1087,6 +1162,12 @@
         private System.Windows.Forms.CheckBox chkAutoRefresh;
         private System.Windows.Forms.Label lblSeconds;
         private System.Windows.Forms.ToolStripMenuItem menuViewReadColor;
+        private System.Windows.Forms.TabPage tabWrite;
+        private System.Windows.Forms.Panel panWriteTop;
+        private System.Windows.Forms.Label lblWriteNotice;
+        private System.Windows.Forms.CheckBox chkUseMultiple;
+        private System.Windows.Forms.CheckBox chkConfirmWrite;
+        private System.Windows.Forms.Label lblWriteInfo;
     }
 }
 
