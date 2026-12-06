@@ -305,6 +305,12 @@
   <data name="Msg_ScanRunning" xml:space="preserve">
     <value>A scan is running. Stop it before closing the window.</value>
   </data>
+  <data name="Msg_WriteException" xml:space="preserve">
+    <value>Write error: {0}</value>
+  </data>
+  <data name="Msg_WriteFailed" xml:space="preserve">
+    <value>Address {0}: write failed.</value>
+  </data>
   <data name="Msg_WriteNeedsProfile" xml:space="preserve">
     <value>Open a profile in the "Read a device" tab first.</value>
   </data>
@@ -437,6 +443,12 @@
   <data name="Status_Stopped" xml:space="preserve">
     <value>Scan stopped: {0} found so far.</value>
   </data>
+  <data name="Status_WriteDone" xml:space="preserve">
+    <value>{0} · address {1}: write accepted (FC{2:D2}).</value>
+  </data>
+  <data name="Status_Writing" xml:space="preserve">
+    <value>Writing…</value>
+  </data>
   <data name="Tab_Read" xml:space="preserve">
     <value>  Read a device  </value>
     <comment>Main tab 3</comment>
@@ -470,6 +482,24 @@
   </data>
   <data name="Write_Confirm" xml:space="preserve">
     <value>Ask for confirmation before each write</value>
+  </data>
+  <data name="Write_ConfirmText" xml:space="preserve">
+    <value>Write to address {0} ({1})?{4}{4}Value: {2}{4}Sent: {3}{4}Function: FC{5:D2}{4}{4}This changes the device.</value>
+  </data>
+  <data name="Write_Err_BadResponse" xml:space="preserve">
+    <value>The response was corrupted (CRC).</value>
+  </data>
+  <data name="Write_Err_Exception" xml:space="preserve">
+    <value>The device answered with Modbus exception {0:D2}.</value>
+  </data>
+  <data name="Write_Err_IllegalAddress" xml:space="preserve">
+    <value>The device refused this address (exception 02).</value>
+  </data>
+  <data name="Write_Err_IllegalFunction" xml:space="preserve">
+    <value>The device does not support this function (exception 01). Try the option "Use FC15/FC16 even for a single point".</value>
+  </data>
+  <data name="Write_Err_NoResponse" xml:space="preserve">
+    <value>No response from the device.</value>
   </data>
   <data name="Write_Info" xml:space="preserve">
     <value>{0} · {1} point(s), {2} writable</value>

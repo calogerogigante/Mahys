@@ -610,6 +610,24 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Write error: {0}.
+        /// </summary>
+        internal static string Msg_WriteException {
+            get {
+                return ResourceManager.GetString("Msg_WriteException", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Address {0}: write failed..
+        /// </summary>
+        internal static string Msg_WriteFailed {
+            get {
+                return ResourceManager.GetString("Msg_WriteFailed", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Open a profile in the &quot;Read a device&quot; tab first..
         /// </summary>
         internal static string Msg_WriteNeedsProfile {
@@ -1006,6 +1024,24 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} · address {1}: write accepted (FC{2:D2})..
+        /// </summary>
+        internal static string Status_WriteDone {
+            get {
+                return ResourceManager.GetString("Status_WriteDone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Writing….
+        /// </summary>
+        internal static string Status_Writing {
+            get {
+                return ResourceManager.GetString("Status_Writing", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to   Read a device  .
         /// </summary>
         internal static string Tab_Read {
@@ -1092,6 +1128,60 @@ namespace Mahys.App {
         internal static string Write_Confirm {
             get {
                 return ResourceManager.GetString("Write_Confirm", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Write to address {0} ({1})?{4}{4}Value: {2}{4}Sent: {3}{4}Function: FC{5:D2}{4}{4}This changes the device..
+        /// </summary>
+        internal static string Write_ConfirmText {
+            get {
+                return ResourceManager.GetString("Write_ConfirmText", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The response was corrupted (CRC)..
+        /// </summary>
+        internal static string Write_Err_BadResponse {
+            get {
+                return ResourceManager.GetString("Write_Err_BadResponse", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The device answered with Modbus exception {0:D2}..
+        /// </summary>
+        internal static string Write_Err_Exception {
+            get {
+                return ResourceManager.GetString("Write_Err_Exception", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The device refused this address (exception 02)..
+        /// </summary>
+        internal static string Write_Err_IllegalAddress {
+            get {
+                return ResourceManager.GetString("Write_Err_IllegalAddress", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to The device does not support this function (exception 01). Try the option &quot;Use FC15/FC16 even for a single point&quot;..
+        /// </summary>
+        internal static string Write_Err_IllegalFunction {
+            get {
+                return ResourceManager.GetString("Write_Err_IllegalFunction", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to No response from the device..
+        /// </summary>
+        internal static string Write_Err_NoResponse {
+            get {
+                return ResourceManager.GetString("Write_Err_NoResponse", resourceCulture);
             }
         }
         

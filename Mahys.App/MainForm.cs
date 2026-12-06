@@ -803,6 +803,7 @@ namespace Mahys.App
             lblWriteNotice.BackColor = Color.MistyRose;
             chkConfirmWrite.Checked = true;
             writeGrid.ValueRejected += writeGrid_ValueRejected;
+            writeGrid.ValueAccepted += writeGrid_ValueAccepted;
         }
 
         //################################################################################################
@@ -840,6 +841,130 @@ namespace Mahys.App
             string title = string.Format(Strings.Write_BadValue,
                                          e.Target.Point.Address, ReportOption.KindText(e.Target.Point.Kind));
             ShowMessage(title + Environment.NewLine + Environment.NewLine + reason);
+        }
+
+        //################################################################################################
+        // Quelle fonction Modbus partira : FC05/FC06 pour un seul point, FC16 pour plusieurs registres,
+        // FC15/FC16 si la case « même pour un seul point » est cochée.
+        private static int WriteFunctionCode(WriteTarget target, int wordCount, bool useMultiple)
+        {
+            if (target.Form.Function == ModbusFunction.ReadCoils)
+            {
+                return useMultiple ? 15 : 5;
+            }
+            return (wordCount == 1 && !useMultiple) ? 6 : 16;
+        }
+
+        //################################################################################################
+        private static string WriteFailureText(WriteResult result)
+        {
+            switch (result.Outcome)
+            {
+                case ProbeOutcome.IllegalAddress:
+                    return Strings.Write_Err_IllegalAddress;
+                case ProbeOutcome.OtherException:
+                    return (result.ExceptionCode == 1)
+                           ? Strings.Write_Err_IllegalFunction
+                           : string.Format(Strings.Write_Err_Exception, result.ExceptionCode);
+                case ProbeOutcome.BadResponse:
+                    return Strings.Write_Err_BadResponse;
+                default:
+                    return Strings.Write_Err_NoResponse;
+            }
+        }
+
+        //################################################################################################
+        // Une valeur valide a été saisie : on la confirme (si demandé), puis on l'écrit dans l'appareil.
+        private async void writeGrid_ValueAccepted(object sender, ValueAcceptedEventArgs e)
+        {
+            WriteTarget target = e.Target;
+            ushort address = target.Point.Address;
+            ushort[] words = e.Words;
+            bool useMultiple = chkUseMultiple.Checked;
+            int functionCode = WriteFunctionCode(target, words.Length, useMultiple);
+
+            // Une opération est déjà en cours : on n'en lance pas une deuxième.
+            if (scanning)
+            {
+                writeGrid.ClearEntry(e.RowIndex);
+                return;
+            }
+
+            string portName = cmbPort.Text;
+            if (string.IsNullOrEmpty(portName))
+            {
+                writeGrid.ClearEntry(e.RowIndex);
+                ShowMessage(Strings.Msg_NoPort);
+                return;
+            }
+
+            if (chkConfirmWrite.Checked)
+            {
+                string question = string.Format(Strings.Write_ConfirmText,
+                                                address, ReportOption.KindText(target.Point.Kind),
+                                                e.Text, string.Join(" ", words),
+                                                Environment.NewLine, functionCode);
+                DialogResult answer = MessageBox.Show(this, question, Strings.MainForm_Title,
+                                                      MessageBoxButtons.YesNo, MessageBoxIcon.Warning,
+                                                      MessageBoxDefaultButton.Button2);
+                if (answer != DialogResult.Yes)
+                {
+                    writeGrid.ClearEntry(e.RowIndex);
+                    return;
+                }
+            }
+
+            DeviceInfo device = GetDeviceInfo();
+            scanCts = new CancellationTokenSource();
+            lblScanStatus.Text = Strings.Status_Writing;
+            busyTab = tabWrite;
+            SetScanning(true);
+
+            WriteResult result = null;
+            string error = null;
+            try
+            {
+                result = await Task.Run(() =>
+                {
+                    using (SerialModbusConnection connection =
+                        SerialModbusConnection.Open(portName, device, ScanTimeoutMs))
+                    {
+                        ModbusWriter writer = connection.CreateWriter(device.SlaveId);
+                        if (target.Form.Function == ModbusFunction.ReadCoils)
+                        {
+                            return writer.WriteCoil(address, words[0] != 0, useMultiple);
+                        }
+                        return writer.WriteRegisters(address, words, useMultiple);
+                    }
+                });
+            }
+            catch (Exception ex)
+            {
+                error = ex.Message;
+            }
+
+            scanCts.Dispose();
+            scanCts = null;
+            SetScanning(false);
+
+            if (error != null)
+            {
+                writeGrid.ClearEntry(e.RowIndex);
+                ShowMessage(string.Format(Strings.Msg_WriteException, error));
+                return;
+            }
+
+            if (!result.Succeeded)
+            {
+                writeGrid.ClearEntry(e.RowIndex);
+                ShowMessage(string.Format(Strings.Msg_WriteFailed, address)
+                            + Environment.NewLine + Environment.NewLine + WriteFailureText(result));
+                return;
+            }
+
+            lblScanStatus.Text = string.Format(Strings.Status_WriteDone,
+                                               DateTime.Now.ToLongTimeString(), address, result.FunctionCode);
+            lblScanStatus.Visible = true;
         }
 
         //################################################################################################

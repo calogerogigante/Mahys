@@ -300,6 +300,12 @@
   <data name="Msg_ScanRunning" xml:space="preserve">
     <value>Un scan est en cours. Arrêtez-le avant de fermer la fenêtre.</value>
   </data>
+  <data name="Msg_WriteException" xml:space="preserve">
+    <value>Erreur d'écriture : {0}</value>
+  </data>
+  <data name="Msg_WriteFailed" xml:space="preserve">
+    <value>Adresse {0} : écriture échouée.</value>
+  </data>
   <data name="Msg_WriteNeedsProfile" xml:space="preserve">
     <value>Ouvrez d'abord un profil dans l'onglet " Lire un appareil ".</value>
   </data>
@@ -432,6 +438,12 @@
   <data name="Status_Stopped" xml:space="preserve">
     <value>Scan arrêté : {0} trouvées jusque-là.</value>
   </data>
+  <data name="Status_WriteDone" xml:space="preserve">
+    <value>{0} · adresse {1} : écriture acceptée (FC{2:D2}).</value>
+  </data>
+  <data name="Status_Writing" xml:space="preserve">
+    <value>Écriture…</value>
+  </data>
   <data name="Tab_Read" xml:space="preserve">
     <value>  Lire un appareil  </value>
   </data>
@@ -461,6 +473,24 @@
   </data>
   <data name="Write_Confirm" xml:space="preserve">
     <value>Demander une confirmation avant chaque écriture</value>
+  </data>
+  <data name="Write_ConfirmText" xml:space="preserve">
+    <value>Écrire à l'adresse {0} ({1}) ?{4}{4}Valeur : {2}{4}Envoyé : {3}{4}Fonction : FC{5:D2}{4}{4}Cela modifie l'appareil.</value>
+  </data>
+  <data name="Write_Err_BadResponse" xml:space="preserve">
+    <value>La réponse est corrompue (CRC).</value>
+  </data>
+  <data name="Write_Err_Exception" xml:space="preserve">
+    <value>L'appareil a répondu par l'exception Modbus {0:D2}.</value>
+  </data>
+  <data name="Write_Err_IllegalAddress" xml:space="preserve">
+    <value>L'appareil refuse cette adresse (exception 02).</value>
+  </data>
+  <data name="Write_Err_IllegalFunction" xml:space="preserve">
+    <value>L'appareil ne gère pas cette fonction (exception 01). Essaie l'option "Utiliser FC15/FC16 même pour un seul point".</value>
+  </data>
+  <data name="Write_Err_NoResponse" xml:space="preserve">
+    <value>Pas de réponse de l'appareil.</value>
   </data>
   <data name="Write_Info" xml:space="preserve">
     <value>{0} · {1} point(s), dont {2} inscriptible(s)</value>

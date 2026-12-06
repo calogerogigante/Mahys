@@ -38,6 +38,25 @@ namespace Mahys.App
         }
     }
 
+    /// <summary>Une valeur saisie est acceptée : elle peut être envoyée à l'appareil.</summary>
+    internal sealed class ValueAcceptedEventArgs : EventArgs
+    {
+        public int RowIndex { get; private set; }
+        public WriteTarget Target { get; private set; }
+        public ushort[] Words { get; private set; }
+
+        /// <summary>La valeur telle qu'elle est affichée dans la cellule (forme normalisée).</summary>
+        public string Text { get; private set; }
+
+        public ValueAcceptedEventArgs(int rowIndex, WriteTarget target, ushort[] words, string text)
+        {
+            RowIndex = rowIndex;
+            Target = target;
+            Words = words;
+            Text = text;
+        }
+    }
+
     /// <summary>
     /// Le tableau de l'onglet « Écrire dans un appareil » : un point du profil par ligne.
     /// On y saisit la nouvelle valeur ; elle est vérifiée avec le type du point.
@@ -58,6 +77,9 @@ namespace Mahys.App
 
         /// <summary>Une valeur saisie est refusée : c'est à la fenêtre d'en dire la raison.</summary>
         public event EventHandler<ValueRejectedEventArgs> ValueRejected;
+
+        /// <summary>Une valeur saisie est acceptée : c'est à la fenêtre de l'envoyer.</summary>
+        public event EventHandler<ValueAcceptedEventArgs> ValueAccepted;
 
         public WriteGrid()
         {
@@ -206,14 +228,35 @@ namespace Mahys.App
             // La cellule reprend la forme normalisée (comme à la lecture), sauf si elle s'afficherait
             // en tiret (float minuscule) : on garde alors le texte saisi.
             string shown = ValueFormatter.Format(target.Point.Kind, result.Words, target.Point.WordOrder);
-            row.Cells[ColNewValue].Value = (shown == ValueFormatter.Dash) ? text : shown;
+            string text2 = (shown == ValueFormatter.Dash) ? text : shown;
+            row.Cells[ColNewValue].Value = text2;
             row.Cells[ColToSend].Value = string.Join(" ", result.Words);
+
+            // L'envoi (avec sa question éventuelle) se fait après la fin de l'édition.
+            int rowIndex = e.RowIndex;
+            ushort[] words = result.Words;
+            BeginInvoke(new Action(() => OnValueAccepted(new ValueAcceptedEventArgs(rowIndex, target, words, text2))));
+        }
+
+        /// <summary>Vide la saisie d'une ligne (nouvelle valeur et registres à envoyer).</summary>
+        public void ClearEntry(int rowIndex)
+        {
+            ClearEntry(Rows[rowIndex]);
         }
 
         private void ClearEntry(DataGridViewRow row)
         {
             row.Cells[ColNewValue].Value = "";
             row.Cells[ColToSend].Value = "";
+        }
+
+        private void OnValueAccepted(ValueAcceptedEventArgs e)
+        {
+            EventHandler<ValueAcceptedEventArgs> handler = ValueAccepted;
+            if (handler != null)
+            {
+                handler(this, e);
+            }
         }
 
         private void OnValueRejected(ValueRejectedEventArgs e)
