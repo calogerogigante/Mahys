@@ -153,6 +153,9 @@
   <data name="Col_NewValue" xml:space="preserve">
     <value>New value</value>
   </data>
+  <data name="Col_ReadBack" xml:space="preserve">
+    <value>Read back</value>
+  </data>
   <data name="Col_Status" xml:space="preserve">
     <value>Status</value>
   </data>
@@ -443,8 +446,17 @@
   <data name="Status_Stopped" xml:space="preserve">
     <value>Scan stopped: {0} found so far.</value>
   </data>
+  <data name="Status_WriteDiffers" xml:space="preserve">
+    <value>{0} · address {1}: write accepted (FC{2:D2}), but the device now holds a different value.</value>
+  </data>
   <data name="Status_WriteDone" xml:space="preserve">
     <value>{0} · address {1}: write accepted (FC{2:D2}).</value>
+  </data>
+  <data name="Status_WriteNoReadBack" xml:space="preserve">
+    <value>{0} · address {1}: write accepted (FC{2:D2}), but the read-back failed.</value>
+  </data>
+  <data name="Status_WriteVerified" xml:space="preserve">
+    <value>{0} · address {1}: write accepted (FC{2:D2}), the value read back matches.</value>
   </data>
   <data name="Status_Writing" xml:space="preserve">
     <value>Writing…</value>

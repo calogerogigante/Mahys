@@ -921,6 +921,7 @@ namespace Mahys.App
             SetScanning(true);
 
             WriteResult result = null;
+            ProbeResult readBack = null;
             string error = null;
             try
             {
@@ -930,11 +931,23 @@ namespace Mahys.App
                         SerialModbusConnection.Open(portName, device, ScanTimeoutMs))
                     {
                         ModbusWriter writer = connection.CreateWriter(device.SlaveId);
+                        WriteResult written;
                         if (target.Form.Function == ModbusFunction.ReadCoils)
                         {
-                            return writer.WriteCoil(address, words[0] != 0, useMultiple);
+                            written = writer.WriteCoil(address, words[0] != 0, useMultiple);
                         }
-                        return writer.WriteRegisters(address, words, useMultiple);
+                        else
+                        {
+                            written = writer.WriteRegisters(address, words, useMultiple);
+                        }
+
+                        // Écriture acceptée : on relit le même point, sur la même connexion.
+                        if (written.Succeeded)
+                        {
+                            ModbusProbe probe = connection.CreateProbe(device.SlaveId);
+                            readBack = probe.Probe(target.Form.Function, address, target.Form.Count);
+                        }
+                        return written;
                     }
                 });
             }
@@ -962,7 +975,15 @@ namespace Mahys.App
                 return;
             }
 
-            lblScanStatus.Text = string.Format(Strings.Status_WriteDone,
+            bool matches = readBack != null && readBack.Exists
+                           && readBack.Values.Count == words.Length
+                           && readBack.Values.SequenceEqual(words);
+            writeGrid.ShowReadBack(e.RowIndex, readBack, matches);
+
+            string statusFormat = (readBack == null || !readBack.Exists) ? Strings.Status_WriteNoReadBack
+                                : matches ? Strings.Status_WriteVerified
+                                : Strings.Status_WriteDiffers;
+            lblScanStatus.Text = string.Format(statusFormat,
                                                DateTime.Now.ToLongTimeString(), address, result.FunctionCode);
             lblScanStatus.Visible = true;
         }

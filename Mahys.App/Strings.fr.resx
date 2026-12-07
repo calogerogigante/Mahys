@@ -153,6 +153,9 @@
   <data name="Col_NewValue" xml:space="preserve">
     <value>Nouvelle valeur</value>
   </data>
+  <data name="Col_ReadBack" xml:space="preserve">
+    <value>Valeur relue</value>
+  </data>
   <data name="Col_Status" xml:space="preserve">
     <value>État</value>
   </data>
@@ -438,8 +441,17 @@
   <data name="Status_Stopped" xml:space="preserve">
     <value>Scan arrêté : {0} trouvées jusque-là.</value>
   </data>
+  <data name="Status_WriteDiffers" xml:space="preserve">
+    <value>{0} · adresse {1} : écriture acceptée (FC{2:D2}), mais l'appareil contient une valeur différente.</value>
+  </data>
   <data name="Status_WriteDone" xml:space="preserve">
     <value>{0} · adresse {1} : écriture acceptée (FC{2:D2}).</value>
+  </data>
+  <data name="Status_WriteNoReadBack" xml:space="preserve">
+    <value>{0} · adresse {1} : écriture acceptée (FC{2:D2}), mais la relecture a échoué.</value>
+  </data>
+  <data name="Status_WriteVerified" xml:space="preserve">
+    <value>{0} · adresse {1} : écriture acceptée (FC{2:D2}), la valeur relue correspond.</value>
   </data>
   <data name="Status_Writing" xml:space="preserve">
     <value>Écriture…</value>

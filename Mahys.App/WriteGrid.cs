@@ -70,7 +70,8 @@ namespace Mahys.App
         private const int ColAtScan = 4;
         private const int ColNewValue = 5;
         private const int ColToSend = 6;
-        private const int ColDescription = 7;
+        private const int ColReadBack = 7;
+        private const int ColDescription = 8;
 
         /// <summary>Combien de points du profil peuvent être écrits (FC01 et FC03).</summary>
         public int WritableCount { get; private set; }
@@ -101,6 +102,7 @@ namespace Mahys.App
             AddColumn("colAtScan", 140, 100, true);
             AddColumn("colNewValue", 140, 100, true);
             AddColumn("colToSend", 140, 100, true);
+            AddColumn("colReadBack", 140, 100, true);
             AddColumn("colDescription", 200, 160, false);
 
             // Seule la colonne « Nouvelle valeur » s'édite (et pas pour les points en lecture seule).
@@ -118,6 +120,7 @@ namespace Mahys.App
             Columns["colAtScan"].HeaderText = Strings.Col_AtScan;
             Columns["colNewValue"].HeaderText = Strings.Col_NewValue;
             Columns["colToSend"].HeaderText = Strings.Col_ToSend;
+            Columns["colReadBack"].HeaderText = Strings.Col_ReadBack;
             Columns["colDescription"].HeaderText = Strings.Col_Description;
 
             foreach (DataGridViewRow row in Rows)
@@ -165,6 +168,7 @@ namespace Mahys.App
                         : ValueFormatter.Format(point.Kind, point.Values, point.WordOrder);
                     row.Cells[ColNewValue].Value = "";
                     row.Cells[ColToSend].Value = "";
+                    row.Cells[ColReadBack].Value = "";
                     row.Cells[ColDescription].Value = point.Description;
 
                     if (!target.Writable)
@@ -204,6 +208,7 @@ namespace Mahys.App
 
             DataGridViewRow row = Rows[e.RowIndex];
             WriteTarget target = (WriteTarget)row.Tag;
+            row.Cells[ColReadBack].Value = "";
             string text = Convert.ToString(row.Cells[ColNewValue].Value, CultureInfo.CurrentCulture);
             text = (text ?? "").Trim();
 
@@ -248,6 +253,24 @@ namespace Mahys.App
         {
             row.Cells[ColNewValue].Value = "";
             row.Cells[ColToSend].Value = "";
+        }
+
+        /// <summary>Affiche ce que l'appareil contient après l'écriture : vert si identique, rouge sinon.</summary>
+        public void ShowReadBack(int rowIndex, ProbeResult readBack, bool matches)
+        {
+            DataGridViewRow row = Rows[rowIndex];
+            WriteTarget target = (WriteTarget)row.Tag;
+            DataGridViewCell cell = row.Cells[ColReadBack];
+
+            if (readBack == null || !readBack.Exists)
+            {
+                cell.Value = ValueFormatter.Dash;
+                cell.Style.ForeColor = Color.Firebrick;
+                return;
+            }
+
+            cell.Value = ValueFormatter.Format(target.Point.Kind, readBack.Values.ToArray(), target.Point.WordOrder);
+            cell.Style.ForeColor = matches ? Color.SeaGreen : Color.Firebrick;
         }
 
         private void OnValueAccepted(ValueAcceptedEventArgs e)

@@ -169,6 +169,15 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Read back.
+        /// </summary>
+        internal static string Col_ReadBack {
+            get {
+                return ResourceManager.GetString("Col_ReadBack", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Status.
         /// </summary>
         internal static string Col_Status {
@@ -1024,11 +1033,38 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to {0} · address {1}: write accepted (FC{2:D2}), but the device now holds a different value..
+        /// </summary>
+        internal static string Status_WriteDiffers {
+            get {
+                return ResourceManager.GetString("Status_WriteDiffers", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to {0} · address {1}: write accepted (FC{2:D2})..
         /// </summary>
         internal static string Status_WriteDone {
             get {
                 return ResourceManager.GetString("Status_WriteDone", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} · address {1}: write accepted (FC{2:D2}), but the read-back failed..
+        /// </summary>
+        internal static string Status_WriteNoReadBack {
+            get {
+                return ResourceManager.GetString("Status_WriteNoReadBack", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} · address {1}: write accepted (FC{2:D2}), the value read back matches..
+        /// </summary>
+        internal static string Status_WriteVerified {
+            get {
+                return ResourceManager.GetString("Status_WriteVerified", resourceCulture);
             }
         }
         
