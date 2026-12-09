@@ -25,6 +25,10 @@ namespace Mahys.FakeSlave
         private readonly Dictionary<int, T> _points = new Dictionary<int, T>();
         private readonly Dictionary<int, Groupe> _groupes = new Dictionary<int, Groupe>();
 
+        // Comportements « capricieux » : un plafond à l'écriture, ou une écriture ignorée.
+        private readonly Dictionary<int, T> _plafonds = new Dictionary<int, T>();
+        private readonly HashSet<int> _ecrituresIgnorees = new HashSet<int>();
+
         public SparsePointSource(string nom)
         {
             _nom = nom;
@@ -52,6 +56,21 @@ namespace Mahys.FakeSlave
                 _points[start + i] = values[i];
                 _groupes[start + i] = groupe;
             }
+        }
+
+        /// <summary>
+        /// L'appareil accepte l'écriture mais plafonne la valeur : une valeur plus grande
+        /// que le maximum est remplacée par le maximum.
+        /// </summary>
+        public void SetCeiling(ushort address, T maximum)
+        {
+            _plafonds[address] = maximum;
+        }
+
+        /// <summary>L'appareil répond « OK » à l'écriture mais ne change pas la valeur.</summary>
+        public void SetWriteIgnored(ushort address)
+        {
+            _ecrituresIgnorees.Add(address);
         }
 
         public T[] ReadPoints(ushort startAddress, ushort numberOfPoints)
@@ -109,12 +128,30 @@ namespace Mahys.FakeSlave
                 }
             }
 
+            string remarque = "";
             for (int i = 0; i < points.Length; i++)
             {
-                _points[startAddress + i] = points[i];
+                int address = startAddress + i;
+
+                if (_ecrituresIgnorees.Contains(address))
+                {
+                    remarque += " [@" + address + " : écriture ignorée]";
+                    continue;
+                }
+
+                T value = points[i];
+                T plafond;
+                if (_plafonds.TryGetValue(address, out plafond)
+                    && Comparer<T>.Default.Compare(value, plafond) > 0)
+                {
+                    remarque += " [@" + address + " : borné à " + plafond + "]";
+                    value = plafond;
+                }
+
+                _points[address] = value;
             }
 
-            Journal("écriture @" + startAddress + " x" + points.Length + " -> ok");
+            Journal("écriture @" + startAddress + " x" + points.Length + " -> ok" + remarque);
         }
 
         private void Journal(string message)

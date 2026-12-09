@@ -170,6 +170,12 @@ namespace Mahys.FakeSlave
                 store.HoldingRegisters.Set((ushort)(100 + i), (ushort)(1000 + i));
             }
 
+            // Deux registres « capricieux » pour tester la relecture après écriture :
+            //   108 : l'appareil plafonne à 1500
+            //   109 : l'appareil accepte l'écriture mais l'ignore
+            store.HoldingRegisters.SetCeiling(108, 1500);
+            store.HoldingRegisters.SetWriteIgnored(109);
+
             // FC03 : un float 123.456 sur 2 registres (200-201), mot de poids fort d'abord
             uint bits = BitConverter.ToUInt32(BitConverter.GetBytes(123.456f), 0);
             store.HoldingRegisters.Set(200, (ushort)(bits >> 16));
