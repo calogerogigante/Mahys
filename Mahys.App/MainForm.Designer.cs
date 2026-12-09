@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(MainForm));
             this.mainMenu = new System.Windows.Forms.MenuStrip();
             this.menuFile = new System.Windows.Forms.ToolStripMenuItem();
             this.menuFileExit = new System.Windows.Forms.ToolStripMenuItem();
@@ -113,10 +114,10 @@
             this.btnOpenProfile = new System.Windows.Forms.Button();
             this.tabWrite = new System.Windows.Forms.TabPage();
             this.panWriteTop = new System.Windows.Forms.Panel();
-            this.lblWriteNotice = new System.Windows.Forms.Label();
-            this.lblWriteInfo = new System.Windows.Forms.Label();
-            this.chkConfirmWrite = new System.Windows.Forms.CheckBox();
             this.chkUseMultiple = new System.Windows.Forms.CheckBox();
+            this.chkConfirmWrite = new System.Windows.Forms.CheckBox();
+            this.lblWriteInfo = new System.Windows.Forms.Label();
+            this.lblWriteNotice = new System.Windows.Forms.Label();
             this.mainMenu.SuspendLayout();
             this.panTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
@@ -990,6 +991,34 @@
             this.panWriteTop.Size = new System.Drawing.Size(1260, 130);
             this.panWriteTop.TabIndex = 0;
             // 
+            // chkUseMultiple
+            // 
+            this.chkUseMultiple.AutoSize = true;
+            this.chkUseMultiple.Location = new System.Drawing.Point(8, 104);
+            this.chkUseMultiple.Name = "chkUseMultiple";
+            this.chkUseMultiple.Size = new System.Drawing.Size(80, 17);
+            this.chkUseMultiple.TabIndex = 3;
+            this.chkUseMultiple.Text = "checkBox1";
+            this.chkUseMultiple.UseVisualStyleBackColor = true;
+            // 
+            // chkConfirmWrite
+            // 
+            this.chkConfirmWrite.AutoSize = true;
+            this.chkConfirmWrite.Location = new System.Drawing.Point(8, 82);
+            this.chkConfirmWrite.Name = "chkConfirmWrite";
+            this.chkConfirmWrite.Size = new System.Drawing.Size(80, 17);
+            this.chkConfirmWrite.TabIndex = 2;
+            this.chkConfirmWrite.Text = "checkBox1";
+            this.chkConfirmWrite.UseVisualStyleBackColor = true;
+            // 
+            // lblWriteInfo
+            // 
+            this.lblWriteInfo.Location = new System.Drawing.Point(8, 58);
+            this.lblWriteInfo.Name = "lblWriteInfo";
+            this.lblWriteInfo.Size = new System.Drawing.Size(800, 20);
+            this.lblWriteInfo.TabIndex = 1;
+            this.lblWriteInfo.Text = "label1";
+            // 
             // lblWriteNotice
             // 
             this.lblWriteNotice.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
@@ -1002,34 +1031,6 @@
             this.lblWriteNotice.Text = "label1";
             this.lblWriteNotice.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // lblWriteInfo
-            // 
-            this.lblWriteInfo.Location = new System.Drawing.Point(8, 58);
-            this.lblWriteInfo.Name = "lblWriteInfo";
-            this.lblWriteInfo.Size = new System.Drawing.Size(800, 20);
-            this.lblWriteInfo.TabIndex = 1;
-            this.lblWriteInfo.Text = "label1";
-            // 
-            // chkConfirmWrite
-            // 
-            this.chkConfirmWrite.AutoSize = true;
-            this.chkConfirmWrite.Location = new System.Drawing.Point(8, 82);
-            this.chkConfirmWrite.Name = "chkConfirmWrite";
-            this.chkConfirmWrite.Size = new System.Drawing.Size(80, 17);
-            this.chkConfirmWrite.TabIndex = 2;
-            this.chkConfirmWrite.Text = "checkBox1";
-            this.chkConfirmWrite.UseVisualStyleBackColor = true;
-            // 
-            // chkUseMultiple
-            // 
-            this.chkUseMultiple.AutoSize = true;
-            this.chkUseMultiple.Location = new System.Drawing.Point(8, 104);
-            this.chkUseMultiple.Name = "chkUseMultiple";
-            this.chkUseMultiple.Size = new System.Drawing.Size(80, 17);
-            this.chkUseMultiple.TabIndex = 3;
-            this.chkUseMultiple.Text = "checkBox1";
-            this.chkUseMultiple.UseVisualStyleBackColor = true;
-            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1038,6 +1039,7 @@
             this.Controls.Add(this.tabMain);
             this.Controls.Add(this.panTop);
             this.Controls.Add(this.mainMenu);
+            this.Icon = ((System.Drawing.Icon)(resources.GetObject("$this.Icon")));
             this.MainMenuStrip = this.mainMenu;
             this.MinimumSize = new System.Drawing.Size(1290, 850);
             this.Name = "MainForm";
