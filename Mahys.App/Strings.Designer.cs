@@ -457,6 +457,24 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Open a device profile….
+        /// </summary>
+        internal static string Menu_FileOpenProfile {
+            get {
+                return ResourceManager.GetString("Menu_FileOpenProfile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Save device profile….
+        /// </summary>
+        internal static string Menu_FileSaveProfile {
+            get {
+                return ResourceManager.GetString("Menu_FileSaveProfile", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Help.
         /// </summary>
         internal static string Menu_Help {

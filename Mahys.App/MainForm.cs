@@ -91,6 +91,7 @@ namespace Mahys.App
             menuViewStripes.Click += menuViewStripes_Click;
             menuViewResetColors.Click += menuViewResetColors_Click;
             menuFileExit.Click += menuFileExit_Click;
+            BuildFileMenu();
             menuHelpAbout.Click += menuHelpAbout_Click;
             menuHelpProject.Click += menuHelpProject_Click;
             menuViewReadColor.Click += menuViewReadColor_Click;
@@ -177,6 +178,8 @@ namespace Mahys.App
 
             menuFile.Text = Strings.Menu_File;
             menuFileExit.Text = Strings.Menu_FileExit;
+            menuFileOpenProfile.Text = Strings.Menu_FileOpenProfile;
+            menuFileSaveProfile.Text = Strings.Menu_FileSaveProfile;
             menuHelp.Text = Strings.Menu_Help;
             menuHelpAbout.Text = Strings.Menu_HelpAbout;
             menuHelpProject.Text = Strings.Menu_HelpProject;
@@ -599,6 +602,7 @@ namespace Mahys.App
             btnCheckAll.Enabled = any;
             btnUncheckAll.Enabled = any;
             btnSaveProfile.Enabled = (lastReport != null && reportGrid.KeptCount > 0);
+            UpdateFileMenu();
         }
 
         //################################################################################################
@@ -995,6 +999,7 @@ namespace Mahys.App
             btnReadNow.Enabled = !scanning && readProfile != null;
             btnReadStop.Enabled = scanning && busyTab == tabRead;
             chkAutoRefresh.Enabled = readProfile != null && (!scanning || autoRunning);
+            UpdateFileMenu();
         }
 
         //################################################################################################
@@ -1341,6 +1346,60 @@ namespace Mahys.App
         private void menuFileExit_Click(object sender, EventArgs e)
         {
             Close();
+        }
+
+        //################################################################################################
+        private ToolStripMenuItem menuFileOpenProfile;
+        private ToolStripMenuItem menuFileSaveProfile;
+
+        //################################################################################################
+        // Ajoute « Ouvrir un profil » et « Enregistrer le profil » au menu Fichier, avant « Quitter ».
+        private void BuildFileMenu()
+        {
+            menuFileOpenProfile = new ToolStripMenuItem();
+            menuFileOpenProfile.ShortcutKeys = Keys.Control | Keys.O;
+            menuFileOpenProfile.Click += menuFileOpenProfile_Click;
+
+            menuFileSaveProfile = new ToolStripMenuItem();
+            menuFileSaveProfile.ShortcutKeys = Keys.Control | Keys.S;
+            menuFileSaveProfile.Enabled = false;
+            menuFileSaveProfile.Click += menuFileSaveProfile_Click;
+
+            menuFile.DropDownItems.Insert(0, menuFileOpenProfile);
+            menuFile.DropDownItems.Insert(1, menuFileSaveProfile);
+            menuFile.DropDownItems.Insert(2, new ToolStripSeparator());
+        }
+
+        //################################################################################################
+        // Active ou grise les entrées du menu Fichier selon l'état du programme.
+        private void UpdateFileMenu()
+        {
+            if (menuFileOpenProfile == null)
+            {
+                return;
+            }
+
+            menuFileOpenProfile.Enabled = !scanning;
+            menuFileSaveProfile.Enabled = !scanning && lastReport != null && reportGrid.KeptCount > 0;
+        }
+
+        //################################################################################################
+        private void menuFileOpenProfile_Click(object sender, EventArgs e)
+        {
+            ScanProfile before = readProfile;
+            btnOpenProfile_Click(sender, e);
+
+            // Si un profil a bien été chargé (et pas seulement annulé), on montre l'onglet de lecture.
+            if (readProfile != before)
+            {
+                tabMain.SelectedTab = tabRead;
+            }
+        }
+
+        //################################################################################################
+        private void menuFileSaveProfile_Click(object sender, EventArgs e)
+        {
+            btnSaveProfile_Click(sender, e);
         }
 
         //################################################################################################

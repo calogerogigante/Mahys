@@ -253,6 +253,12 @@
   <data name="Menu_FileExit" xml:space="preserve">
     <value>Exit</value>
   </data>
+  <data name="Menu_FileOpenProfile" xml:space="preserve">
+    <value>Open a device profile…</value>
+  </data>
+  <data name="Menu_FileSaveProfile" xml:space="preserve">
+    <value>Save device profile…</value>
+  </data>
   <data name="Menu_Help" xml:space="preserve">
     <value>Help</value>
   </data>

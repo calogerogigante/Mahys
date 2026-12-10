@@ -249,6 +249,12 @@
   <data name="Menu_FileExit" xml:space="preserve">
     <value>Quitter</value>
   </data>
+  <data name="Menu_FileOpenProfile" xml:space="preserve">
+    <value>Ouvrir un profil d'appareil…</value>
+  </data>
+  <data name="Menu_FileSaveProfile" xml:space="preserve">
+    <value>Enregistrer le profil d'appareil…</value>
+  </data>
   <data name="Menu_Help" xml:space="preserve">
     <value>Aide</value>
   </data>
