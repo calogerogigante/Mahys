@@ -460,7 +460,7 @@
             this.tabForms.Controls.Add(this.tabPage1);
             this.tabForms.Controls.Add(this.tabPage2);
             this.tabForms.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tabForms.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tabForms.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tabForms.Location = new System.Drawing.Point(3, 210);
             this.tabForms.Name = "tabForms";
             this.tabForms.Padding = new System.Drawing.Point(18, 5);
