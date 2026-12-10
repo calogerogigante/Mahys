@@ -290,6 +290,9 @@
   <data name="Msg_BadProfile" xml:space="preserve">
     <value>This file is not a valid Mahys profile: {0}</value>
   </data>
+  <data name="Msg_ConfirmClose" xml:space="preserve">
+    <value>Are you sure you want to close Mahys ?</value>
+  </data>
   <data name="Msg_NoForm" xml:space="preserve">
     <value>Tick at least one read form.</value>
   </data>

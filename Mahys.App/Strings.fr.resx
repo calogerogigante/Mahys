@@ -285,6 +285,9 @@
   <data name="Msg_BadProfile" xml:space="preserve">
     <value>Ce fichier n'est pas un profil Mahys valide : {0}</value>
   </data>
+  <data name="Msg_ConfirmClose" xml:space="preserve">
+    <value>Êtes-vous sûr de vouloir fermer le programme Mahys ?</value>
+  </data>
   <data name="Msg_NoForm" xml:space="preserve">
     <value>Cochez au moins une forme de lecture.</value>
   </data>

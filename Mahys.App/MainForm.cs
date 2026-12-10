@@ -1441,6 +1441,21 @@ namespace Mahys.App
                 ShowMessage(Strings.Msg_ScanRunning);
                 return;
             }
+
+            // Fermeture demandée par l'utilisateur (croix, Alt+F4, menu Quitter) : on confirme.
+            // Pas pour l'arrêt de Windows, qu'on ne doit pas retarder.
+            if (e.CloseReason == CloseReason.UserClosing)
+            {
+                DialogResult answer = MessageBox.Show(this, Strings.Msg_ConfirmClose, Strings.MainForm_Title,
+                                                      MessageBoxButtons.YesNo, MessageBoxIcon.Question,
+                                                      MessageBoxDefaultButton.Button2);
+                if (answer != DialogResult.Yes)
+                {
+                    e.Cancel = true;
+                    return;
+                }
+            }
+
             base.OnFormClosing(e);
         }
 

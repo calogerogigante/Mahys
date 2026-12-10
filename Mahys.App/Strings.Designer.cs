@@ -565,6 +565,15 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Are you sure you want to close Mahys ?.
+        /// </summary>
+        internal static string Msg_ConfirmClose {
+            get {
+                return ResourceManager.GetString("Msg_ConfirmClose", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Tick at least one read form..
         /// </summary>
         internal static string Msg_NoForm {
