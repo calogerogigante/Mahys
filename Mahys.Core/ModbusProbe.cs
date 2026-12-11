@@ -16,6 +16,9 @@ namespace Mahys.Core
         private const int MaxRegisters = 125;
         private const int MaxBits = 2000;
 
+        // Test : pause avant chaque requête, pour laisser à l'appareil le temps de se remettre
+        private const int InterRequestDelayMs = 30;
+
         private readonly IModbusMaster _master;
         private readonly byte _slaveId;
 
@@ -42,6 +45,8 @@ namespace Mahys.Core
                 throw new ArgumentOutOfRangeException("count",
                     "La lecture dépasserait l'adresse 65535.");
             }
+
+            System.Threading.Thread.Sleep(InterRequestDelayMs);
 
             try
             {
