@@ -26,6 +26,9 @@ namespace Mahys.App
         private bool scanning;
 
         private const int ScanTimeoutMs = 500;
+        // Interrupteur de développement : à true, un fichier de débogage est écrit à côté de l'exécutable
+        // à la fin de chaque scan (Mahys-debug-AAAAMMJJ-HHMMSS.txt). À remettre à false avant une release.
+        private const bool WriteDebugFile = true;
         private CancellationTokenSource scanCts;
         private ScanReport lastReport;
         private List<ReadForm> scanForms = new List<ReadForm>();
@@ -461,6 +464,10 @@ namespace Mahys.App
             lastDevice = device;
             lastRanges = rangeSet;
             lastScanDate = DateTime.Now;
+            if (WriteDebugFile)
+            {
+                SaveDebugFile(portName);
+            }
             UpdateFormTabs(report);
             FillGrids(report);
             UpdateGridNote();
@@ -469,6 +476,26 @@ namespace Mahys.App
             string format = stopped ? Strings.Status_Stopped : Strings.Status_Done;
             lblScanStatus.Text = string.Format(format, report.TotalFound);
             lblScanStatus.Visible = true;
+        }
+
+        //################################################################################################
+        // Écrit un fichier texte de débogage à côté de l'exécutable, avec tout ce que le dernier scan a obtenu.
+        private void SaveDebugFile(string portName)
+        {
+            string fileName = "Mahys-debug-"
+                + DateTime.Now.ToString("yyyyMMdd-HHmmss", CultureInfo.InvariantCulture) + ".txt";
+            string path = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, fileName);
+
+            try
+            {
+                string content = DebugReport.Build(lastReport, lastDevice, lastRanges, lastScanDate,
+                                                   scanForms, portName, ScanTimeoutMs, radHighWord.Checked);
+                System.IO.File.WriteAllText(path, content, new System.Text.UTF8Encoding(true));
+            }
+            catch (Exception ex)
+            {
+                ShowMessage("Debug file: " + ex.Message);
+            }
         }
 
         //################################################################################################
