@@ -232,6 +232,15 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Pause.
+        /// </summary>
+        internal static string Comm_Pause {
+            get {
+                return ResourceManager.GetString("Comm_Pause", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to COM port.
         /// </summary>
         internal static string Comm_Port {
@@ -264,6 +273,15 @@ namespace Mahys.App {
         internal static string Comm_StopBits {
             get {
                 return ResourceManager.GetString("Comm_StopBits", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Timeout.
+        /// </summary>
+        internal static string Comm_Timeout {
+            get {
+                return ResourceManager.GetString("Comm_Timeout", resourceCulture);
             }
         }
         
@@ -1137,6 +1155,24 @@ namespace Mahys.App {
         internal static string Tab_Write {
             get {
                 return ResourceManager.GetString("Tab_Write", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Delay (ms) before each request. Some devices lose a request sent too soon after a reply..
+        /// </summary>
+        internal static string Tip_Pause {
+            get {
+                return ResourceManager.GetString("Tip_Pause", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Maximum time (ms) to wait for a reply before counting the request as unanswered..
+        /// </summary>
+        internal static string Tip_Timeout {
+            get {
+                return ResourceManager.GetString("Tip_Timeout", resourceCulture);
             }
         }
         

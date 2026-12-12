@@ -16,16 +16,15 @@ namespace Mahys.Core
         private const int MaxRegisters = 125;
         private const int MaxBits = 2000;
 
-        // Test : pause avant chaque requête, pour laisser à l'appareil le temps de se remettre
-        private const int InterRequestDelayMs = 30;
-
         private readonly IModbusMaster _master;
         private readonly byte _slaveId;
+        private readonly int _pauseMs;
 
-        public ModbusProbe(IModbusMaster master, byte slaveId)
+        public ModbusProbe(IModbusMaster master, byte slaveId, int pauseMs = 30)
         {
             _master = master;
             _slaveId = slaveId;
+            _pauseMs = pauseMs;
         }
 
         public ProbeResult Probe(ModbusFunction function, ushort address, int count = 1)
@@ -46,7 +45,10 @@ namespace Mahys.Core
                     "La lecture dépasserait l'adresse 65535.");
             }
 
-            System.Threading.Thread.Sleep(InterRequestDelayMs);
+            if (_pauseMs > 0)
+            {
+                System.Threading.Thread.Sleep(_pauseMs);
+            }
 
             try
             {

@@ -19,11 +19,13 @@ namespace Mahys.Core
 
         private readonly IModbusMaster _master;
         private readonly byte _slaveId;
+        private readonly int _pauseMs;
 
-        public ModbusWriter(IModbusMaster master, byte slaveId)
+        public ModbusWriter(IModbusMaster master, byte slaveId, int pauseMs = 30)
         {
             _master = master;
             _slaveId = slaveId;
+            _pauseMs = pauseMs;
         }
 
         /// <summary>Écrit un coil : FC05, ou FC15 si useMultiple est vrai.</summary>
@@ -94,8 +96,13 @@ namespace Mahys.Core
                            () => _master.WriteMultipleRegisters(_slaveId, address, values));
         }
 
-        private static WriteResult Execute(int functionCode, ushort address, int count, Action write)
+        private WriteResult Execute(int functionCode, ushort address, int count, Action write)
         {
+            if (_pauseMs > 0)
+            {
+                System.Threading.Thread.Sleep(_pauseMs);
+            }
+
             try
             {
                 write();

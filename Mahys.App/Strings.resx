@@ -174,6 +174,9 @@
   <data name="Comm_Parity" xml:space="preserve">
     <value>Parity</value>
   </data>
+  <data name="Comm_Pause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
   <data name="Comm_Port" xml:space="preserve">
     <value>COM port</value>
     <comment>Label of the port list</comment>
@@ -187,6 +190,9 @@
   </data>
   <data name="Comm_StopBits" xml:space="preserve">
     <value>Stop bits</value>
+  </data>
+  <data name="Comm_Timeout" xml:space="preserve">
+    <value>Timeout</value>
   </data>
   <data name="Comm_Title" xml:space="preserve">
     <value>Communication</value>
@@ -485,6 +491,12 @@
   <data name="Tab_Write" xml:space="preserve">
     <value>  Write to a device  </value>
     <comment>Main tab 4</comment>
+  </data>
+  <data name="Tip_Pause" xml:space="preserve">
+    <value>Delay (ms) before each request. Some devices lose a request sent too soon after a reply.</value>
+  </data>
+  <data name="Tip_Timeout" xml:space="preserve">
+    <value>Maximum time (ms) to wait for a reply before counting the request as unanswered.</value>
   </data>
   <data name="Word_High" xml:space="preserve">
     <value>High word first</value>

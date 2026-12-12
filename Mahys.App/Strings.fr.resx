@@ -174,6 +174,9 @@
   <data name="Comm_Parity" xml:space="preserve">
     <value>Parité</value>
   </data>
+  <data name="Comm_Pause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
   <data name="Comm_Port" xml:space="preserve">
     <value>Port COM</value>
   </data>
@@ -185,6 +188,9 @@
   </data>
   <data name="Comm_StopBits" xml:space="preserve">
     <value>Bits d'arrêt</value>
+  </data>
+  <data name="Comm_Timeout" xml:space="preserve">
+    <value>Délai de réponse</value>
   </data>
   <data name="Comm_Title" xml:space="preserve">
     <value>Communication</value>
@@ -476,6 +482,12 @@
   </data>
   <data name="Tab_Write" xml:space="preserve">
     <value>  Écrire dans un appareil  </value>
+  </data>
+  <data name="Tip_Pause" xml:space="preserve">
+    <value>Délai (ms) avant chaque requête. Certains appareils perdent une requête envoyée trop vite après une réponse.</value>
+  </data>
+  <data name="Tip_Timeout" xml:space="preserve">
+    <value>Temps maximal (ms) d'attente d'une réponse avant de compter la requête comme sans réponse.</value>
   </data>
   <data name="Word_High" xml:space="preserve">
     <value>Mot de poids fort en premier</value>

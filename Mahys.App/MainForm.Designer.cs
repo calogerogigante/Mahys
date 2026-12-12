@@ -118,6 +118,10 @@
             this.chkConfirmWrite = new System.Windows.Forms.CheckBox();
             this.lblWriteInfo = new System.Windows.Forms.Label();
             this.lblWriteNotice = new System.Windows.Forms.Label();
+            this.lblPause = new System.Windows.Forms.Label();
+            this.nudPause = new System.Windows.Forms.NumericUpDown();
+            this.lblTimeout = new System.Windows.Forms.Label();
+            this.nudTimeout = new System.Windows.Forms.NumericUpDown();
             this.mainMenu.SuspendLayout();
             this.panTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
@@ -138,6 +142,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.nudInterval)).BeginInit();
             this.tabWrite.SuspendLayout();
             this.panWriteTop.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudPause)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudTimeout)).BeginInit();
             this.SuspendLayout();
             // 
             // mainMenu
@@ -294,6 +300,10 @@
             // 
             this.grpCommunication.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.grpCommunication.Controls.Add(this.nudTimeout);
+            this.grpCommunication.Controls.Add(this.lblTimeout);
+            this.grpCommunication.Controls.Add(this.nudPause);
+            this.grpCommunication.Controls.Add(this.lblPause);
             this.grpCommunication.Controls.Add(this.lblStopBits);
             this.grpCommunication.Controls.Add(this.cmbStopBits);
             this.grpCommunication.Controls.Add(this.lblDataBits);
@@ -1031,6 +1041,70 @@
             this.lblWriteNotice.Text = "label1";
             this.lblWriteNotice.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
+            // lblPause
+            // 
+            this.lblPause.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblPause.AutoSize = true;
+            this.lblPause.Location = new System.Drawing.Point(983, 18);
+            this.lblPause.Name = "lblPause";
+            this.lblPause.Size = new System.Drawing.Size(37, 13);
+            this.lblPause.TabIndex = 13;
+            this.lblPause.Text = "Pause";
+            // 
+            // nudPause
+            // 
+            this.nudPause.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.nudPause.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(241)))), ((int)(((byte)(251)))));
+            this.nudPause.Location = new System.Drawing.Point(986, 35);
+            this.nudPause.Maximum = new decimal(new int[] {
+            1000,
+            0,
+            0,
+            0});
+            this.nudPause.Name = "nudPause";
+            this.nudPause.Size = new System.Drawing.Size(84, 20);
+            this.nudPause.TabIndex = 14;
+            this.nudPause.Value = new decimal(new int[] {
+            30,
+            0,
+            0,
+            0});
+            // 
+            // lblTimeout
+            // 
+            this.lblTimeout.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblTimeout.AutoSize = true;
+            this.lblTimeout.Location = new System.Drawing.Point(1092, 18);
+            this.lblTimeout.Name = "lblTimeout";
+            this.lblTimeout.Size = new System.Drawing.Size(45, 13);
+            this.lblTimeout.TabIndex = 15;
+            this.lblTimeout.Text = "Timeout";
+            // 
+            // nudTimeout
+            // 
+            this.nudTimeout.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.nudTimeout.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(241)))), ((int)(((byte)(251)))));
+            this.nudTimeout.Location = new System.Drawing.Point(1095, 35);
+            this.nudTimeout.Maximum = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            0});
+            this.nudTimeout.Minimum = new decimal(new int[] {
+            50,
+            0,
+            0,
+            0});
+            this.nudTimeout.Name = "nudTimeout";
+            this.nudTimeout.Size = new System.Drawing.Size(84, 20);
+            this.nudTimeout.TabIndex = 16;
+            this.nudTimeout.Value = new decimal(new int[] {
+            500,
+            0,
+            0,
+            0});
+            this.nudTimeout.ValueChanged += new System.EventHandler(this.nudTimeout_ValueChanged);
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1074,6 +1148,8 @@
             this.tabWrite.ResumeLayout(false);
             this.panWriteTop.ResumeLayout(false);
             this.panWriteTop.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudPause)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudTimeout)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -1170,6 +1246,10 @@
         private System.Windows.Forms.CheckBox chkUseMultiple;
         private System.Windows.Forms.CheckBox chkConfirmWrite;
         private System.Windows.Forms.Label lblWriteInfo;
+        private System.Windows.Forms.Label lblTimeout;
+        private System.Windows.Forms.NumericUpDown nudPause;
+        private System.Windows.Forms.Label lblPause;
+        private System.Windows.Forms.NumericUpDown nudTimeout;
     }
 }
 

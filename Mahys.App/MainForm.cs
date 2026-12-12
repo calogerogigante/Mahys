@@ -26,9 +26,13 @@ namespace Mahys.App
         private bool scanning;
 
         private const int ScanTimeoutMs = 500;
+
         // Interrupteur de développement : à true, un fichier de débogage est écrit à côté de l'exécutable
         // à la fin de chaque scan (Mahys-debug-AAAAMMJJ-HHMMSS.txt). À remettre à false avant une release.
-        private const bool WriteDebugFile = true;
+        private const bool WriteDebugFile = false;
+
+        private readonly ToolTip tipComm = new ToolTip();
+
         private CancellationTokenSource scanCts;
         private ScanReport lastReport;
         private List<ReadForm> scanForms = new List<ReadForm>();
@@ -146,6 +150,10 @@ namespace Mahys.App
             lblParity.Text = Strings.Comm_Parity;
             lblDataBits.Text = Strings.Comm_DataBits;
             lblStopBits.Text = Strings.Comm_StopBits;
+            lblPause.Text = Strings.Comm_Pause;
+            lblTimeout.Text = Strings.Comm_Timeout;
+            tipComm.SetToolTip(nudPause, Strings.Tip_Pause);
+            tipComm.SetToolTip(nudTimeout, Strings.Tip_Timeout);
             FillParity();
 
             grpRanges.Text = Strings.Ranges_Title;
@@ -1526,6 +1534,11 @@ namespace Mahys.App
 
         //################################################################################################
         private void lblProfileName_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void nudTimeout_ValueChanged(object sender, EventArgs e)
         {
 
         }
