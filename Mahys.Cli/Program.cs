@@ -58,6 +58,8 @@ namespace Mahys.Cli
             appareil.SlaveId = 3;
             appareil.BaudRate = 19200;
             appareil.Parity = "Even";
+            appareil.PauseMs = 15;
+            appareil.TimeoutMs = 700;
 
             ModbusFunction fc01 = ModbusFunction.ReadCoils;
             ModbusFunction fc03 = ModbusFunction.ReadHoldingRegisters;
@@ -91,8 +93,8 @@ namespace Mahys.Cli
             XElement racine = XDocument.Parse(brut.ToString()).Root;
 
             Verifier("racine : " + racine.Name + " version " + (string)racine.Attribute("formatVersion")
-                     + "  (attendu : MahysProfile version 3)",
-                     racine.Name == "MahysProfile" && (string)racine.Attribute("formatVersion") == "3");
+                     + "  (attendu : MahysProfile version 4)",
+                     racine.Name == "MahysProfile" && (string)racine.Attribute("formatVersion") == "4");
 
             XElement dev = racine.Element("Device");
             string texteDev = (string)dev.Attribute("brand") + " / " + (string)dev.Attribute("model");
@@ -102,9 +104,10 @@ namespace Mahys.Cli
             XElement con = racine.Element("Connection");
             string texteCon = (string)con.Attribute("slaveId") + "," + (string)con.Attribute("baudRate") + ","
                               + (string)con.Attribute("parity") + "," + (string)con.Attribute("dataBits") + ","
-                              + (string)con.Attribute("stopBits");
-            Verifier("connexion : " + texteCon + "  (attendu : 3,19200,Even,8,One)",
-                     texteCon == "3,19200,Even,8,One");
+                              + (string)con.Attribute("stopBits") + "," + (string)con.Attribute("pauseMs") + ","
+                              + (string)con.Attribute("timeoutMs");
+            Verifier("connexion : " + texteCon + "  (attendu : 3,19200,Even,8,One,15,700)",
+                     texteCon == "3,19200,Even,8,One,15,700");
 
             XElement scan = racine.Element("Scan");
             string texteScan = string.Join(", ", scan.Elements("Range").Select(r =>
@@ -273,10 +276,10 @@ namespace Mahys.Cli
         /// </summary>
         private static bool ProfilEstRefuse(string esclave, string parite, string nombre, string adresse)
         {
-            string xml = "<MahysProfile formatVersion=\"3\">"
+            string xml = "<MahysProfile formatVersion=\"4\">"
                 + "<Device brand=\"A\" model=\"B\" />"
                 + "<Connection slaveId=\"" + esclave + "\" baudRate=\"38400\" parity=\"" + parite
-                + "\" dataBits=\"8\" stopBits=\"One\" />"
+                + "\" dataBits=\"8\" stopBits=\"One\" pauseMs=\"30\" timeoutMs=\"500\" />"
                 + "<Scan date=\"2026-11-25T18:30:00\"><Range start=\"0\" end=\"100\" /></Scan>"
                 + "<Reads><Read functionCode=\"3\" registerCount=\"" + nombre + "\">"
                 + "<Point address=\"" + adresse + "\" type=\"Unsigned\" wordOrder=\"HighWordFirst\""
@@ -336,16 +339,16 @@ namespace Mahys.Cli
 
             // Un profil écrit à la main, avec des plages qui se chevauchent : elles sont fusionnées.
             ScanProfile fusionne = ProfileXmlReader.Parse(XDocument.Parse(ProfilAvecScan(
-                "<Range start=\"10\" end=\"20\" /><Range start=\"15\" end=\"30\" />", "3")));
+                "<Range start=\"10\" end=\"20\" /><Range start=\"15\" end=\"30\" />", "4")));
             Verifier("plages 10..20 et 15..30 relues : " + fusionne.Ranges + "  (attendu : 10..30)",
                      fusionne.Ranges.ToString() == "10..30");
 
             // Les profils refusés.
-            bool refuseSansPlage = XmlProfilEstRefuse(ProfilAvecScan("", "3"));
+            bool refuseSansPlage = XmlProfilEstRefuse(ProfilAvecScan("", "4"));
             Verifier("profil sans aucune plage refusé = " + refuseSansPlage + "  (attendu : True)",
                      refuseSansPlage);
 
-            bool refuse70000 = XmlProfilEstRefuse(ProfilAvecScan("<Range start=\"0\" end=\"70000\" />", "3"));
+            bool refuse70000 = XmlProfilEstRefuse(ProfilAvecScan("<Range start=\"0\" end=\"70000\" />", "4"));
             Verifier("plage finissant à 70000 refusée = " + refuse70000 + "  (attendu : True)",
                      refuse70000);
 
@@ -355,6 +358,9 @@ namespace Mahys.Cli
             bool refuseVersion2 = XmlProfilEstRefuse(ProfilAvecScan("<Range start=\"0\" end=\"100\" />", "2"));
             Verifier("ancien format (version 2) refusé = " + refuseVersion2 + "  (attendu : True)",
                      refuseVersion2);
+            bool refuseVersion3 = XmlProfilEstRefuse(ProfilAvecScan("<Range start=\"0\" end=\"100\" />", "3"));
+            Verifier("ancien format (version 3) refusé = " + refuseVersion3 + "  (attendu : True)",
+                     refuseVersion3);
         }
 
         // ------------------------------------------------------------------
@@ -483,9 +489,9 @@ namespace Mahys.Cli
         private static bool ProfilV3EstRefuse(int fonction, int nombre, string type, string ordre)
         {
             string attributOrdre = (ordre == null) ? "" : " wordOrder=\"" + ordre + "\"";
-            string xml = "<MahysProfile formatVersion=\"3\">"
+            string xml = "<MahysProfile formatVersion=\"4\">"
                 + "<Device brand=\"A\" model=\"B\" />"
-                + "<Connection slaveId=\"1\" baudRate=\"38400\" parity=\"None\" dataBits=\"8\" stopBits=\"One\" />"
+                + "<Connection slaveId=\"1\" baudRate=\"38400\" parity=\"None\" dataBits=\"8\" stopBits=\"One\" pauseMs=\"30\" timeoutMs=\"500\" />"
                 + "<Scan date=\"2026-11-25T18:30:00\"><Range start=\"0\" end=\"200\" /></Scan>"
                 + "<Reads><Read functionCode=\"" + fonction + "\" registerCount=\"" + nombre + "\">"
                 + "<Point address=\"100\" type=\"" + type + "\"" + attributOrdre
@@ -501,7 +507,7 @@ namespace Mahys.Cli
         {
             return "<MahysProfile formatVersion=\"" + version + "\">"
                 + "<Device brand=\"A\" model=\"B\" />"
-                + "<Connection slaveId=\"1\" baudRate=\"38400\" parity=\"None\" dataBits=\"8\" stopBits=\"One\" />"
+                + "<Connection slaveId=\"1\" baudRate=\"38400\" parity=\"None\" dataBits=\"8\" stopBits=\"One\" pauseMs=\"30\" timeoutMs=\"500\" />"
                 + "<Scan date=\"2026-11-28T14:00:00\">" + contenuScan + "</Scan>"
                 + "<Reads />"
                 + "<Anomalies />"
@@ -1268,8 +1274,13 @@ namespace Mahys.Cli
             Verifier("total trouvé : " + rapport.TotalFound + "  (attendu : 23)",
                      rapport.TotalFound == 23);
 
-            bool aucuneAnomalie = fonctions.All(f => rapport.GetAnomalies(f).Count == 0);
-            Verifier("aucune anomalie dans le rapport  (attendu : aucune)", aucuneAnomalie);
+            //bool aucuneAnomalie = fonctions.All(f => rapport.GetAnomalies(f).Count == 0);
+            //Verifier("aucune anomalie dans le rapport  (attendu : aucune)", aucuneAnomalie);
+            List<ProbeResult> anomalies = fonctions.SelectMany(f => rapport.GetAnomalies(f)).ToList();
+            string detailAnomalies = string.Join(" ; ", anomalies.Select(a =>
+                "FC0" + (int)a.Function + " @" + a.Address + " " + a.Outcome));
+            Verifier("aucune anomalie dans le rapport : " + (anomalies.Count == 0 ? "aucune" : detailAnomalies)
+                     + "  (attendu : aucune)", anomalies.Count == 0);
 
             // Arrêt demandé pendant la 2e fonction (FC02), dès que 100 adresses sont faites.
             using (CancellationTokenSource cts = new CancellationTokenSource())
