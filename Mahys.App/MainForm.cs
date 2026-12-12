@@ -25,8 +25,6 @@ namespace Mahys.App
 
         private bool scanning;
 
-        private const int ScanTimeoutMs = 500;
-
         // Interrupteur de développement : à true, un fichier de débogage est écrit à côté de l'exécutable
         // à la fin de chaque scan (Mahys-debug-AAAAMMJJ-HHMMSS.txt). À remettre à false avant une release.
         private const bool WriteDebugFile = false;
@@ -418,6 +416,9 @@ namespace Mahys.App
 
             DeviceInfo device = GetDeviceInfo();
 
+            int timeoutMs = (int)nudTimeout.Value;
+            int pauseMs = (int)nudPause.Value;
+
             scanForms = forms;
             foundByForm.Clear();
             scanCts = new CancellationTokenSource();
@@ -445,7 +446,7 @@ namespace Mahys.App
                 report = await Task.Run(() =>
                 {
                     using (SerialModbusConnection connection =
-                        SerialModbusConnection.Open(portName, device, ScanTimeoutMs))
+                        SerialModbusConnection.Open(portName, device, timeoutMs, pauseMs))
                     {
                         ModbusScanner scanner = new ModbusScanner(connection.CreateProbe(device.SlaveId));
                         return scanner.ScanForms(forms, rangeSet, progress, token);
@@ -497,7 +498,7 @@ namespace Mahys.App
             try
             {
                 string content = DebugReport.Build(lastReport, lastDevice, lastRanges, lastScanDate,
-                                                   scanForms, portName, ScanTimeoutMs, radHighWord.Checked);
+                                                   scanForms, portName, (int)nudTimeout.Value, radHighWord.Checked);
                 System.IO.File.WriteAllText(path, content, new System.Text.UTF8Encoding(true));
             }
             catch (Exception ex)
@@ -954,6 +955,10 @@ namespace Mahys.App
             }
 
             DeviceInfo device = GetDeviceInfo();
+
+            int timeoutMs = (int)nudTimeout.Value;
+            int pauseMs = (int)nudPause.Value;
+
             scanCts = new CancellationTokenSource();
             lblScanStatus.Text = Strings.Status_Writing;
             busyTab = tabWrite;
@@ -967,7 +972,7 @@ namespace Mahys.App
                 result = await Task.Run(() =>
                 {
                     using (SerialModbusConnection connection =
-                        SerialModbusConnection.Open(portName, device, ScanTimeoutMs))
+                        SerialModbusConnection.Open(portName, device, timeoutMs, pauseMs))
                     {
                         ModbusWriter writer = connection.CreateWriter(device.SlaveId);
                         WriteResult written;
@@ -1097,6 +1102,10 @@ namespace Mahys.App
 
             ScanProfile profile = readProfile;
             DeviceInfo device = GetDeviceInfo();
+
+            int timeoutMs = (int)nudTimeout.Value;
+            int pauseMs = (int)nudPause.Value;
+
             int total = profile.Reads.Sum(r => r.Points.Count);
 
             scanCts = new CancellationTokenSource();
@@ -1121,7 +1130,7 @@ namespace Mahys.App
                 checks = await Task.Run(() =>
                 {
                     using (SerialModbusConnection connection =
-                        SerialModbusConnection.Open(portName, device, ScanTimeoutMs))
+                        SerialModbusConnection.Open(portName, device, timeoutMs, pauseMs))
                     {
                         ProfileRescanner rescanner = new ProfileRescanner(connection.CreateProbe(device.SlaveId));
 
