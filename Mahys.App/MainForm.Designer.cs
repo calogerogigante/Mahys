@@ -48,6 +48,10 @@
             this.progScan = new System.Windows.Forms.ProgressBar();
             this.picLogo = new System.Windows.Forms.PictureBox();
             this.grpCommunication = new System.Windows.Forms.GroupBox();
+            this.nudTimeout = new System.Windows.Forms.NumericUpDown();
+            this.lblTimeout = new System.Windows.Forms.Label();
+            this.nudPause = new System.Windows.Forms.NumericUpDown();
+            this.lblPause = new System.Windows.Forms.Label();
             this.lblStopBits = new System.Windows.Forms.Label();
             this.cmbStopBits = new System.Windows.Forms.ComboBox();
             this.lblDataBits = new System.Windows.Forms.Label();
@@ -118,14 +122,12 @@
             this.chkConfirmWrite = new System.Windows.Forms.CheckBox();
             this.lblWriteInfo = new System.Windows.Forms.Label();
             this.lblWriteNotice = new System.Windows.Forms.Label();
-            this.lblPause = new System.Windows.Forms.Label();
-            this.nudPause = new System.Windows.Forms.NumericUpDown();
-            this.lblTimeout = new System.Windows.Forms.Label();
-            this.nudTimeout = new System.Windows.Forms.NumericUpDown();
             this.mainMenu.SuspendLayout();
             this.panTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
             this.grpCommunication.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudTimeout)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudPause)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudSlaveId)).BeginInit();
             this.tabMain.SuspendLayout();
             this.tabScan.SuspendLayout();
@@ -142,8 +144,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.nudInterval)).BeginInit();
             this.tabWrite.SuspendLayout();
             this.panWriteTop.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.nudPause)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudTimeout)).BeginInit();
             this.SuspendLayout();
             // 
             // mainMenu
@@ -325,10 +325,74 @@
             this.grpCommunication.Text = "Communication";
             this.grpCommunication.Enter += new System.EventHandler(this.grpCommunication_Enter);
             // 
+            // nudTimeout
+            // 
+            this.nudTimeout.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.nudTimeout.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(241)))), ((int)(((byte)(251)))));
+            this.nudTimeout.Location = new System.Drawing.Point(1095, 35);
+            this.nudTimeout.Maximum = new decimal(new int[] {
+            10000,
+            0,
+            0,
+            0});
+            this.nudTimeout.Minimum = new decimal(new int[] {
+            50,
+            0,
+            0,
+            0});
+            this.nudTimeout.Name = "nudTimeout";
+            this.nudTimeout.Size = new System.Drawing.Size(84, 20);
+            this.nudTimeout.TabIndex = 16;
+            this.nudTimeout.Value = new decimal(new int[] {
+            500,
+            0,
+            0,
+            0});
+            this.nudTimeout.ValueChanged += new System.EventHandler(this.nudTimeout_ValueChanged);
+            // 
+            // lblTimeout
+            // 
+            this.lblTimeout.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblTimeout.AutoSize = true;
+            this.lblTimeout.Location = new System.Drawing.Point(1092, 18);
+            this.lblTimeout.Name = "lblTimeout";
+            this.lblTimeout.Size = new System.Drawing.Size(45, 13);
+            this.lblTimeout.TabIndex = 15;
+            this.lblTimeout.Text = "Timeout";
+            // 
+            // nudPause
+            // 
+            this.nudPause.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.nudPause.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(241)))), ((int)(((byte)(251)))));
+            this.nudPause.Location = new System.Drawing.Point(986, 35);
+            this.nudPause.Maximum = new decimal(new int[] {
+            1000,
+            0,
+            0,
+            0});
+            this.nudPause.Name = "nudPause";
+            this.nudPause.Size = new System.Drawing.Size(84, 20);
+            this.nudPause.TabIndex = 14;
+            this.nudPause.Value = new decimal(new int[] {
+            30,
+            0,
+            0,
+            0});
+            // 
+            // lblPause
+            // 
+            this.lblPause.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblPause.AutoSize = true;
+            this.lblPause.Location = new System.Drawing.Point(983, 18);
+            this.lblPause.Name = "lblPause";
+            this.lblPause.Size = new System.Drawing.Size(37, 13);
+            this.lblPause.TabIndex = 13;
+            this.lblPause.Text = "Pause";
+            // 
             // lblStopBits
             // 
             this.lblStopBits.AutoSize = true;
-            this.lblStopBits.Location = new System.Drawing.Point(706, 18);
+            this.lblStopBits.Location = new System.Drawing.Point(790, 18);
             this.lblStopBits.Name = "lblStopBits";
             this.lblStopBits.Size = new System.Drawing.Size(56, 13);
             this.lblStopBits.TabIndex = 12;
@@ -337,7 +401,7 @@
             // cmbStopBits
             // 
             this.cmbStopBits.FormattingEnabled = true;
-            this.cmbStopBits.Location = new System.Drawing.Point(709, 34);
+            this.cmbStopBits.Location = new System.Drawing.Point(793, 34);
             this.cmbStopBits.Name = "cmbStopBits";
             this.cmbStopBits.Size = new System.Drawing.Size(73, 21);
             this.cmbStopBits.TabIndex = 11;
@@ -345,7 +409,7 @@
             // lblDataBits
             // 
             this.lblDataBits.AutoSize = true;
-            this.lblDataBits.Location = new System.Drawing.Point(604, 18);
+            this.lblDataBits.Location = new System.Drawing.Point(688, 18);
             this.lblDataBits.Name = "lblDataBits";
             this.lblDataBits.Size = new System.Drawing.Size(83, 13);
             this.lblDataBits.TabIndex = 10;
@@ -354,7 +418,7 @@
             // cmbDataBits
             // 
             this.cmbDataBits.FormattingEnabled = true;
-            this.cmbDataBits.Location = new System.Drawing.Point(607, 34);
+            this.cmbDataBits.Location = new System.Drawing.Point(691, 34);
             this.cmbDataBits.Name = "cmbDataBits";
             this.cmbDataBits.Size = new System.Drawing.Size(85, 21);
             this.cmbDataBits.TabIndex = 9;
@@ -362,7 +426,7 @@
             // lblParity
             // 
             this.lblParity.AutoSize = true;
-            this.lblParity.Location = new System.Drawing.Point(482, 18);
+            this.lblParity.Location = new System.Drawing.Point(566, 18);
             this.lblParity.Name = "lblParity";
             this.lblParity.Size = new System.Drawing.Size(33, 13);
             this.lblParity.TabIndex = 8;
@@ -371,7 +435,7 @@
             // cmbParity
             // 
             this.cmbParity.FormattingEnabled = true;
-            this.cmbParity.Location = new System.Drawing.Point(485, 34);
+            this.cmbParity.Location = new System.Drawing.Point(569, 34);
             this.cmbParity.Name = "cmbParity";
             this.cmbParity.Size = new System.Drawing.Size(106, 21);
             this.cmbParity.TabIndex = 7;
@@ -379,7 +443,7 @@
             // lblBaud
             // 
             this.lblBaud.AutoSize = true;
-            this.lblBaud.Location = new System.Drawing.Point(343, 18);
+            this.lblBaud.Location = new System.Drawing.Point(427, 18);
             this.lblBaud.Name = "lblBaud";
             this.lblBaud.Size = new System.Drawing.Size(79, 13);
             this.lblBaud.TabIndex = 6;
@@ -388,7 +452,7 @@
             // cmbBaud
             // 
             this.cmbBaud.FormattingEnabled = true;
-            this.cmbBaud.Location = new System.Drawing.Point(346, 34);
+            this.cmbBaud.Location = new System.Drawing.Point(430, 34);
             this.cmbBaud.Name = "cmbBaud";
             this.cmbBaud.Size = new System.Drawing.Size(121, 21);
             this.cmbBaud.TabIndex = 5;
@@ -396,7 +460,7 @@
             // lblSlaveId
             // 
             this.lblSlaveId.AutoSize = true;
-            this.lblSlaveId.Location = new System.Drawing.Point(255, 18);
+            this.lblSlaveId.Location = new System.Drawing.Point(339, 18);
             this.lblSlaveId.Name = "lblSlaveId";
             this.lblSlaveId.Size = new System.Drawing.Size(48, 13);
             this.lblSlaveId.TabIndex = 4;
@@ -405,14 +469,14 @@
             // nudSlaveId
             // 
             this.nudSlaveId.BackColor = System.Drawing.Color.LemonChiffon;
-            this.nudSlaveId.Location = new System.Drawing.Point(258, 35);
+            this.nudSlaveId.Location = new System.Drawing.Point(342, 35);
             this.nudSlaveId.Name = "nudSlaveId";
             this.nudSlaveId.Size = new System.Drawing.Size(72, 20);
             this.nudSlaveId.TabIndex = 3;
             // 
             // btnRefreshPorts
             // 
-            this.btnRefreshPorts.Location = new System.Drawing.Point(148, 32);
+            this.btnRefreshPorts.Location = new System.Drawing.Point(232, 32);
             this.btnRefreshPorts.Name = "btnRefreshPorts";
             this.btnRefreshPorts.Size = new System.Drawing.Size(86, 23);
             this.btnRefreshPorts.TabIndex = 2;
@@ -424,7 +488,7 @@
             this.cmbPort.FormattingEnabled = true;
             this.cmbPort.Location = new System.Drawing.Point(21, 34);
             this.cmbPort.Name = "cmbPort";
-            this.cmbPort.Size = new System.Drawing.Size(121, 21);
+            this.cmbPort.Size = new System.Drawing.Size(205, 21);
             this.cmbPort.TabIndex = 1;
             // 
             // lblPort
@@ -1041,70 +1105,6 @@
             this.lblWriteNotice.Text = "label1";
             this.lblWriteNotice.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
-            // lblPause
-            // 
-            this.lblPause.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.lblPause.AutoSize = true;
-            this.lblPause.Location = new System.Drawing.Point(983, 18);
-            this.lblPause.Name = "lblPause";
-            this.lblPause.Size = new System.Drawing.Size(37, 13);
-            this.lblPause.TabIndex = 13;
-            this.lblPause.Text = "Pause";
-            // 
-            // nudPause
-            // 
-            this.nudPause.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.nudPause.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(241)))), ((int)(((byte)(251)))));
-            this.nudPause.Location = new System.Drawing.Point(986, 35);
-            this.nudPause.Maximum = new decimal(new int[] {
-            1000,
-            0,
-            0,
-            0});
-            this.nudPause.Name = "nudPause";
-            this.nudPause.Size = new System.Drawing.Size(84, 20);
-            this.nudPause.TabIndex = 14;
-            this.nudPause.Value = new decimal(new int[] {
-            30,
-            0,
-            0,
-            0});
-            // 
-            // lblTimeout
-            // 
-            this.lblTimeout.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.lblTimeout.AutoSize = true;
-            this.lblTimeout.Location = new System.Drawing.Point(1092, 18);
-            this.lblTimeout.Name = "lblTimeout";
-            this.lblTimeout.Size = new System.Drawing.Size(45, 13);
-            this.lblTimeout.TabIndex = 15;
-            this.lblTimeout.Text = "Timeout";
-            // 
-            // nudTimeout
-            // 
-            this.nudTimeout.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.nudTimeout.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(232)))), ((int)(((byte)(241)))), ((int)(((byte)(251)))));
-            this.nudTimeout.Location = new System.Drawing.Point(1095, 35);
-            this.nudTimeout.Maximum = new decimal(new int[] {
-            10000,
-            0,
-            0,
-            0});
-            this.nudTimeout.Minimum = new decimal(new int[] {
-            50,
-            0,
-            0,
-            0});
-            this.nudTimeout.Name = "nudTimeout";
-            this.nudTimeout.Size = new System.Drawing.Size(84, 20);
-            this.nudTimeout.TabIndex = 16;
-            this.nudTimeout.Value = new decimal(new int[] {
-            500,
-            0,
-            0,
-            0});
-            this.nudTimeout.ValueChanged += new System.EventHandler(this.nudTimeout_ValueChanged);
-            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1127,6 +1127,8 @@
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).EndInit();
             this.grpCommunication.ResumeLayout(false);
             this.grpCommunication.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.nudTimeout)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.nudPause)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudSlaveId)).EndInit();
             this.tabMain.ResumeLayout(false);
             this.tabScan.ResumeLayout(false);
@@ -1148,8 +1150,6 @@
             this.tabWrite.ResumeLayout(false);
             this.panWriteTop.ResumeLayout(false);
             this.panWriteTop.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.nudPause)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.nudTimeout)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 

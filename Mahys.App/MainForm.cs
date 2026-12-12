@@ -235,9 +235,20 @@ namespace Mahys.App
         }
 
         //################################################################################################
+        // Nom du port choisi (par exemple COM14), sans la description affichée dans la liste.
+        private string SelectedPortName
+        {
+            get
+            {
+                PortItem item = cmbPort.SelectedItem as PortItem;
+                return item != null ? item.Name : cmbPort.Text;
+            }
+        }
+
+        //################################################################################################
         private void RefreshPorts()
         {
-            string previous = cmbPort.Text;
+            string previous = SelectedPortName;
 
             string[] names;
             try
@@ -251,14 +262,27 @@ namespace Mahys.App
             }
             Array.Sort(names, (a, b) => PortNumber(a).CompareTo(PortNumber(b)));
 
+            // Descriptions lues auprès de Windows ; vides si indisponibles.
+            Dictionary<string, string> descriptions = PortItem.ReadDescriptions();
+
             cmbPort.Items.Clear();
-            cmbPort.Items.AddRange(names);
+            int selected = -1;
+            for (int i = 0; i < names.Length; i++)
+            {
+                string description;
+                descriptions.TryGetValue(names[i], out description);
+                cmbPort.Items.Add(new PortItem(names[i], description));
+
+                if (names[i] == previous)
+                {
+                    selected = i;
+                }
+            }
 
             // On garde le port choisi s'il existe toujours, sinon on prend le premier.
-            int index = Array.IndexOf(names, previous);
-            if (index >= 0)
+            if (selected >= 0)
             {
-                cmbPort.SelectedIndex = index;
+                cmbPort.SelectedIndex = selected;
             }
             else if (names.Length > 0)
             {
@@ -385,7 +409,7 @@ namespace Mahys.App
         //################################################################################################
         private async void btnStart_Click(object sender, EventArgs e)
         {
-            string portName = cmbPort.Text;
+            string portName = SelectedPortName;
             if (string.IsNullOrEmpty(portName))
             {
                 ShowMessage(Strings.Msg_NoPort);
@@ -934,7 +958,7 @@ namespace Mahys.App
                 return;
             }
 
-            string portName = cmbPort.Text;
+            string portName = SelectedPortName;
             if (string.IsNullOrEmpty(portName))
             {
                 writeGrid.ClearEntry(e.RowIndex);
@@ -1096,7 +1120,7 @@ namespace Mahys.App
                 return;
             }
 
-            string portName = cmbPort.Text;
+            string portName = SelectedPortName;
             if (string.IsNullOrEmpty(portName))
             {
                 SetAutoChecked(false);
