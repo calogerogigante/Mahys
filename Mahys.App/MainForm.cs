@@ -546,6 +546,8 @@ namespace Mahys.App
             device.Parity = parities[cmbParity.SelectedIndex];
             device.DataBits = int.Parse(cmbDataBits.Text);
             device.StopBits = (cmbStopBits.Text == "2") ? "Two" : "One";
+            device.PauseMs = (int)nudPause.Value;
+            device.TimeoutMs = (int)nudTimeout.Value;
             return device;
         }
 
@@ -782,6 +784,8 @@ namespace Mahys.App
             cmbParity.SelectedIndex = (device.Parity == "Odd") ? 1 : (device.Parity == "Even") ? 2 : 0;
             cmbDataBits.SelectedItem = device.DataBits.ToString();
             cmbStopBits.SelectedItem = (device.StopBits == "Two") ? "2" : "1";
+            nudPause.Value = device.PauseMs;
+            nudTimeout.Value = device.TimeoutMs;
         }
 
         //################################################################################################

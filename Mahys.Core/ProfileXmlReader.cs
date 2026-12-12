@@ -49,6 +49,8 @@ namespace Mahys.Core
             profile.Device.Parity = ReadChoice(connection, "parity", "None", "Even", "Odd");
             profile.Device.DataBits = ReadInt(connection, "dataBits", 7, 8);
             profile.Device.StopBits = ReadChoice(connection, "stopBits", "One", "Two");
+            profile.Device.PauseMs = ReadInt(connection, "pauseMs", 0, 1000);
+            profile.Device.TimeoutMs = ReadInt(connection, "timeoutMs", 50, 10000);
 
             XElement scan = Required(root, "Scan");
             List<ScanRange> ranges = new List<ScanRange>();

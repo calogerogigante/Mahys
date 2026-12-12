@@ -13,10 +13,10 @@ namespace Mahys.Core
         /// <summary>
         /// Version du format du fichier, pour pouvoir le faire évoluer plus tard.
         /// Version 2 : le scan contient une ou plusieurs lignes Range.
-        /// Version 3 : chaque Point porte son type (type) et, pour plusieurs registres,
-        /// l'ordre des mots (wordOrder).
+        /// Version 3 : chaque Point porte son type (type) et, pour plusieurs registres, l'ordre des mots (wordOrder).
+        /// Version 4 : gestion de la pause et du timeout, gardés en paramètres,
         /// </summary>
-        public const int FormatVersion = 3;
+        public const int FormatVersion = 4;
 
         /// <summary>Le profil d'un scan complet : tout ce qui a été trouvé, avec les types par défaut.</summary>
         public static XDocument Build(DeviceInfo device, ScanRange range,
@@ -106,7 +106,9 @@ namespace Mahys.Core
                     new XAttribute("baudRate", device.BaudRate),
                     new XAttribute("parity", device.Parity ?? ""),
                     new XAttribute("dataBits", device.DataBits),
-                    new XAttribute("stopBits", device.StopBits ?? "")),
+                    new XAttribute("stopBits", device.StopBits ?? ""),
+                    new XAttribute("pauseMs", device.PauseMs),
+                    new XAttribute("timeoutMs", device.TimeoutMs)),
                 scan,
                 reads,
                 anomalies);

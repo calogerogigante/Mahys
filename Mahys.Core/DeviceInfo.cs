@@ -26,6 +26,12 @@
         /// <summary>Bits d'arrêt sous forme de texte : "One", "Two"...</summary>
         public string StopBits { get; set; }
 
+        /// <summary>Pause (ms) avant chaque requête (0..1000).</summary>
+        public int PauseMs { get; set; }
+
+        /// <summary>Délai de réponse (ms) avant de compter une requête comme sans réponse (50..10000).</summary>
+        public int TimeoutMs { get; set; }
+
         public DeviceInfo()
         {
             Brand = "";
@@ -35,6 +41,8 @@
             Parity = "None";
             DataBits = 8;
             StopBits = "One";
+            PauseMs = 30;
+            TimeoutMs = 500;
         }
     }
 }
