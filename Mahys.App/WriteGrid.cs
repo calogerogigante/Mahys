@@ -73,6 +73,9 @@ namespace Mahys.App
         private const int ColReadBack = 7;
         private const int ColDescription = 8;
 
+        // Couleur des cellules modifiables, calculée à partir de la couleur du tableau.
+        private Color editableBack = Color.White;
+
         /// <summary>Combien de points du profil peuvent être écrits (FC01 et FC03).</summary>
         public int WritableCount { get; private set; }
 
@@ -133,6 +136,20 @@ namespace Mahys.App
         public void ApplyColors(Color back, bool stripes)
         {
             TableColors.Apply(this, back, stripes);
+            editableBack = TableColors.EditableBack(back);
+            ApplyEditableColors();
+        }
+
+
+        // Colorie la cellule « Nouvelle valeur » des points inscriptibles ; les autres gardent la couleur normale.
+        private void ApplyEditableColors()
+        {
+            foreach (DataGridViewRow row in Rows)
+            {
+                WriteTarget target = row.Tag as WriteTarget;
+                bool editable = (target != null) && target.Writable;
+                row.Cells[ColNewValue].Style.BackColor = editable ? editableBack : Color.Empty;
+            }
         }
 
         public void Clear()
@@ -188,6 +205,7 @@ namespace Mahys.App
             {
                 RefreshRow(row);
             }
+            ApplyEditableColors();
         }
 
         // Les cellules qui dépendent de la langue : le type et l'accès.

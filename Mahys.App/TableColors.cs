@@ -29,6 +29,21 @@ namespace Mahys.App
             grid.Invalidate();
         }
 
+        // Part de blanc mélangée au fond pour les cellules modifiables : 0 = aucune, 1 = blanc pur.
+        // Plus claire sur un fond clair ; sur un fond foncé, un simple éclaircissement.
+        private const double EditableLightenLight = 0.60;
+        private const double EditableLightenDark = 0.20;
+
+        /// <summary>La couleur des cellules où l'on peut saisir : celle du tableau, éclaircie.</summary>
+        public static Color EditableBack(Color back)
+        {
+            double part = IsDark(back) ? EditableLightenDark : EditableLightenLight;
+            return Color.FromArgb(
+                back.R + (int)((255 - back.R) * part),
+                back.G + (int)((255 - back.G) * part),
+                back.B + (int)((255 - back.B) * part));
+        }
+
         private static bool IsDark(Color color)
         {
             double luminance = 0.299 * color.R + 0.587 * color.G + 0.114 * color.B;
