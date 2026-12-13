@@ -18,7 +18,7 @@ namespace Mahys.App
         //private const string Dash = "–";
 
         private readonly ReadForm form;
-        private IReadOnlyList<ProbeResult> rows = new ProbeResult[0];
+        private List<ProbeResult> rows = new List<ProbeResult>();
         private WordOrder wordOrder = WordOrder.HighWordFirst;
 
         public ResultGrid(ReadForm form)
@@ -62,10 +62,17 @@ namespace Mahys.App
         /// <summary>Remplace les lignes affichées.</summary>
         public void Fill(IReadOnlyList<ProbeResult> found)
         {
-            rows = found;
+            rows = new List<ProbeResult>(found);
             RowCount = 0;
-            RowCount = found.Count;
+            RowCount = rows.Count;
             Invalidate();
+        }
+
+        /// <summary>Ajoute des lignes à la suite de celles déjà affichées (affichage en direct pendant un scan).</summary>
+        public void Append(IEnumerable<ProbeResult> found)
+        {
+            rows.AddRange(found);
+            RowCount = rows.Count;
         }
 
         /// <summary>L'ordre des mots utilisé pour l'affichage (les registres bruts ne changent jamais).</summary>

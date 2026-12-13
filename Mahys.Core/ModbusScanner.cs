@@ -79,6 +79,9 @@ namespace Mahys.Core
             int done = 0;
             int found = 0;
 
+            // Les lectures valides trouvées depuis la dernière annonce de progression.
+            List<ProbeResult> pending = new List<ProbeResult>();
+
             foreach (ScanRange range in ranges.Ranges)
             {
                 int lastStart = Math.Min(range.End, lastPossibleStart);
@@ -96,6 +99,7 @@ namespace Mahys.Core
                     if (result.Exists)
                     {
                         found++;
+                        pending.Add(result);
                     }
 
                     if (result.Outcome != ProbeOutcome.IllegalAddress)
@@ -105,7 +109,8 @@ namespace Mahys.Core
 
                     if (progress != null && (done % ProgressEvery == 0 || done == total))
                     {
-                        progress.Report(new ScanProgress(form, address, done, total, found));
+                        progress.Report(new ScanProgress(form, address, done, total, found, pending.ToArray()));
+                        pending.Clear();
                     }
                 }
             }

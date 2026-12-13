@@ -555,6 +555,16 @@ namespace Mahys.App
             }
 
             foundByForm[p.Form] = p.Found;
+
+            // Affichage en direct : les nouvelles lectures valides rejoignent le tableau de leur forme,
+            // et le compteur de l'onglet suit.
+            grids[p.Form].Append(p.NewResults);
+            int tabIndex = Array.IndexOf(AllForms, p.Form);
+            if (tabIndex >= 0)
+            {
+                tabForms.TabPages[tabIndex].Text = FormLabel(p.Form) + " [ " + p.Found + " ]";
+            }
+
             int index = scanForms.IndexOf(p.Form);
             double inForm = (p.Total == 0) ? 1.0 : (double)p.Done / p.Total;
             double fraction = (index + inForm) / scanForms.Count;
