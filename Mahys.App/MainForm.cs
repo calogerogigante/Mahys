@@ -120,6 +120,7 @@ namespace Mahys.App
                 }
             }
 
+            btnRefreshPorts.Click += btnRefreshPorts_Click;
             ApplyTexts();
             RefreshPorts();
             SetScanning(false);
