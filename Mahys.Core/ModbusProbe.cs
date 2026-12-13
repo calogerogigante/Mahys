@@ -97,6 +97,12 @@ namespace Mahys.Core
                 // Une réponse est arrivée, mais elle est abîmée (mauvais CRC, trame tronquée).
                 return ProbeResult.FromBadResponse(function, address, count);
             }
+            catch (NotImplementedException)
+            {
+                // La trame est abîmée au point que son code fonction n'existe pas
+                // (typiquement : parité ou vitesse mal réglées) : même traitement qu'un mauvais CRC.
+                return ProbeResult.FromBadResponse(function, address, count);
+            }
         }
 
         // Les bits sont représentés par 0 ou 1, comme une valeur de registre.

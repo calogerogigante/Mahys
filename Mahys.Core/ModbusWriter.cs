@@ -121,6 +121,11 @@ namespace Mahys.Core
             {
                 return WriteResult.FromBadResponse(functionCode, address, count);
             }
+            catch (NotImplementedException)
+            {
+                // Trame abîmée (code fonction inexistant) : même traitement qu'un mauvais CRC.
+                return WriteResult.FromBadResponse(functionCode, address, count);
+            }
         }
     }
 }
