@@ -889,6 +889,24 @@ namespace Mahys.App {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Go.
+        /// </summary>
+        internal static string Report_BulkGo {
+            get {
+                return ResourceManager.GetString("Report_BulkGo", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Set the ticked rows to, when possible:.
+        /// </summary>
+        internal static string Report_BulkLabel {
+            get {
+                return ResourceManager.GetString("Report_BulkLabel", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Check all.
         /// </summary>
         internal static string Report_CheckAll {
@@ -1020,6 +1038,15 @@ namespace Mahys.App {
         internal static string Status_AutoStopped {
             get {
                 return ResourceManager.GetString("Status_AutoStopped", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to {0} row(s) updated, {1} ticked row(s) left unchanged (reading not available)..
+        /// </summary>
+        internal static string Status_BulkDone {
+            get {
+                return ResourceManager.GetString("Status_BulkDone", resourceCulture);
             }
         }
         

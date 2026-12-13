@@ -197,6 +197,11 @@ namespace Mahys.App
             lblModel.Text = Strings.Report_Model;
             btnSaveProfile.Text = Strings.Report_Save;
             lblReportHint.Text = Strings.Report_Hint;
+            btnCheckAll.Text = Strings.Report_CheckAll;
+            btnUncheckAll.Text = Strings.Report_UncheckAll;
+            lblBulkKind.Text = Strings.Report_BulkLabel;
+            btnBulkGo.Text = Strings.Report_BulkGo;
+            FillBulkChoices();
             reportGrid.ApplyTexts();
 
             UpdateKeptLabel();
@@ -640,6 +645,8 @@ namespace Mahys.App
             btnSaveProfile.Enabled = false;
             btnCheckAll.Click += btnCheckAll_Click;
             btnUncheckAll.Click += btnUncheckAll_Click;
+            btnBulkGo.Click += btnBulkGo_Click;
+
             reportGrid.KeptChanged += reportGrid_KeptChanged;
             btnSaveProfile.Click += btnSaveProfile_Click;
             UpdateReportButtons();
@@ -658,11 +665,47 @@ namespace Mahys.App
         }
 
         //################################################################################################
+        // Les 24 choix du combobox : chaque forme de lecture avec chacun de ses types permis.
+        // On le remplit à chaque changement de langue pour que les textes suivent.
+        private void FillBulkChoices()
+        {
+            int index = cmbBulkKind.SelectedIndex;
+            cmbBulkKind.Items.Clear();
+            foreach (ReadForm form in AllForms)
+            {
+                foreach (ValueKind kind in ValueKinds.AllowedFor(form))
+                {
+                    cmbBulkKind.Items.Add(new BulkChoice(form, kind));
+                }
+            }
+            cmbBulkKind.SelectedIndex = index;
+        }
+
+        //################################################################################################
+        private void btnBulkGo_Click(object sender, EventArgs e)
+        {
+            BulkChoice choice = cmbBulkKind.SelectedItem as BulkChoice;
+            if (choice == null)
+            {
+                return;
+            }
+
+            int applied;
+            int skipped;
+            reportGrid.ApplyToKept(choice.Form, choice.Kind, out applied, out skipped);
+
+            lblScanStatus.Text = string.Format(Strings.Status_BulkDone, applied, skipped);
+            lblScanStatus.Visible = true;
+        }
+
+        //################################################################################################
         private void UpdateReportButtons()
         {
             bool any = reportGrid.RowCount > 0;
             btnCheckAll.Enabled = any;
             btnUncheckAll.Enabled = any;
+            cmbBulkKind.Enabled = any;
+            btnBulkGo.Enabled = any;
             btnSaveProfile.Enabled = (lastReport != null && reportGrid.KeptCount > 0);
             UpdateFileMenu();
         }

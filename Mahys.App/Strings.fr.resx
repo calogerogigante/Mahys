@@ -393,6 +393,12 @@
   <data name="Report_Brand" xml:space="preserve">
     <value>Marque</value>
   </data>
+  <data name="Report_BulkGo" xml:space="preserve">
+    <value>Go</value>
+  </data>
+  <data name="Report_BulkLabel" xml:space="preserve">
+    <value>Mettre si possible les lignes cochées en :</value>
+  </data>
   <data name="Report_CheckAll" xml:space="preserve">
     <value>Tout cocher</value>
   </data>
@@ -437,6 +443,9 @@
   </data>
   <data name="Status_AutoStopped" xml:space="preserve">
     <value>Rafraîchissement automatique arrêté.</value>
+  </data>
+  <data name="Status_BulkDone" xml:space="preserve">
+    <value>{0} ligne(s) mise(s) à jour, {1} ligne(s) cochée(s) laissée(s) telle(s) quelle(s) (lecture non disponible).</value>
   </data>
   <data name="Status_Done" xml:space="preserve">
     <value>Scan terminé : {0} trouvées.</value>

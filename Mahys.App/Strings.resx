@@ -398,6 +398,12 @@
   <data name="Report_Brand" xml:space="preserve">
     <value>Brand</value>
   </data>
+  <data name="Report_BulkGo" xml:space="preserve">
+    <value>Go</value>
+  </data>
+  <data name="Report_BulkLabel" xml:space="preserve">
+    <value>Set the ticked rows to, when possible:</value>
+  </data>
   <data name="Report_CheckAll" xml:space="preserve">
     <value>Check all</value>
   </data>
@@ -442,6 +448,9 @@
   </data>
   <data name="Status_AutoStopped" xml:space="preserve">
     <value>Auto-refresh stopped.</value>
+  </data>
+  <data name="Status_BulkDone" xml:space="preserve">
+    <value>{0} row(s) updated, {1} ticked row(s) left unchanged (reading not available).</value>
   </data>
   <data name="Status_Done" xml:space="preserve">
     <value>Scan finished: {0} found.</value>

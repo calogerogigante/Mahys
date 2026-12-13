@@ -42,6 +42,25 @@ namespace Mahys.App
         }
     }
 
+    /// <summary>Un choix du combobox « Mettre les lignes cochées en » : une forme de lecture et un type.</summary>
+    internal sealed class BulkChoice
+    {
+        public ReadForm Form { get; private set; }
+        public ValueKind Kind { get; private set; }
+
+        public BulkChoice(ReadForm form, ValueKind kind)
+        {
+            Form = form;
+            Kind = kind;
+        }
+
+        // Même texte que dans la liste de chaque ligne, par exemple « FC03 ×2 · Float 32 ».
+        public override string ToString()
+        {
+            return MainForm.FormLabel(Form) + " · " + ReportOption.KindText(Kind);
+        }
+    }
+
     /// <summary>
     /// Le tableau de l'onglet « Create a report » : une ligne par adresse trouvée,
     /// avec la case Garder, l'interprétation choisie, l'ordre des mots, la valeur,
@@ -347,6 +366,40 @@ namespace Mahys.App
             finally
             {
                 updating = false;
+            }
+        }
+
+        /// <summary>
+        /// Met toutes les lignes cochées dans l'interprétation demandée, quand elle est possible pour
+        /// leur adresse ; les autres lignes cochées restent telles quelles.
+        /// </summary>
+        public void ApplyToKept(ReadForm form, ValueKind kind, out int applied, out int skipped)
+        {
+            EndEdit();
+            applied = 0;
+            skipped = 0;
+
+            foreach (DataGridViewRow row in Rows)
+            {
+                if ((row.Cells[ColKeep].Value as bool?) != true)
+                {
+                    continue;
+                }
+
+                List<ReportOption> options = row.Tag as List<ReportOption>;
+                ReportOption match = (options == null)
+                    ? null
+                    : options.FirstOrDefault(o => o.Form.Equals(form) && o.Kind == kind);
+
+                if (match == null)
+                {
+                    skipped++;
+                    continue;
+                }
+
+                // Le changement de valeur recalcule la ligne (ordre des mots, valeur, binaire).
+                row.Cells[ColKind].Value = match;
+                applied++;
             }
         }
 

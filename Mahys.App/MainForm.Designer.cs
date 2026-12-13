@@ -122,6 +122,9 @@
             this.chkConfirmWrite = new System.Windows.Forms.CheckBox();
             this.lblWriteInfo = new System.Windows.Forms.Label();
             this.lblWriteNotice = new System.Windows.Forms.Label();
+            this.lblBulkKind = new System.Windows.Forms.Label();
+            this.cmbBulkKind = new System.Windows.Forms.ComboBox();
+            this.btnBulkGo = new System.Windows.Forms.Button();
             this.mainMenu.SuspendLayout();
             this.panTop.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.picLogo)).BeginInit();
@@ -838,6 +841,9 @@
             // 
             // panReportTop
             // 
+            this.panReportTop.Controls.Add(this.btnBulkGo);
+            this.panReportTop.Controls.Add(this.cmbBulkKind);
+            this.panReportTop.Controls.Add(this.lblBulkKind);
             this.panReportTop.Controls.Add(this.lblReportKept);
             this.panReportTop.Controls.Add(this.btnUncheckAll);
             this.panReportTop.Controls.Add(this.btnCheckAll);
@@ -856,7 +862,7 @@
             // lblReportKept
             // 
             this.lblReportKept.AutoSize = true;
-            this.lblReportKept.Location = new System.Drawing.Point(790, 42);
+            this.lblReportKept.Location = new System.Drawing.Point(755, 44);
             this.lblReportKept.Name = "lblReportKept";
             this.lblReportKept.Size = new System.Drawing.Size(35, 13);
             this.lblReportKept.TabIndex = 8;
@@ -864,7 +870,7 @@
             // 
             // btnUncheckAll
             // 
-            this.btnUncheckAll.Location = new System.Drawing.Point(886, 7);
+            this.btnUncheckAll.Location = new System.Drawing.Point(851, 9);
             this.btnUncheckAll.Name = "btnUncheckAll";
             this.btnUncheckAll.Size = new System.Drawing.Size(94, 23);
             this.btnUncheckAll.TabIndex = 7;
@@ -873,7 +879,7 @@
             // 
             // btnCheckAll
             // 
-            this.btnCheckAll.Location = new System.Drawing.Point(786, 7);
+            this.btnCheckAll.Location = new System.Drawing.Point(751, 9);
             this.btnCheckAll.Name = "btnCheckAll";
             this.btnCheckAll.Size = new System.Drawing.Size(94, 23);
             this.btnCheckAll.TabIndex = 6;
@@ -884,13 +890,13 @@
             // 
             this.lblReportHint.Location = new System.Drawing.Point(12, 42);
             this.lblReportHint.Name = "lblReportHint";
-            this.lblReportHint.Size = new System.Drawing.Size(960, 22);
+            this.lblReportHint.Size = new System.Drawing.Size(721, 22);
             this.lblReportHint.TabIndex = 5;
             this.lblReportHint.Text = "label1";
             // 
             // btnSaveProfile
             // 
-            this.btnSaveProfile.Location = new System.Drawing.Point(520, 7);
+            this.btnSaveProfile.Location = new System.Drawing.Point(513, 7);
             this.btnSaveProfile.Name = "btnSaveProfile";
             this.btnSaveProfile.Size = new System.Drawing.Size(220, 28);
             this.btnSaveProfile.TabIndex = 4;
@@ -908,15 +914,15 @@
             // lblModel
             // 
             this.lblModel.AutoSize = true;
-            this.lblModel.Location = new System.Drawing.Point(260, 14);
+            this.lblModel.Location = new System.Drawing.Point(256, 14);
             this.lblModel.Name = "lblModel";
-            this.lblModel.Size = new System.Drawing.Size(35, 13);
+            this.lblModel.Size = new System.Drawing.Size(42, 13);
             this.lblModel.TabIndex = 2;
-            this.lblModel.Text = "label1";
+            this.lblModel.Text = "Modèle";
             // 
             // txtBrand
             // 
-            this.txtBrand.Location = new System.Drawing.Point(80, 10);
+            this.txtBrand.Location = new System.Drawing.Point(83, 10);
             this.txtBrand.MaxLength = 60;
             this.txtBrand.Name = "txtBrand";
             this.txtBrand.Size = new System.Drawing.Size(160, 20);
@@ -927,9 +933,9 @@
             this.lblBrand.AutoSize = true;
             this.lblBrand.Location = new System.Drawing.Point(12, 14);
             this.lblBrand.Name = "lblBrand";
-            this.lblBrand.Size = new System.Drawing.Size(35, 13);
+            this.lblBrand.Size = new System.Drawing.Size(43, 13);
             this.lblBrand.TabIndex = 0;
-            this.lblBrand.Text = "label1";
+            this.lblBrand.Text = "Marque";
             // 
             // tabRead
             // 
@@ -1105,6 +1111,36 @@
             this.lblWriteNotice.Text = "label1";
             this.lblWriteNotice.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             // 
+            // lblBulkKind
+            // 
+            this.lblBulkKind.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblBulkKind.AutoSize = true;
+            this.lblBulkKind.Location = new System.Drawing.Point(991, 10);
+            this.lblBulkKind.Name = "lblBulkKind";
+            this.lblBulkKind.Size = new System.Drawing.Size(193, 13);
+            this.lblBulkKind.TabIndex = 9;
+            this.lblBulkKind.Text = "Mettre si possible les lignes cochées en";
+            // 
+            // cmbBulkKind
+            // 
+            this.cmbBulkKind.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.cmbBulkKind.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbBulkKind.FormattingEnabled = true;
+            this.cmbBulkKind.Location = new System.Drawing.Point(994, 34);
+            this.cmbBulkKind.Name = "cmbBulkKind";
+            this.cmbBulkKind.Size = new System.Drawing.Size(167, 21);
+            this.cmbBulkKind.TabIndex = 10;
+            // 
+            // btnBulkGo
+            // 
+            this.btnBulkGo.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnBulkGo.Location = new System.Drawing.Point(1167, 34);
+            this.btnBulkGo.Name = "btnBulkGo";
+            this.btnBulkGo.Size = new System.Drawing.Size(88, 21);
+            this.btnBulkGo.TabIndex = 11;
+            this.btnBulkGo.Text = "Go";
+            this.btnBulkGo.UseVisualStyleBackColor = true;
+            // 
             // MainForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1250,6 +1286,9 @@
         private System.Windows.Forms.NumericUpDown nudPause;
         private System.Windows.Forms.Label lblPause;
         private System.Windows.Forms.NumericUpDown nudTimeout;
+        private System.Windows.Forms.Button btnBulkGo;
+        private System.Windows.Forms.ComboBox cmbBulkKind;
+        private System.Windows.Forms.Label lblBulkKind;
     }
 }
 
